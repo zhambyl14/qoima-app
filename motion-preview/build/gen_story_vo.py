@@ -13,6 +13,7 @@ for v, spec in L.items():
     for lang in ('kk', 'ru'):
         for k, texts in spec['lines']:
             key = ('ru_' if lang == 'ru' else '') + f'{v}_{k}'
+            if not texts.get(lang): continue
             if only and key not in only: continue
             if not only and key in out and os.path.exists(f'{HERE}/vo/{key}.mp3'): continue
             p = f'{HERE}/vo/{key}.mp3'
