@@ -68,7 +68,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
     if (saved == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(tr('Ответ сохранён', 'Жауап сақталды')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
       ));
     }
@@ -127,7 +127,7 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -157,9 +157,9 @@ class _AdminReviewsScreenState extends State<AdminReviewsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.rate_review_outlined,
+              child: Icon(Icons.rate_review_outlined,
                   color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
@@ -210,11 +210,11 @@ class _AdminReviewCard extends StatelessWidget {
             child: (product?.image.isNotEmpty ?? false)
                 ? Image.network(product!.image,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
+                    errorBuilder: (_, __, ___) => Icon(
                         Icons.inventory_2_outlined,
                         color: cGreenDeep,
                         size: 20))
-                : const Icon(Icons.inventory_2_outlined,
+                : Icon(Icons.inventory_2_outlined,
                     color: cGreenDeep, size: 20),
           ),
           const SizedBox(width: 11),
@@ -271,7 +271,7 @@ class _AdminReviewCard extends StatelessWidget {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Icon(Icons.storefront_rounded,
+                Icon(Icons.storefront_rounded,
                     size: 14, color: cGreenDeep),
                 const SizedBox(width: 5),
                 Text(tr('Ваш ответ', 'Сіздің жауабыңыз'),
@@ -366,7 +366,7 @@ class _ReplySheetState extends State<_ReplySheet> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -426,15 +426,15 @@ class _ReplySheetState extends State<_ReplySheet> {
               counterStyle: manrope(11, FontWeight.w500, color: cInk3),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cLine),
+                borderSide: BorderSide(color: cLine),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cLine),
+                borderSide: BorderSide(color: cLine),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cGreen, width: 1.5),
+                borderSide: BorderSide(color: cGreen, width: 1.5),
               ),
             ),
           ),

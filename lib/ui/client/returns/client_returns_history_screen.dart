@@ -17,7 +17,7 @@ class ClientReturnsHistoryScreen extends StatelessWidget {
       stream: ReturnService().watchClientReturns(AppUser.current.uid),
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return const Center(
+          return Center(
               child: CircularProgressIndicator(color: cGreen));
         }
         final returns = snap.data ?? [];
@@ -50,7 +50,7 @@ class _Empty extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child:
-                  const Icon(Icons.assignment_return_outlined,
+                  Icon(Icons.assignment_return_outlined,
                       color: cGreen, size: 36),
             ),
             const SizedBox(height: 16),
@@ -154,7 +154,7 @@ class _ReturnCard extends StatelessWidget {
                   Text('${ret.totalAmount.toStringAsFixed(0)} ₸',
                       style: manrope(16, FontWeight.w800, color: cGreen)),
                   const Spacer(),
-                  const Icon(Icons.chevron_right_rounded,
+                  Icon(Icons.chevron_right_rounded,
                       color: cInk3, size: 20),
                 ],
               ),

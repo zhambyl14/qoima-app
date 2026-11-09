@@ -68,7 +68,7 @@ class _MarketplaceShopsScreenState extends State<MarketplaceShopsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -136,9 +136,9 @@ class _MarketplaceShopsScreenState extends State<MarketplaceShopsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.storefront_outlined,
+              child: Icon(Icons.storefront_outlined,
                   color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
@@ -247,7 +247,7 @@ class _ShopRow extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(13, 0, 13, 10),
             child: Row(children: [
-              const Icon(Icons.info_outline_rounded, color: cRed, size: 15),
+              Icon(Icons.info_outline_rounded, color: cRed, size: 15),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(shop.blockReason,
@@ -334,7 +334,7 @@ class _BlockSheetState extends State<_BlockSheet> {
     final bottom = MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom;
     return Container(
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -356,9 +356,9 @@ class _BlockSheetState extends State<_BlockSheet> {
               child: Container(
                 width: 56,
                 height: 56,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     color: cRedTint, shape: BoxShape.circle),
-                child: const Icon(Icons.lock_outline_rounded,
+                child: Icon(Icons.lock_outline_rounded,
                     color: cRed, size: 26),
               ),
             ),
@@ -406,7 +406,7 @@ class _BlockSheetState extends State<_BlockSheet> {
                                 child: Container(
                                   width: 10,
                                   height: 10,
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                       color: cRed, shape: BoxShape.circle),
                                 ),
                               )
@@ -434,7 +434,7 @@ class _BlockSheetState extends State<_BlockSheet> {
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Row(children: [
-                const Icon(Icons.gavel_rounded, color: cRed, size: 17),
+                Icon(Icons.gavel_rounded, color: cRed, size: 17),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -482,7 +482,7 @@ class _BlockSheetState extends State<_BlockSheet> {
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: cInk2,
-                  side: const BorderSide(color: cLine),
+                  side: BorderSide(color: cLine),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)),
                 ),

@@ -55,7 +55,7 @@ class _DemandSignalsScreenState extends State<DemandSignalsScreen> {
             future: _future,
             builder: (context, snap) {
               if (!snap.hasData) {
-                return const Center(
+                return Center(
                     child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
               }
               final all = snap.data!;
@@ -172,7 +172,7 @@ class _DemandCard extends StatelessWidget {
                   : null,
             ),
             child: entry.imageUrl.isEmpty
-                ? const Icon(Icons.checkroom_rounded, color: cGreenDeep, size: 22)
+                ? Icon(Icons.checkroom_rounded, color: cGreenDeep, size: 22)
                 : null,
           ),
           const SizedBox(width: 11),
@@ -200,7 +200,7 @@ class _DemandCard extends StatelessWidget {
               ]),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+          Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
         ]),
       ),
     );

@@ -135,7 +135,7 @@ class _CourierShellState extends State<CourierShell> {
         ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : RefreshIndicator(
                   color: cGreen,
@@ -162,7 +162,7 @@ class _CourierShellState extends State<CourierShell> {
               label: Text('$_availableCount'),
               child: const Icon(Icons.inbox_outlined),
             ),
-            selectedIcon: const Icon(Icons.inbox_rounded, color: cGreenDeep),
+            selectedIcon: Icon(Icons.inbox_rounded, color: cGreenDeep),
             label: tr('Новые', 'Жаңа'),
           ),
           NavigationDestination(
@@ -172,12 +172,12 @@ class _CourierShellState extends State<CourierShell> {
               child: const Icon(Icons.local_shipping_outlined),
             ),
             selectedIcon:
-                const Icon(Icons.local_shipping_rounded, color: cGreenDeep),
+                Icon(Icons.local_shipping_rounded, color: cGreenDeep),
             label: tr('Мои', 'Менікі'),
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),
-            selectedIcon: const Icon(Icons.person_rounded, color: cGreenDeep),
+            selectedIcon: Icon(Icons.person_rounded, color: cGreenDeep),
             label: tr('Профиль', 'Профиль'),
           ),
         ],
@@ -281,7 +281,7 @@ class _CourierShellState extends State<CourierShell> {
               border: Border.all(color: cAmber, width: 1.5),
             ),
             child: Row(children: [
-              const Icon(Icons.assignment_return_rounded,
+              Icon(Icons.assignment_return_rounded,
                   color: cAmber, size: 22),
               const SizedBox(width: 11),
               Expanded(
@@ -366,7 +366,7 @@ class _CourierShellState extends State<CourierShell> {
             ),
             child: Row(children: [
               QIconTile(
-                icon: const Icon(Icons.delivery_dining_rounded,
+                icon: Icon(Icons.delivery_dining_rounded,
                     color: cGreen, size: 22),
                 tone: 'green',
                 size: 46,
@@ -436,7 +436,7 @@ class _CourierShellState extends State<CourierShell> {
                     label: tr('Клиент не заплатил', 'Клиент төлемеді'),
                     value: money(_stats.uncollected),
                     color: cRed),
-              const Divider(height: 16, color: cLine),
+              Divider(height: 16, color: cLine),
               _MoneyLine(
                   label: tr('Получено на руки', 'Қолға тигені'),
                   value: money(_stats.totalFee),
@@ -454,7 +454,7 @@ class _CourierShellState extends State<CourierShell> {
                 border: Border.all(color: cAmber.withValues(alpha: 0.6)),
               ),
               child: Row(children: [
-                const Icon(Icons.assignment_return_rounded,
+                Icon(Icons.assignment_return_rounded,
                     color: cAmber, size: 17),
                 const SizedBox(width: 9),
                 Expanded(
@@ -472,7 +472,7 @@ class _CourierShellState extends State<CourierShell> {
             decoration: BoxDecoration(
                 color: cBg, borderRadius: BorderRadius.circular(13)),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Icon(Icons.info_outline_rounded, color: cInk3, size: 16),
+              Icon(Icons.info_outline_rounded, color: cInk3, size: 16),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -580,7 +580,7 @@ class _CartGroup extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(6, 4, 6, 10),
           child: Row(children: [
-            const Icon(Icons.alt_route_rounded, color: cBlue, size: 20),
+            Icon(Icons.alt_route_rounded, color: cBlue, size: 20),
             const SizedBox(width: 9),
             Expanded(
               child:

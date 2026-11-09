@@ -54,7 +54,7 @@ class AdminMyStoreHubScreen extends StatelessWidget {
           return Column(children: [
             // ── Gradient header ────────────────────────────────────────
             Container(
-              decoration: const BoxDecoration(gradient: kGrad),
+              decoration: BoxDecoration(gradient: kGrad),
               child: SafeArea(
                 bottom: false,
                 child: Padding(
@@ -127,7 +127,7 @@ class AdminMyStoreHubScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Row(children: [
-                              const Icon(Icons.lock_outline_rounded,
+                              Icon(Icons.lock_outline_rounded,
                                   color: cRed, size: 20),
                               const SizedBox(width: 10),
                               Expanded(

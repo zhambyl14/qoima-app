@@ -47,7 +47,7 @@ class _HiddenStoresScreenState extends State<HiddenStoresScreen> {
       setState(() => _stores.remove(s));
       messenger.showSnackBar(SnackBar(
         content: Text(tr('Магазин снова виден', 'Дүкен қайта көрінеді')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
       ));
     } catch (_) {
@@ -68,7 +68,7 @@ class _HiddenStoresScreenState extends State<HiddenStoresScreen> {
         child: Column(children: [
           // ── Header ─────────────────────────────────────────────────────
           Container(
-            decoration: const BoxDecoration(gradient: kGrad),
+            decoration: BoxDecoration(gradient: kGrad),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 20, 16),
               child: Row(children: [
@@ -98,7 +98,7 @@ class _HiddenStoresScreenState extends State<HiddenStoresScreen> {
           // ── Body ───────────────────────────────────────────────────────
           Expanded(
             child: _loading
-                ? const Center(
+                ? Center(
                     child: CircularProgressIndicator(
                         color: cGreen, strokeWidth: 2))
                 : _stores.isEmpty
@@ -106,7 +106,7 @@ class _HiddenStoresScreenState extends State<HiddenStoresScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.visibility_outlined,
+                            Icon(Icons.visibility_outlined,
                                 size: 56, color: cInk3),
                             const SizedBox(height: 12),
                             Text(
@@ -154,7 +154,7 @@ class _HiddenStoresScreenState extends State<HiddenStoresScreen> {
                                   color: cLine2,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                     Icons.visibility_off_outlined,
                                     color: cInk2,
                                     size: 20),

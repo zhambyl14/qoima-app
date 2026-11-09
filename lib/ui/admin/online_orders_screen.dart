@@ -131,7 +131,7 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
       body: Column(children: [
         // ── Header ──────────────────────────────────────────────────────────
         Container(
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
               bottom: false,
               child: Column(children: [
@@ -190,19 +190,19 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                       child: Container(
                         height: 44,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: cSurface,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: TextField(
                           controller: _codeCtrl,
                           onSubmitted: (_) => _lookup(),
-                          style: const TextStyle(
-                              color: Colors.black87, fontSize: 14),
+                          style: TextStyle(
+                              color: cInk, fontSize: 14),
                           decoration: InputDecoration(
                             hintText: tr('Введите код заказа...',
                                 'Тапсырыс кодын енгізіңіз...'),
                             hintStyle:
-                                TextStyle(color: Colors.black38, fontSize: 14),
+                                TextStyle(color: cInk3, fontSize: 14),
                             prefixIcon: Icon(Icons.qr_code_scanner_rounded,
                                 color: cGreen, size: 20),
                             filled: false,
@@ -223,11 +223,11 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                         height: 44,
                         width: 80,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: cSurface,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: _lookupLoading
-                            ? const Center(
+                            ? Center(
                                 child: SizedBox(
                                     width: 20,
                                     height: 20,
@@ -313,7 +313,7 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
             stream: _ordersStream,
             builder: (ctx, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return const Center(
+                return Center(
                     child: CircularProgressIndicator(color: cGreen));
               }
 
@@ -343,11 +343,11 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                         border: Border.all(color: cRed.withValues(alpha: 0.2)),
                       ),
                       child: Row(children: [
-                        const Icon(Icons.error_outline, color: cRed, size: 18),
+                        Icon(Icons.error_outline, color: cRed, size: 18),
                         const SizedBox(width: 8),
                         Expanded(
                             child: Text(_lookupError!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     color: cRed, fontSize: 13))),
                         GestureDetector(
                             onTap: () => setState(() {
@@ -355,7 +355,7 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                                   _codeCtrl.clear();
                                 }),
                             child:
-                                const Icon(Icons.close, color: cRed, size: 18)),
+                                Icon(Icons.close, color: cRed, size: 18)),
                       ]),
                     ),
                     const SizedBox(height: 12),
@@ -372,7 +372,7 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
-                            color: cGreen,
+                            color: cGreenFill,
                             borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(14)),
                           ),
@@ -441,7 +441,7 @@ class _OnlineOrdersScreenState extends State<OnlineOrdersScreen> {
                                           ? tr('Нет отменённых заказов',
                                               'Бас тартылған тапсырыс жоқ')
                                           : tr('Заказов нет', 'Тапсырыс жоқ'),
-                          style: const TextStyle(fontSize: 15, color: cInk2),
+                          style: TextStyle(fontSize: 15, color: cInk2),
                         ),
                       ]),
                     ),
@@ -597,7 +597,7 @@ class _OrderCardState extends State<_OrderCard> {
           ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Да, выдать', 'Иә, беру'))),
         ],
       ),
@@ -719,7 +719,7 @@ class _OrderCardState extends State<_OrderCard> {
                 fit: BoxFit.contain,
                 loadingBuilder: (_, child, progress) => progress == null
                     ? child
-                    : const Padding(
+                    : Padding(
                         padding: EdgeInsets.all(60),
                         child: CircularProgressIndicator(
                             color: cGreen, strokeWidth: 2),
@@ -740,7 +740,7 @@ class _OrderCardState extends State<_OrderCard> {
                     ElevatedButton.icon(
                       onPressed: openExternal,
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: cGreen,
+                          backgroundColor: cGreenFill,
                           foregroundColor: Colors.white),
                       icon: const Icon(Icons.open_in_new_rounded, size: 18),
                       label: Text(tr('Открыть в браузере', 'Браузерде ашу')),
@@ -791,7 +791,7 @@ class _OrderCardState extends State<_OrderCard> {
           ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Да, оплата получена', 'Иә, төлем түсті'))),
         ],
       ),
@@ -905,7 +905,7 @@ class _OrderCardState extends State<_OrderCard> {
         Container(
           margin: const EdgeInsets.only(bottom: 12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cSurface,
             borderRadius: BorderRadius.circular(16),
             border: o.isAwaitingReview
                 ? Border.all(color: cAmber, width: 1.5)
@@ -918,7 +918,7 @@ class _OrderCardState extends State<_OrderCard> {
             ],
           ),
           child: _loading
-              ? const Padding(
+              ? Padding(
                   padding: EdgeInsets.all(24),
                   child:
                       Center(child: CircularProgressIndicator(color: cGreen)))
@@ -983,7 +983,7 @@ class _OrderCardState extends State<_OrderCard> {
                           // Client info
                           const SizedBox(height: 4),
                           Row(children: [
-                            const Icon(Icons.person_outline,
+                            Icon(Icons.person_outline,
                                 size: 16, color: cInk3),
                             const SizedBox(width: 6),
                             Expanded(
@@ -992,18 +992,18 @@ class _OrderCardState extends State<_OrderCard> {
                                         ? o.clientName
                                         : tr('Имя не указано',
                                             'Аты көрсетілмеген'),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: cInk))),
                           ]),
                           const SizedBox(height: 2),
                           Row(children: [
-                            const Icon(Icons.phone_outlined,
+                            Icon(Icons.phone_outlined,
                                 size: 14, color: cInk3),
                             const SizedBox(width: 6),
                             Text(o.clientPhone,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12, color: cInk2)),
                             const SizedBox(width: 12),
                             GestureDetector(
@@ -1017,7 +1017,7 @@ class _OrderCardState extends State<_OrderCard> {
                                           behavior: SnackBarBehavior.floating,
                                           duration: Duration(seconds: 1)));
                                 },
-                                child: const Icon(Icons.copy_outlined,
+                                child: Icon(Icons.copy_outlined,
                                     size: 14, color: cInk3)),
                           ]),
 
@@ -1042,7 +1042,7 @@ class _OrderCardState extends State<_OrderCard> {
                                 Text(tr('Подробнее', 'Толығырақ'),
                                     style: manrope(12, FontWeight.w800,
                                         color: cGreen)),
-                                const Icon(Icons.keyboard_arrow_down_rounded,
+                                Icon(Icons.keyboard_arrow_down_rounded,
                                     size: 18, color: cGreen),
                               ]),
                             ),
@@ -1059,12 +1059,12 @@ class _OrderCardState extends State<_OrderCard> {
                               Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Icon(Icons.location_on_outlined,
+                                    Icon(Icons.location_on_outlined,
                                         size: 14, color: cInk3),
                                     const SizedBox(width: 4),
                                     Expanded(
                                         child: Text(o.warehouseAddress,
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                                 fontSize: 12, color: cInk2))),
                                   ]),
                             ],
@@ -1174,7 +1174,7 @@ class _OrderCardState extends State<_OrderCard> {
                                         color: cAmber.withValues(alpha: 0.4)),
                                   ),
                                   child: Row(children: [
-                                    const Icon(Icons.receipt_long_rounded,
+                                    Icon(Icons.receipt_long_rounded,
                                         color: cAmber, size: 20),
                                     const SizedBox(width: 10),
                                     Expanded(
@@ -1187,7 +1187,7 @@ class _OrderCardState extends State<_OrderCard> {
                                             color: Color(0xFF92400E)),
                                       ),
                                     ),
-                                    const Icon(Icons.open_in_full_rounded,
+                                    Icon(Icons.open_in_full_rounded,
                                         color: cAmber, size: 16),
                                   ]),
                                 ),
@@ -1196,7 +1196,7 @@ class _OrderCardState extends State<_OrderCard> {
                               ElevatedButton(
                                 onPressed: _confirmPayment,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: cGreen,
+                                  backgroundColor: cGreenFill,
                                   foregroundColor: Colors.white,
                                   minimumSize: const Size(double.infinity, 44),
                                   shape: RoundedRectangleBorder(
@@ -1262,7 +1262,7 @@ class _OrderCardState extends State<_OrderCard> {
                               ElevatedButton(
                                 onPressed: _handOverReserved,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: cGreen,
+                                  backgroundColor: cGreenFill,
                                   foregroundColor: Colors.white,
                                   minimumSize: const Size(double.infinity, 44),
                                   shape: RoundedRectangleBorder(
@@ -1298,7 +1298,7 @@ class _OrderCardState extends State<_OrderCard> {
                                         size: 16),
                                     style: OutlinedButton.styleFrom(
                                       foregroundColor: cInk2,
-                                      side: const BorderSide(color: cLine),
+                                      side: BorderSide(color: cLine),
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(10)),
@@ -1317,7 +1317,7 @@ class _OrderCardState extends State<_OrderCard> {
                                 ElevatedButton(
                                   onPressed: _handOver,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: cGreen,
+                                    backgroundColor: cGreenFill,
                                     foregroundColor: Colors.white,
                                     minimumSize:
                                         const Size(double.infinity, 44),
@@ -1343,7 +1343,7 @@ class _OrderCardState extends State<_OrderCard> {
                                 onPressed: _cancel,
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: cRed,
-                                  side: const BorderSide(color: cRed),
+                                  side: BorderSide(color: cRed),
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10)),
                                   padding:
@@ -1372,7 +1372,7 @@ class _OrderCardState extends State<_OrderCard> {
             emissionFrequency: 0.5,
             numberOfParticles: 25,
             gravity: 0.2,
-            colors: const [
+            colors: [
               cGreen,
               cGreen,
               cAmber,
@@ -1409,7 +1409,7 @@ class _PayRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: const TextStyle(fontSize: 12, color: cInk2)),
+            Text(label, style: TextStyle(fontSize: 12, color: cInk2)),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Text(value,
                   style: TextStyle(

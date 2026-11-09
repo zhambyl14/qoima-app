@@ -72,7 +72,7 @@ class StoreEditPendingScreen extends StatelessWidget {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : (req == null || req.isCancelled)
@@ -96,10 +96,10 @@ class StoreEditPendingScreen extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
               child:
-                  const Icon(Icons.inbox_outlined, color: cGreen, size: 34),
+                  Icon(Icons.inbox_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Нет активных запросов', 'Белсенді сұраныс жоқ'),
@@ -163,7 +163,7 @@ class StoreEditPendingScreen extends StatelessWidget {
         ),
         child: Row(children: [
           QIconTile(
-            icon: const Icon(Icons.hourglass_top_rounded,
+            icon: Icon(Icons.hourglass_top_rounded,
                 color: cAmber, size: 20),
             tone: 'amber',
           ),
@@ -198,7 +198,7 @@ class StoreEditPendingScreen extends StatelessWidget {
           border: Border.all(color: cLine),
         ),
         child: Row(children: [
-          const Icon(Icons.info_outline_rounded, color: cInk3, size: 18),
+          Icon(Icons.info_outline_rounded, color: cInk3, size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -216,11 +216,11 @@ class StoreEditPendingScreen extends StatelessWidget {
         height: 52,
         child: OutlinedButton.icon(
           onPressed: () => _cancel(context, req.id),
-          icon: const Icon(Icons.close_rounded, color: cRed, size: 19),
+          icon: Icon(Icons.close_rounded, color: cRed, size: 19),
           label: Text(tr('Отозвать запрос', 'Сұранысты кері қайтару'),
               style: manrope(15, FontWeight.w700, color: cRed)),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: cRed),
+            side: BorderSide(color: cRed),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15)),
           ),
@@ -236,7 +236,7 @@ class StoreEditPendingScreen extends StatelessWidget {
           onPressed: () => Navigator.maybePop(context),
           style: OutlinedButton.styleFrom(
             foregroundColor: cInk2,
-            side: const BorderSide(color: cLine),
+            side: BorderSide(color: cLine),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           ),
@@ -336,7 +336,7 @@ class _ChangesCard extends StatelessWidget {
                                           decoration:
                                               TextDecoration.lineThrough)),
                             ),
-                            const Icon(Icons.chevron_right_rounded,
+                            Icon(Icons.chevron_right_rounded,
                                 color: cAmber, size: 16),
                             Flexible(
                               child: Text(

@@ -75,7 +75,7 @@ class _StoreEditRequestsScreenState extends State<StoreEditRequestsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -109,10 +109,10 @@ class _StoreEditRequestsScreenState extends State<StoreEditRequestsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
               child:
-                  const Icon(Icons.edit_outlined, color: cGreen, size: 34),
+                  Icon(Icons.edit_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Нет запросов', 'Сұраныс жоқ'),
@@ -203,9 +203,9 @@ class _EditReqCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border(
             left: BorderSide(color: risk.color, width: 4),
-            top: const BorderSide(color: cLine),
-            right: const BorderSide(color: cLine),
-            bottom: const BorderSide(color: cLine),
+            top: BorderSide(color: cLine),
+            right: BorderSide(color: cLine),
+            bottom: BorderSide(color: cLine),
           ),
           boxShadow: kShadowSm,
         ),

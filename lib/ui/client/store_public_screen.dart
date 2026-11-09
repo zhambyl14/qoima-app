@@ -203,7 +203,7 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
         setState(() => _hidden = false);
         messenger.showSnackBar(SnackBar(
           content: Text(tr('Магазин снова виден', 'Дүкен қайта көрінеді')),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
       } else {
@@ -342,7 +342,7 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
         child: Column(children: [
           // ── Header ───────────────────────────────────────────────────────
           Container(
-            decoration: const BoxDecoration(gradient: kGrad),
+            decoration: BoxDecoration(gradient: kGrad),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 12, 16),
               child: Column(children: [
@@ -412,7 +412,7 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
                       PopupMenuItem(
                         value: 'report',
                         child: Row(children: [
-                          const Icon(Icons.flag_outlined,
+                          Icon(Icons.flag_outlined,
                               size: 18, color: cRed),
                           const SizedBox(width: 10),
                           Text(tr('Пожаловаться', 'Шағымдану'),
@@ -567,11 +567,11 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
               child: store.logoUrl.isNotEmpty
                   ? Image.network(store.logoUrl,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(
+                      errorBuilder: (_, __, ___) => Icon(
                           Icons.storefront_rounded,
                           color: cGreenDeep,
                           size: 26))
-                  : const Icon(Icons.storefront_rounded,
+                  : Icon(Icons.storefront_rounded,
                       color: cGreenDeep, size: 26),
             ),
             const SizedBox(width: 13),
@@ -697,7 +697,7 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
       ),
       child: Row(children: [
         const SizedBox(width: 12),
-        const Icon(Icons.search_rounded, color: cInk3, size: 19),
+        Icon(Icons.search_rounded, color: cInk3, size: 19),
         const SizedBox(width: 8),
         Expanded(
           child: TextField(
@@ -722,7 +722,7 @@ class _StorePublicScreenState extends State<StorePublicScreen> {
                         _searchCtrl.clear();
                         setState(() => _query = '');
                       },
-                      child: const Icon(Icons.close_rounded,
+                      child: Icon(Icons.close_rounded,
                           color: cInk3, size: 18))
                   : null,
             ),

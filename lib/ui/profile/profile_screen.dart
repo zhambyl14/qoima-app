@@ -1,3 +1,5 @@
+import '../shared/night_mode_sheet.dart';
+import '../../core/feature_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -278,6 +280,16 @@ class ProfileScreen extends StatelessWidget {
                 onTap: () => _showLanguageDialog(context),
               ),
               const SizedBox(height: 8),
+              if (context.watch<FeatureFlags>().isOn(AppFeature.nightMode)) ...[
+                QMenuItem(
+                  icon: Icons.dark_mode_outlined,
+                  tone: 'ink',
+                  title: tr('Тема', 'Тақырып'),
+                  value: nightPrefLabel(context.watch<DesignPrefs>().night),
+                  onTap: () => showNightModeSheet(context),
+                ),
+                const SizedBox(height: 8),
+              ],
               QMenuItem(
                 icon: Icons.logout_rounded,
                 tone: 'red',
@@ -298,7 +310,7 @@ class ProfileScreen extends StatelessWidget {
                                   onPressed: () => Navigator.pop(ctx, false),
                                   child: Text(l.cancel,
                                       style:
-                                          const TextStyle(color: cInk2))),
+                                          TextStyle(color: cInk2))),
                               ElevatedButton(
                                   onPressed: () => Navigator.pop(ctx, true),
                                   style: ElevatedButton.styleFrom(
@@ -407,6 +419,16 @@ class ProfileScreen extends StatelessWidget {
                       : l.russian,
               onTap: () => _showLanguageDialog(context),
             ),
+            if (context.watch<FeatureFlags>().isOn(AppFeature.nightMode)) ...[
+              const SizedBox(height: 8),
+              _MenuItem(
+                icon: Icons.dark_mode_outlined,
+                color: const Color(0xFF0891B2),
+                title: tr('Тема', 'Тақырып'),
+                subtitle: nightPrefLabel(context.watch<DesignPrefs>().night),
+                onTap: () => showNightModeSheet(context),
+              ),
+            ],
             const SizedBox(height: 16),
 
             // ── Байланыс / Контакты ──────────────────────────────────
@@ -416,7 +438,7 @@ class ProfileScreen extends StatelessWidget {
             // Шығу
             Container(
               decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cSurface,
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: [
                     BoxShadow(
@@ -430,12 +452,12 @@ class ProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                         color: cRedTint,
                         borderRadius: BorderRadius.circular(8)),
-                    child: const Icon(Icons.logout_rounded,
+                    child: Icon(Icons.logout_rounded,
                         color: cRed, size: 20)),
                 title: Text(l.signOut,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: cRed, fontWeight: FontWeight.w600)),
-                trailing: const Icon(Icons.chevron_right_rounded,
+                trailing: Icon(Icons.chevron_right_rounded,
                     color: cInk3),
                 onTap: () async {
                   final ok = await showDialog<bool>(
@@ -451,7 +473,7 @@ class ProfileScreen extends StatelessWidget {
                               TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
                                   child: Text(l.cancel,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           color: cInk2))),
                               ElevatedButton(
                                   onPressed: () => Navigator.pop(ctx, true),
@@ -557,7 +579,7 @@ class _ContactCardState extends State<_ContactCard> {
     final l = context.l10n;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cSurface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -577,14 +599,14 @@ class _ContactCardState extends State<_ContactCard> {
               Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                      color: cGreen.withValues(alpha: 0.1),
+                      color: cGreenFill.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.support_agent_rounded,
+                  child: Icon(Icons.support_agent_rounded,
                       color: cGreen, size: 20)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(l.contactTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: cInk)),
@@ -592,7 +614,7 @@ class _ContactCardState extends State<_ContactCard> {
               AnimatedRotation(
                 turns: _expanded ? 0.5 : 0,
                 duration: const Duration(milliseconds: 200),
-                child: const Icon(Icons.expand_more_rounded, color: cInk3),
+                child: Icon(Icons.expand_more_rounded, color: cInk3),
               ),
             ]),
           ),
@@ -718,7 +740,7 @@ class _ContactTile extends StatelessWidget {
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(value,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14,
                         color: cInk,
                         fontWeight: FontWeight.w700)),
@@ -785,7 +807,7 @@ class _MenuItem extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       );
@@ -886,7 +908,7 @@ class _OpenStoreMenuItem extends StatelessWidget {
           ),
           child: Row(children: [
             QIconTile(
-              icon: const Icon(Icons.storefront_rounded, color: cAmber, size: 20),
+              icon: Icon(Icons.storefront_rounded, color: cAmber, size: 20),
               tone: 'amber',
             ),
             const SizedBox(width: 12),
@@ -901,7 +923,7 @@ class _OpenStoreMenuItem extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       );
@@ -962,7 +984,7 @@ class _LangTile extends StatelessWidget {
                       color:
                           selected ? cGreen : cInk))),
           if (selected)
-            const Icon(Icons.check_circle_rounded,
+            Icon(Icons.check_circle_rounded,
                 color: cGreen, size: 18),
         ]),
       ),

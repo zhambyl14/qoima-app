@@ -11,6 +11,7 @@ import '../../data/repositories/store_moderation_repository.dart';
 import '../../data/services/auth_service.dart';
 import '../../theme/qoima_design.dart';
 import 'banners_screen.dart';
+import 'features_screen.dart';
 import 'couriers_screen.dart';
 import 'marketplace_shops_screen.dart';
 import 'online_sales_screen.dart';
@@ -262,6 +263,14 @@ class _ShopRequestsScreenState extends State<ShopRequestsScreen> {
                                 builder: (_) =>
                                     const PaymentSettingsScreen())),
                       ),
+                      _NavChip(
+                        icon: Icons.tune_rounded,
+                        label: tr('Функции', 'Функциялар'),
+                        onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => const FeaturesScreen())),
+                      ),
                     ],
                   ),
                 ),
@@ -294,7 +303,7 @@ class _ShopRequestsScreenState extends State<ShopRequestsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -329,9 +338,9 @@ class _ShopRequestsScreenState extends State<ShopRequestsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.inbox_outlined, color: cGreen, size: 34),
+              child: Icon(Icons.inbox_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Нет заявок', 'Өтінім жоқ'),

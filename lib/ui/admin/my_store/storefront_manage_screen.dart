@@ -106,7 +106,7 @@ class _StorefrontManageScreenState extends State<StorefrontManageScreen> {
             child: Column(children: [
               // ── Header ─────────────────────────────────────────────────
               Container(
-                decoration: const BoxDecoration(gradient: kGrad),
+                decoration: BoxDecoration(gradient: kGrad),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   child: Column(
@@ -229,7 +229,7 @@ class _StorefrontManageScreenState extends State<StorefrontManageScreen> {
               // ── Тізім ──────────────────────────────────────────────────
               Expanded(
                 child: snap.connectionState == ConnectionState.waiting
-                    ? const Center(
+                    ? Center(
                         child: CircularProgressIndicator(
                             color: cGreen, strokeWidth: 2))
                     : list.isEmpty
@@ -237,7 +237,7 @@ class _StorefrontManageScreenState extends State<StorefrontManageScreen> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.storefront_outlined,
+                                Icon(Icons.storefront_outlined,
                                     size: 52, color: cInk3),
                                 const SizedBox(height: 12),
                                 Text(
@@ -369,7 +369,7 @@ class _Row extends StatelessWidget {
               if (!hidden && product.images.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Row(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.visibility_outlined, size: 12, color: cInk3),
+                  Icon(Icons.visibility_outlined, size: 12, color: cInk3),
                   const SizedBox(width: 3),
                   Text(
                       tr('${product.viewCount} просмотров',
@@ -403,7 +403,7 @@ class _Row extends StatelessWidget {
       width: 56,
       height: 56,
       color: const Color(0xFFEEF2FF),
-      child: const Icon(Icons.inventory_2_outlined, color: cGreen, size: 24));
+      child: Icon(Icons.inventory_2_outlined, color: cGreen, size: 24));
 }
 
 // ── Tab ────────────────────────────────────────────────────────────────────────

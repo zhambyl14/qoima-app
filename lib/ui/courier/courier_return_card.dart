@@ -99,7 +99,7 @@ class CourierReturnCard extends StatelessWidget {
             ...ret.items.map((i) => Padding(
                   padding: const EdgeInsets.only(bottom: 5),
                   child: Row(children: [
-                    const Icon(Icons.check_box_outline_blank_rounded,
+                    Icon(Icons.check_box_outline_blank_rounded,
                         size: 15, color: cInk3),
                     const SizedBox(width: 8),
                     Expanded(
@@ -121,7 +121,7 @@ class CourierReturnCard extends StatelessWidget {
               decoration: BoxDecoration(
                   color: cBg, borderRadius: BorderRadius.circular(11)),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.info_outline_rounded, size: 15, color: cInk3),
+                Icon(Icons.info_outline_rounded, size: 15, color: cInk3),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -188,7 +188,7 @@ class CourierReturnCard extends StatelessWidget {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Забрал и получил', 'Алдым әрі төледі'))),
         ],
       ),
@@ -283,7 +283,7 @@ class _AddressRow extends StatelessWidget {
               color: cGreenTint,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: const Icon(Icons.call_rounded, color: cGreenDeep, size: 17),
+            child: Icon(Icons.call_rounded, color: cGreenDeep, size: 17),
           ),
         ),
     ]);

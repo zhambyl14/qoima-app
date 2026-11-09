@@ -128,7 +128,7 @@ class CourierInfoBanner extends StatelessWidget {
           borderRadius: BorderRadius.circular(13),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.checkroom_rounded, color: cAmber, size: 17),
+          Icon(Icons.checkroom_rounded, color: cAmber, size: 17),
           const SizedBox(width: 9),
           Expanded(
             child: Column(
@@ -278,7 +278,7 @@ class _PickupCodeCard extends StatelessWidget {
             ..hideCurrentSnackBar()
             ..showSnackBar(SnackBar(
               content: Text(tr('Код скопирован', 'Код көшірілді')),
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               behavior: SnackBarBehavior.floating,
               duration: const Duration(seconds: 2),
             ));
@@ -343,7 +343,7 @@ class _ConfirmReturnButtonState extends State<_ConfirmReturnButton> {
                       strokeWidth: 2, color: Colors.white))
               : const Icon(Icons.inventory_2_rounded, size: 17),
           style: ElevatedButton.styleFrom(
-            backgroundColor: cGreen,
+            backgroundColor: cGreenFill,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import '../../theme/qoima_design.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_user.dart';
@@ -49,10 +50,10 @@ class _MandatoryWarehousePicker extends StatelessWidget {
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: cLine,
                 borderRadius: BorderRadius.circular(2))),
         const SizedBox(height: 16),
-        const Icon(Icons.warehouse_rounded, color: AppTheme.primary, size: 36),
+        Icon(Icons.warehouse_rounded, color: AppTheme.primary, size: 36),
         const SizedBox(height: 12),
         Text(tr('Выберите склад', 'Қойманы таңдаңыз'),
             style: TextStyle(
@@ -69,16 +70,16 @@ class _MandatoryWarehousePicker extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: AppTheme.primary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.warehouse_outlined,
+                child: Icon(Icons.warehouse_outlined,
                     color: AppTheme.primary, size: 20),
               ),
               title: Text(wh.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textPrimary)),
               subtitle: wh.address != null && wh.address!.isNotEmpty
                   ? Text(wh.address!,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppTheme.textHint, fontSize: 12))
                   : null,
               trailing: wh.isMain

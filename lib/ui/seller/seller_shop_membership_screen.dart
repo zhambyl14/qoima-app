@@ -97,7 +97,7 @@ class _SellerShopMembershipScreenState
       body: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Container(
-            decoration: const BoxDecoration(gradient: kGrad),
+            decoration: BoxDecoration(gradient: kGrad),
             child: SafeArea(
               bottom: false,
               child: Padding(
@@ -132,7 +132,7 @@ class _SellerShopMembershipScreenState
               padding: const EdgeInsets.all(16),
               child: Row(children: [
                 QIconTile(
-                    icon: const Icon(Icons.storefront_rounded,
+                    icon: Icon(Icons.storefront_rounded,
                         color: cGreen, size: 20),
                     tone: 'green'),
                 const SizedBox(width: 12),
@@ -154,7 +154,7 @@ class _SellerShopMembershipScreenState
               padding: const EdgeInsets.all(16),
               child: Row(children: [
                 QIconTile(
-                    icon: const Icon(Icons.person_rounded,
+                    icon: Icon(Icons.person_rounded,
                         color: cInk2, size: 20),
                     tone: 'ink'),
                 const SizedBox(width: 12),
@@ -190,7 +190,7 @@ class _SellerShopMembershipScreenState
                         border: Border.all(color: cAmber.withValues(alpha: 0.35)),
                       ),
                       child: Row(children: [
-                        const Icon(Icons.hourglass_top_rounded,
+                        Icon(Icons.hourglass_top_rounded,
                             color: cAmber, size: 20),
                         const SizedBox(width: 10),
                         Expanded(
@@ -210,7 +210,7 @@ class _SellerShopMembershipScreenState
                         onPressed: _busy ? null : _cancelLeave,
                         style: OutlinedButton.styleFrom(
                           foregroundColor: cInk2,
-                          side: const BorderSide(color: cLine, width: 1.5),
+                          side: BorderSide(color: cLine, width: 1.5),
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(15)),
                         ),
@@ -225,11 +225,11 @@ class _SellerShopMembershipScreenState
                   height: 52,
                   child: OutlinedButton.icon(
                     onPressed: _busy ? null : _requestLeave,
-                    icon: const Icon(Icons.logout_rounded, size: 19, color: cRed),
+                    icon: Icon(Icons.logout_rounded, size: 19, color: cRed),
                     label: Text(tr('Покинуть магазин', 'Дүкеннен шығу'),
                         style: manrope(15, FontWeight.w700, color: cRed)),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: cRed, width: 1.5),
+                      side: BorderSide(color: cRed, width: 1.5),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                     ),

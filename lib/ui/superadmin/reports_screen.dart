@@ -182,7 +182,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -215,9 +215,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
               width: 72,
               height: 72,
               decoration:
-                  const BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
+                  BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
               child:
-                  const Icon(Icons.flag_outlined, color: cGreen, size: 34),
+                  Icon(Icons.flag_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Жалоб нет', 'Шағым жоқ'),
@@ -316,7 +316,7 @@ class _ReportCard extends StatelessWidget {
         if (report.storeName.isNotEmpty) ...[
           const SizedBox(height: 8),
           Row(children: [
-            const Icon(Icons.storefront_outlined, size: 14, color: cInk3),
+            Icon(Icons.storefront_outlined, size: 14, color: cInk3),
             const SizedBox(width: 5),
             Text(report.storeName,
                 style: manrope(12, FontWeight.w600, color: cInk3)),

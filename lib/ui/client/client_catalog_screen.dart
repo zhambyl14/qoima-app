@@ -311,7 +311,7 @@ class _ClientCatalogScreenState extends State<ClientCatalogScreen> {
         child: Column(children: [
           // ── Gradient header ─────────────────────────────────────────────
           Container(
-            decoration: const BoxDecoration(gradient: kGrad),
+            decoration: BoxDecoration(gradient: kGrad),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 20, 16),
               child: Row(children: [
@@ -440,7 +440,7 @@ class _ClientCatalogScreenState extends State<ClientCatalogScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       itemCount: types.length,
       separatorBuilder: (_, __) =>
-          const Divider(height: 1, color: cLine2, indent: 76),
+          Divider(height: 1, color: cLine2, indent: 76),
       itemBuilder: (_, i) {
         final t = types[i];
         final count = _typeCount(cat, aud, t);
@@ -476,7 +476,7 @@ class _ClientCatalogScreenState extends State<ClientCatalogScreen> {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: cInk3, size: 22),
+              Icon(Icons.chevron_right_rounded, color: cInk3, size: 22),
             ]),
           ),
         );
@@ -574,7 +574,7 @@ class _ClientCatalogScreenState extends State<ClientCatalogScreen> {
         ),
         child: Row(children: [
           const SizedBox(width: 12),
-          const Icon(Icons.search_rounded, color: cInk3, size: 19),
+          Icon(Icons.search_rounded, color: cInk3, size: 19),
           const SizedBox(width: 8),
           Expanded(
             child: TextField(
@@ -597,7 +597,7 @@ class _ClientCatalogScreenState extends State<ClientCatalogScreen> {
                 suffixIcon: _query.isNotEmpty
                     ? GestureDetector(
                         onTap: () => setState(_clearSearch),
-                        child: const Icon(Icons.close_rounded,
+                        child: Icon(Icons.close_rounded,
                             color: cInk3, size: 18))
                     : null,
               ),

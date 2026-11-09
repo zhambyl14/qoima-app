@@ -117,7 +117,7 @@ class AccountSecurityScreen extends StatelessWidget {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(
+      builder: (_) => Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2)),
     );
     try {
@@ -145,7 +145,7 @@ class _SheetShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
@@ -255,7 +255,7 @@ class _SheetError extends StatelessWidget {
             border: Border.all(color: cRed.withValues(alpha: 0.3)),
           ),
           child: Row(children: [
-            const Icon(Icons.error_outline, color: cRed, size: 18),
+            Icon(Icons.error_outline, color: cRed, size: 18),
             const SizedBox(width: 8),
             Expanded(
                 child: Text(message,

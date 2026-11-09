@@ -10,6 +10,7 @@ import '../../data/services/cloudinary_service.dart';
 import '../../data/services/firestore_service.dart';
 import '../../data/services/return_service.dart';
 import '../../theme/qoima_design.dart';
+import '../../theme/qoima_icons.dart';
 
 import '../../core/lang.dart';
 
@@ -36,11 +37,16 @@ class _AdminShellState extends State<AdminShell> {
   }
 
   static const List<_TabDef> _tabs = [
-    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Главная'),
-    _TabDef(Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Товары'),
-    _TabDef(Icons.receipt_long_outlined, Icons.receipt_long_rounded, 'Продажи'),
-    _TabDef(Icons.bar_chart_outlined, Icons.bar_chart_rounded, 'Аналитика'),
-    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль'),
+    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Главная',
+        kind: QIconKind.yurt),
+    _TabDef(Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Товары',
+        kind: QIconKind.box),
+    _TabDef(Icons.receipt_long_outlined, Icons.receipt_long_rounded, 'Продажи',
+        kind: QIconKind.ledger),
+    _TabDef(Icons.bar_chart_outlined, Icons.bar_chart_rounded, 'Аналитика',
+        kind: QIconKind.chart),
+    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль',
+        kind: QIconKind.tumar),
   ];
 
   static final List<Widget> _screens = [
@@ -62,8 +68,8 @@ class _AdminShellState extends State<AdminShell> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
-              border: const Border(top: BorderSide(color: cLine, width: 1)),
+              color: cSurface.withValues(alpha: 0.92),
+              border: Border(top: BorderSide(color: cLine, width: 1)),
             ),
             // Edge-to-edge (Android 15+) режимде bottomPad жүйелік навбардың
             // өз биіктігін береді — оған тұрақты 26 қоспаймыз, әйтпесе екі
@@ -87,8 +93,11 @@ class _AdminShellState extends State<AdminShell> {
                         QNavPill(
                             active: active,
                             child: Stack(clipBehavior: Clip.none, children: [
-                              Icon(
-                                active ? _tabs[i].activeIcon : _tabs[i].icon,
+                              QNavIcon(
+                                kind: _tabs[i].kind,
+                                fallback: _tabs[i].icon,
+                                fallbackActive: _tabs[i].activeIcon,
+                                active: active,
                                 color: active ? cGreen : cInk3,
                                 size: 24,
                               ),
@@ -129,8 +138,9 @@ class _AdminShellState extends State<AdminShell> {
 
 class _TabDef {
   final IconData icon, activeIcon;
+  final QIconKind kind;
   final String label;
-  const _TabDef(this.icon, this.activeIcon, this.label);
+  const _TabDef(this.icon, this.activeIcon, this.label, {required this.kind});
 }
 
 class _OnlineBadge extends StatefulWidget {

@@ -57,7 +57,7 @@ class CourierOrderCard extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: cAmber,
               borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
@@ -133,7 +133,7 @@ class CourierOrderCard extends StatelessWidget {
                     decoration: BoxDecoration(
                         color: cBg, borderRadius: BorderRadius.circular(11)),
                     child: Row(children: [
-                      const Icon(Icons.sticky_note_2_outlined,
+                      Icon(Icons.sticky_note_2_outlined,
                           size: 15, color: cInk3),
                       const SizedBox(width: 8),
                       Expanded(
@@ -148,7 +148,7 @@ class CourierOrderCard extends StatelessWidget {
                 ...order.items.map((i) => Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Row(children: [
-                        const Icon(Icons.check_box_outline_blank_rounded,
+                        Icon(Icons.check_box_outline_blank_rounded,
                             size: 15, color: cInk3),
                         const SizedBox(width: 8),
                         Expanded(
@@ -198,7 +198,7 @@ class CourierOrderCard extends StatelessWidget {
                     child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.u_turn_left_rounded,
+                          Icon(Icons.u_turn_left_rounded,
                               color: cBlue, size: 17),
                           const SizedBox(width: 9),
                           Expanded(
@@ -228,7 +228,7 @@ class CourierOrderCard extends StatelessWidget {
                 if (order.returnLegDone) ...[
                   const SizedBox(height: 10),
                   Row(children: [
-                    const Icon(Icons.check_circle_rounded,
+                    Icon(Icons.check_circle_rounded,
                         color: cGreen, size: 16),
                     const SizedBox(width: 7),
                     Text(tr('Возврат сдан на склад', 'Қайтарым қоймаға тапсырылды'),
@@ -338,7 +338,7 @@ class CourierOrderCard extends StatelessWidget {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Подтвердить', 'Растау'))),
         ],
       ),
@@ -542,7 +542,7 @@ class _AddressRow extends StatelessWidget {
                   color: cGreenTint,
                   borderRadius: BorderRadius.circular(11),
                 ),
-                child: const Icon(Icons.call_rounded,
+                child: Icon(Icons.call_rounded,
                     color: cGreenDeep, size: 17),
               ),
             ),
@@ -594,7 +594,7 @@ class _HandOverSheetState extends State<_HandOverSheet> {
     return Container(
       constraints: BoxConstraints(
           maxHeight: MediaQuery.of(context).size.height * 0.9),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -670,7 +670,7 @@ class _HandOverSheetState extends State<_HandOverSheet> {
               child:
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  const Icon(Icons.u_turn_left_rounded, color: cAmber, size: 17),
+                  Icon(Icons.u_turn_left_rounded, color: cAmber, size: 17),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -706,7 +706,7 @@ class _HandOverSheetState extends State<_HandOverSheet> {
               ),
               child: Column(children: [
                 Row(children: [
-                  const Icon(Icons.payments_rounded, color: cGreen, size: 18),
+                  Icon(Icons.payments_rounded, color: cGreen, size: 18),
                   const SizedBox(width: 9),
                   Expanded(
                     child: Text(

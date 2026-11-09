@@ -31,6 +31,7 @@ import 'core/lang.dart';
 import 'core/warehouse_context.dart';
 import 'core/locale_context.dart';
 import 'core/push_navigation.dart';
+import 'core/feature_flags.dart';
 import 'l10n/app_localizations.dart';
 
 /// ҚОСЫМШАНЫҢ ІСКЕ ҚОСЫЛУЫ — ЕҢ МАҢЫЗДЫ ЕРЕЖЕ:
@@ -77,7 +78,7 @@ class QoimaBoot extends StatefulWidget {
   State<QoimaBoot> createState() => _QoimaBootState();
 }
 
-class _QoimaBootState extends State<QoimaBoot> {
+class _QoimaBootState extends State<QoimaBoot> with WidgetsBindingObserver {
   _BootStage _stage = _BootStage.loading;
   Object? _error;
   Locale _locale = const Locale('ru');
@@ -89,7 +90,22 @@ class _QoimaBootState extends State<QoimaBoot> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _boot();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Қосымшаға қайта оралғанда superadmin өзгерткен жалаушаларды аламыз.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _supabaseReady) {
+      unawaited(FeatureFlags.instance.refresh());
+    }
   }
 
   /// Қосымша жұмысы үшін МІНДЕТТІ жалғыз қадам — Supabase. Қалғаны
@@ -123,6 +139,18 @@ class _QoimaBootState extends State<QoimaBoot> {
       debugPrint('boot: locale load skipped: $e');
     }
 
+    // Дизайн жалаушалары мен түнгі режим таңдауы — КЭШТЕН (желісіз): бірінші
+    // кадр соңғы белгілі дизайнмен ашылады, түс «жыпылықтамайды».
+    await _bestEffort('design prefs', () async {
+      await FeatureFlags.instance.loadCached();
+      await DesignPrefs.instance.load();
+      FeatureFlags.instance
+          .applyWebPreview(Uri.base.queryParameters['preview']);
+    });
+    syncDesign(
+        platform:
+            WidgetsBinding.instance.platformDispatcher.platformBrightness);
+
     // ── Supabase (міндетті) ────────────────────────────────────────────────
     // Кілт түрін автоматты анықтаймыз: ескі JWT (eyJ...) → anonKey;
     // жаңа кілт (sb_publishable_...) → publishableKey.
@@ -149,6 +177,9 @@ class _QoimaBootState extends State<QoimaBoot> {
 
     if (!mounted) return;
     setState(() => _stage = _BootStage.ready);
+
+    // Жалаушаларды серверден жаңарту — фонда, интерфейсті бөгемейді.
+    unawaited(FeatureFlags.instance.refresh());
 
     // ── Хабарламалар (міндетті емес) ───────────────────────────────────────
     // Бірінші кадрдан КЕЙІН, фонда: Firebase/APNs шақырулары кейде ұзаққа
@@ -205,6 +236,8 @@ class _QoimaBootState extends State<QoimaBoot> {
             ChangeNotifierProvider(create: (_) => WarehouseContext()),
             ChangeNotifierProvider(create: (_) => LocaleContext(_locale)),
             ChangeNotifierProvider(create: (_) => CartProvider()),
+            ChangeNotifierProvider.value(value: FeatureFlags.instance),
+            ChangeNotifierProvider.value(value: DesignPrefs.instance),
           ],
           child: const QoimaApp(),
         );
@@ -242,7 +275,7 @@ class _UiErrorBox extends StatelessWidget {
             tr('Не удалось отобразить этот экран. Попробуйте ещё раз.',
                 'Бұл экранды көрсету мүмкін болмады. Қайталап көріңіз.'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 14,
                 color: cInk2,
                 fontWeight: FontWeight.w500,
@@ -258,12 +291,17 @@ class QoimaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locale = context.watch<LocaleContext>().locale;
+    // Дизайн нұсқасы (superadmin) / түнгі режим (пайдаланушы + жүйе) өзгерсе —
+    // палитра ауысады да, revision арқылы бүкіл ағаш жаңа түстермен қайта құрылады.
+    context.watch<FeatureFlags>();
+    context.watch<DesignPrefs>();
+    syncDesign(platform: MediaQuery.platformBrightnessOf(context));
     return MaterialApp(
       // Тіл ауысқанда бүкіл ағашты мәжбүрлеп қайта құрамыз. tr() статикалық
       // currentLang оқитындықтан (InheritedWidget-ке жазылмайды), кэштелген
       // маршрут мазмұны өздігінен жаңармайды — key өзгеруі MaterialApp астындағы
       // Navigator/экрандардың бәрін жаңа тілде сол сәтте қайта салады.
-      key: ValueKey(locale.languageCode),
+      key: ValueKey('${locale.languageCode}-${QTheme.revision}'),
       // Push тапталғанда (background/cold-start/foreground) ағымдағы
       // shell/таб үстіне дұрыс экранды салу үшін — lib/core/push_navigation.dart.
       navigatorKey: rootNavigatorKey,
@@ -277,8 +315,9 @@ class QoimaApp extends StatelessWidget {
         scaffoldBackgroundColor: cBg,
         colorScheme: ColorScheme.fromSeed(
           seedColor: cGreen,
-          brightness: Brightness.light,
+          brightness: QTheme.isDark ? Brightness.dark : Brightness.light,
           surface: cSurface,
+          onSurface: cInk,
         ),
         splashColor: cGreen.withValues(alpha: 0.08),
         highlightColor: cGreen.withValues(alpha: 0.04),
@@ -302,19 +341,19 @@ class QoimaApp extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kR14),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kR14),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kR14),
-              borderSide: const BorderSide(color: cGreen, width: 1.6)),
+              borderSide: BorderSide(color: cGreen, width: 1.6)),
           errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kR14),
-              borderSide: const BorderSide(color: cRed)),
+              borderSide: BorderSide(color: cRed)),
           focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kR14),
-              borderSide: const BorderSide(color: cRed, width: 1.6)),
+              borderSide: BorderSide(color: cRed, width: 1.6)),
           labelStyle: manrope(14, FontWeight.w500, color: cInk2),
           hintStyle: manrope(14, FontWeight.w500, color: cInk3),
           errorStyle: manrope(12, FontWeight.w600, color: cRedInk),
@@ -322,7 +361,7 @@ class QoimaApp extends StatelessWidget {
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: cGreen,
+            backgroundColor: cGreenFill,
             foregroundColor: Colors.white,
             disabledBackgroundColor: cLine,
             disabledForegroundColor: cInk3,
@@ -337,7 +376,7 @@ class QoimaApp extends StatelessWidget {
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             foregroundColor: cGreenDeep,
-            side: const BorderSide(color: cGreenTint2, width: 1.4),
+            side: BorderSide(color: cGreenTint2, width: 1.4),
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(kR16)),
@@ -357,7 +396,7 @@ class QoimaApp extends StatelessWidget {
         // тұрған тікбұрышты жолақтан гөрі жеңіл көрінеді.
         snackBarTheme: SnackBarThemeData(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: cInk,
+          backgroundColor: cInkFill,
           contentTextStyle: manrope(13.5, FontWeight.w600, color: Colors.white),
           actionTextColor: cGreenBright,
           elevation: 6,
@@ -374,14 +413,14 @@ class QoimaApp extends StatelessWidget {
           titleTextStyle: manrope(18, FontWeight.w800, color: cInk),
           contentTextStyle: manrope(14, FontWeight.w500, color: cInk2),
         ),
-        bottomSheetTheme: const BottomSheetThemeData(
+        bottomSheetTheme: BottomSheetThemeData(
           backgroundColor: cSurface,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(top: Radius.circular(kR24))),
         ),
-        dividerTheme: const DividerThemeData(
+        dividerTheme: DividerThemeData(
           color: cLine,
           thickness: 1,
           space: 1,
@@ -406,7 +445,7 @@ class QoimaApp extends StatelessWidget {
                   : FontWeight.w600,
               color: s.contains(WidgetState.selected) ? cGreen : cInk3)),
         ),
-        progressIndicatorTheme: const ProgressIndicatorThemeData(
+        progressIndicatorTheme: ProgressIndicatorThemeData(
           color: cGreen,
           circularTrackColor: cGreenTint,
         ),
@@ -657,7 +696,7 @@ class _SessionErrorScreen extends StatelessWidget {
                   onPressed: () => AuthService().signOut(),
                   child: Text(
                     tr('Выйти из аккаунта', 'Аккаунттан шығу'),
-                    style: const TextStyle(color: cInk3),
+                    style: TextStyle(color: cInk3),
                   ),
                 ),
               ),
@@ -702,27 +741,31 @@ class _AdminHomeRouterState extends State<_AdminHomeRouter> {
 class _Splash extends StatelessWidget {
   const _Splash();
   @override
-  Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: Color(0xFF00A862),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('Qoima',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 36,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -1)),
-              SizedBox(height: 24),
-              SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                    color: Colors.white, strokeWidth: 2),
-              ),
-            ],
+  Widget build(BuildContext context) => Scaffold(
+        // Жаңа дизайнда — терең изумруд + өрнек; ескіде — бұрынғы жасыл.
+        backgroundColor: QTheme.isV2 ? cPanel : cGreenFill,
+        body: const Stack(children: [
+          QOrnament(),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('Qoima',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 36,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1)),
+                SizedBox(height: 24),
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                      color: Colors.white, strokeWidth: 2),
+                ),
+              ],
+            ),
           ),
-        ),
+        ]),
       );
 }

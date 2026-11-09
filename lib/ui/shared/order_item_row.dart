@@ -131,7 +131,7 @@ class OrderItemRow extends StatelessWidget {
 
   static Widget _placeholder() => Container(
         color: cGreenTint,
-        child: const Icon(Icons.inventory_2_outlined, size: 20, color: cGreen),
+        child: Icon(Icons.inventory_2_outlined, size: 20, color: cGreen),
       );
 
   static Widget _chip(String text, {bool strong = false}) => Container(

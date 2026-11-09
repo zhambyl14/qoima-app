@@ -66,7 +66,7 @@ class _RelatedProductsSectionState extends State<RelatedProductsSection> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 24),
         child: Center(
             child: SizedBox(

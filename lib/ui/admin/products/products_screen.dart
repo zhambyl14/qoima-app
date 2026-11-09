@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/app_user.dart';
 import '../../../core/l10n_ext.dart';
@@ -137,11 +137,11 @@ class _ProductsScreenState extends State<ProductsScreen> {
                         width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
+                            color: cLine,
                             borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 16),
                 Text(ctx.l10n.sortBy,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: cInk)),
@@ -626,7 +626,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                         Container(
                             padding: const EdgeInsets.all(24),
                             decoration: BoxDecoration(
-                                color: cGreen.withValues(alpha: 0.1),
+                                color: cGreenFill.withValues(alpha: 0.1),
                                 shape: BoxShape.circle),
                             child: Icon(Icons.inventory_2_outlined,
                                 size: 48,
@@ -639,7 +639,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                 : _q.isNotEmpty
                                     ? tr('Ничего не найдено', 'Ештеңе табылмады')
                                     : tr('Товаров нет', 'Тауар жоқ'),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
                                 color: cInk2)),
@@ -775,7 +775,7 @@ class _ProductCard extends StatelessWidget {
                   children: [
                     Row(children: [
                       Text(product.brand.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: cGreen,
@@ -789,7 +789,7 @@ class _ProductCard extends StatelessWidget {
                           decoration: BoxDecoration(
                               color: const Color(0xFFF3F4F6),
                               borderRadius: BorderRadius.circular(6)),
-                          child: const Row(mainAxisSize: MainAxisSize.min,
+                          child: Row(mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(Icons.visibility_off_outlined,
                                     size: 11, color: cInk3),
@@ -825,7 +825,7 @@ class _ProductCard extends StatelessWidget {
                     ]),
                     const SizedBox(height: 4),
                     Text(product.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             color: cInk,
@@ -845,7 +845,7 @@ class _ProductCard extends StatelessWidget {
                                 .where((s) => s.isNotEmpty)
                                 .map(trValue)
                                 .join(' · '),
-                            style: const TextStyle(fontSize: 12, color: cInk2),
+                            style: TextStyle(fontSize: 12, color: cInk2),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis),
                       ),
@@ -860,7 +860,7 @@ class _ProductCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(color: cLine)),
                         child: Text(product.articul,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11,
                                 fontFamily: 'monospace',
                                 color: cInk2,
@@ -881,7 +881,7 @@ class _ProductCard extends StatelessWidget {
                         ),
                       ],
                       const Spacer(),
-                      const Icon(Icons.chevron_right_rounded,
+                      Icon(Icons.chevron_right_rounded,
                           color: cInk3, size: 20),
                     ]),
                     // Batch summary from pre-loaded cache (no Firebase call here).
@@ -911,7 +911,7 @@ class _ProductCard extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.only(top: 6),
         child: Text('${activeBatch.sellingPrice.toStringAsFixed(0)} ₸',
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
                 color: cGreen)),
@@ -932,10 +932,10 @@ class _ProductCard extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                     decoration: BoxDecoration(
-                        color: cGreen.withValues(alpha: 0.1),
+                        color: cGreenFill.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(5)),
                     child: Text('${e.key}·${e.value}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 10,
                             color: cGreen,
                             fontWeight: FontWeight.w600)),
@@ -950,7 +950,7 @@ class _ProductCard extends StatelessWidget {
       width: 100,
       height: 115,
       color: const Color(0xFFEEF2FF),
-      child: const Icon(Icons.inventory_2_outlined,
+      child: Icon(Icons.inventory_2_outlined,
           color: cGreen, size: 32));
 }
 
@@ -1024,7 +1024,7 @@ class _WarehousePickerSheet extends StatelessWidget {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: cLine,
                     borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 16),
         Text(tr('Выбор склада', 'Қойма таңдау'),
@@ -1044,7 +1044,7 @@ class _WarehousePickerSheet extends StatelessWidget {
                       style: TextStyle(fontSize: 11, color: cInk3))
                   : null,
               trailing: wh.id == currentId
-                  ? const Icon(Icons.check_rounded, color: cGreen)
+                  ? Icon(Icons.check_rounded, color: cGreen)
                   : null,
               onTap: () => onSelect(wh),
             )),
@@ -1121,7 +1121,7 @@ class _SortOption extends StatelessWidget {
                       color:
                           selected ? cGreen : cInk))),
           if (selected)
-            const Icon(Icons.check_rounded, color: cGreen, size: 20),
+            Icon(Icons.check_rounded, color: cGreen, size: 20),
         ]),
       ),
     );

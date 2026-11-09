@@ -112,7 +112,7 @@ class _CouriersScreenState extends State<CouriersScreen> {
               child: _tab == 3
                   ? const CourierOrdersTab()
                   : snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -255,7 +255,7 @@ class _CourierCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(children: [
-                const Icon(Icons.location_city_outlined,
+                Icon(Icons.location_city_outlined,
                     size: 16, color: cInk3),
                 const SizedBox(width: 8),
                 Expanded(
@@ -284,7 +284,7 @@ class _CourierCard extends StatelessWidget {
                   onPressed: courier.city.isEmpty ? null : onApprove,
                   icon: const Icon(Icons.check_rounded, size: 17),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: cGreen,
+                    backgroundColor: cGreenFill,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -299,9 +299,9 @@ class _CourierCard extends StatelessWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: onBlock,
-                  icon: const Icon(Icons.block_rounded, size: 17, color: cRed),
+                  icon: Icon(Icons.block_rounded, size: 17, color: cRed),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: cLine),
+                    side: BorderSide(color: cLine),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
@@ -323,7 +323,7 @@ class _CityPickerSheet extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         constraints: BoxConstraints(
             maxHeight: MediaQuery.of(context).size.height * 0.7),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -351,7 +351,7 @@ class _CityPickerSheet extends StatelessWidget {
                       style: manrope(14.5, FontWeight.w700,
                           color: selected ? cGreenDeep : cInk)),
                   trailing: selected
-                      ? const Icon(Icons.check_circle_rounded,
+                      ? Icon(Icons.check_circle_rounded,
                           color: cGreen, size: 20)
                       : null,
                 );

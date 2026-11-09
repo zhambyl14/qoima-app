@@ -130,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
         // ── Ақ төменгі парақ (форма) ──────────────────────────────────────
         Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: cBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
           ),
@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: manrope(24, FontWeight.w800, color: cInk)),
               const SizedBox(height: 7),
               Row(children: [
-                const Icon(Icons.verified_user_rounded,
+                Icon(Icons.verified_user_rounded,
                     color: cGreen, size: 16),
                 const SizedBox(width: 6),
                 Flexible(

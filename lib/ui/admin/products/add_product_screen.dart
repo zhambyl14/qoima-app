@@ -297,7 +297,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
               child: Text(tr('Отмена', 'Бас тарту'))),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: cGreen, foregroundColor: Colors.white),
+                backgroundColor: cGreenFill, foregroundColor: Colors.white),
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
             child: Text(tr('Сохранить', 'Сақтау')),
           ),
@@ -318,7 +318,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(tr('Пресет сохранён', 'Пресет сақталды')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ));
@@ -472,7 +472,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       locale: const Locale('ru'),
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
-          colorScheme: const ColorScheme.light(
+          colorScheme: ColorScheme.light(
             primary: cGreen,
             onPrimary: Colors.white,
             surface: Colors.white,
@@ -543,7 +543,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: cLine,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 16),
             Icon(Icons.photo_camera_rounded, color: cGreen, size: 34),
@@ -565,7 +565,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     onPressed: () => Navigator.pop(context, true),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cInk2,
-                      side: const BorderSide(color: cLine),
+                      side: BorderSide(color: cLine),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14)),
                     ),
@@ -581,7 +581,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   child: ElevatedButton.icon(
                     onPressed: () => Navigator.pop(context, false),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreen,
+                      backgroundColor: cGreenFill,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -646,16 +646,16 @@ class _AddProductScreenState extends State<AddProductScreen> {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: cLine,
                   borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 16),
           ListTile(
               leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                      color: cGreen.withValues(alpha: 0.1),
+                      color: cGreenFill.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.camera_alt_outlined, color: cGreen)),
+                  child: Icon(Icons.camera_alt_outlined, color: cGreen)),
               title: Text(tr('Сфотографировать', 'Суретке түсіру'),
                   style: TextStyle(fontWeight: FontWeight.w500)),
               subtitle: Text(tr('Камера телефона', 'Телефон камерасы')),
@@ -664,10 +664,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
               leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                      color: cGreen.withValues(alpha: 0.1),
+                      color: cGreenFill.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8)),
                   child:
-                      const Icon(Icons.photo_library_outlined, color: cGreen)),
+                      Icon(Icons.photo_library_outlined, color: cGreen)),
               title: Text(tr('Из галереи', 'Галереядан'),
                   style: TextStyle(fontWeight: FontWeight.w500)),
               subtitle: Text(tr('До $_remainingSlots фото сразу',
@@ -857,7 +857,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       '$totalN түс варианты қоймаға қосылды!')),
             ),
           ]),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -934,7 +934,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             child: Column(children: [
           // Header
           Container(
-            decoration: const BoxDecoration(gradient: kGrad),
+            decoration: BoxDecoration(gradient: kGrad),
             child: SafeArea(
               bottom: false,
               child: Padding(
@@ -1067,7 +1067,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           // Bottom buttons
           Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            decoration: BoxDecoration(color: Colors.white, boxShadow: [
+            decoration: BoxDecoration(color: cSurface, boxShadow: [
               BoxShadow(
                   color: Colors.black.withValues(alpha: 0.06),
                   blurRadius: 12,
@@ -1080,7 +1080,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     child: OutlinedButton(
                         onPressed: () => setState(() => _step--),
                         style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: cLine),
+                            side: BorderSide(color: cLine),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                             padding: const EdgeInsets.symmetric(vertical: 14)),
@@ -1101,7 +1101,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                               }
                             },
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: cGreen,
+                          backgroundColor: cGreenFill,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12)),
@@ -1158,7 +1158,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Icon(Icons.help_outline_rounded, color: cAmber, size: 18),
+            Icon(Icons.help_outline_rounded, color: cAmber, size: 18),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -1168,7 +1168,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             ),
             GestureDetector(
               onTap: () => setState(() => _similarDismissed = true),
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.only(left: 6),
                 child: Icon(Icons.close_rounded, size: 17, color: cInk3),
               ),
@@ -1181,7 +1181,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: cSurface,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(children: [
@@ -1220,7 +1220,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 9, vertical: 6),
                       decoration: BoxDecoration(
-                          color: cGreen,
+                          color: cGreenFill,
                           borderRadius: BorderRadius.circular(9)),
                       child: Text(tr('Завоз', 'Завоз'),
                           style: manrope(11.5, FontWeight.w800,
@@ -1244,7 +1244,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: cSurface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(tr('Повторный завоз?', 'Қайта завоз ба?'),
             style: manrope(16, FontWeight.w800, color: cInk)),
@@ -1260,7 +1260,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Да, завоз', 'Иә, завоз'))),
         ],
       ),
@@ -1311,7 +1311,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(children: [
-              const Icon(Icons.arrow_upward_rounded, size: 16, color: cBlue),
+              Icon(Icons.arrow_upward_rounded, size: 16, color: cBlue),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -1430,7 +1430,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             maxLines: 4,
             minLines: 3,
             textCapitalization: TextCapitalization.sentences,
-            style: const TextStyle(fontSize: 15, color: cInk),
+            style: TextStyle(fontSize: 15, color: cInk),
             decoration: InputDecoration(
                 labelText:
                     tr('Описание (необязательно)', 'Сипаттама (міндетті емес)'),
@@ -1439,16 +1439,16 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     'Расскажите о товаре: посадка, особенности, с чем носить…',
                     'Тауар туралы айтыңыз: пішімі, ерекшеліктері, немен киюге болады…'),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: cSurface,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: cGreen, width: 1.5)))),
+                    borderSide: BorderSide(color: cGreen, width: 1.5)))),
       ]);
 
   static const Map<String, String> _seasonIcons = {
@@ -1479,7 +1479,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          const Icon(Icons.palette_outlined, size: 16, color: cBlue),
+          Icon(Icons.palette_outlined, size: 16, color: cBlue),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1513,13 +1513,13 @@ class _AddProductScreenState extends State<AddProductScreen> {
               const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(9),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(9),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(9),
-              borderSide: const BorderSide(color: cGreen, width: 1.5)),
+              borderSide: BorderSide(color: cGreen, width: 1.5)),
         );
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -1562,7 +1562,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
         ),
         GestureDetector(
           onTap: () => _removeVariant(key),
-          child: const Padding(
+          child: Padding(
             padding: EdgeInsets.all(4),
             child: Icon(Icons.close_rounded, size: 18, color: cInk3),
           ),
@@ -1645,7 +1645,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   Border.all(color: cGreen.withValues(alpha: 0.4), width: 1),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.palette_outlined, size: 15, color: cGreenDeep),
+              Icon(Icons.palette_outlined, size: 15, color: cGreenDeep),
               const SizedBox(width: 6),
               Text(tr('Свой цвет', 'Өз түсі'),
                   style: manrope(13, FontWeight.w700, color: cGreenDeep)),
@@ -1722,18 +1722,18 @@ class _AddProductScreenState extends State<AddProductScreen> {
       isExpanded: true,
       decoration: InputDecoration(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: cSurface,
         hintText: tr('Выберите тип', 'Түрін таңдаңыз'),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: cLine)),
+            borderSide: BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: cLine)),
+            borderSide: BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: cGreen, width: 1.5)),
+            borderSide: BorderSide(color: cGreen, width: 1.5)),
       ),
       items: [
         ...types
@@ -1741,10 +1741,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
         DropdownMenuItem(
           value: _customTypeOption,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.edit_outlined, size: 16, color: cGreen),
+            Icon(Icons.edit_outlined, size: 16, color: cGreen),
             const SizedBox(width: 6),
             Text(tr('Свой вариант…', 'Өз нұсқасы…'),
-                style: const TextStyle(
+                style: TextStyle(
                     color: cGreen, fontWeight: FontWeight.w600)),
           ]),
         ),
@@ -1796,16 +1796,16 @@ class _AddProductScreenState extends State<AddProductScreen> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: cSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: cLine)),
           child: Row(children: [
             Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                    color: cGreen.withValues(alpha: 0.1),
+                    color: cGreenFill.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8)),
-                child: const Icon(Icons.calendar_today_outlined,
+                child: Icon(Icons.calendar_today_outlined,
                     color: cGreen, size: 18)),
             const SizedBox(width: 12),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1815,11 +1815,11 @@ class _AddProductScreenState extends State<AddProductScreen> {
               const SizedBox(height: 2),
               Text(
                   '${_dateArrived.day.toString().padLeft(2, '0')}.${_dateArrived.month.toString().padLeft(2, '0')}.${_dateArrived.year}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w700, color: cInk)),
             ]),
             const Spacer(),
-            const Icon(Icons.edit_outlined, color: cGreen, size: 18),
+            Icon(Icons.edit_outlined, color: cGreen, size: 18),
           ]),
         ),
       ),
@@ -1829,7 +1829,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: cSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: cLine)),
           child:
@@ -1839,7 +1839,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                       color: cRedTint, borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.arrow_downward_rounded,
+                  child: Icon(Icons.arrow_downward_rounded,
                       color: cRed, size: 18)),
               const SizedBox(width: 10),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1863,9 +1863,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))
                 ],
                 onChanged: (_) => setState(() {}),
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 22, fontWeight: FontWeight.w700, color: cInk),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                     hintText: '0',
                     hintStyle: TextStyle(color: cInk3, fontSize: 22),
                     suffixText: '₸',
@@ -1884,7 +1884,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: cSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: cLine)),
           child:
@@ -1895,7 +1895,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   decoration: BoxDecoration(
                       color: cGreenTint,
                       borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.arrow_upward_rounded,
+                  child: Icon(Icons.arrow_upward_rounded,
                       color: cGreen, size: 18)),
               const SizedBox(width: 10),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1919,9 +1919,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))
                 ],
                 onChanged: (_) => setState(() {}),
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 22, fontWeight: FontWeight.w700, color: cInk),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                     hintText: '0',
                     hintStyle: TextStyle(color: cInk3, fontSize: 22),
                     suffixText: '₸',
@@ -1994,7 +1994,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
               child: Text(tr('Отмена', 'Бас тарту'))),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: cGreen, foregroundColor: Colors.white),
+                backgroundColor: cGreenFill, foregroundColor: Colors.white),
             onPressed: () {
               final size = ctrl.text.trim();
               Navigator.pop(ctx);
@@ -2087,7 +2087,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       ],
                       style: manrope(34, FontWeight.w800,
                           color: cInk, letterSpacing: -1),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         isDense: true,
                         hintText: '0',
                         hintStyle: TextStyle(color: cInk3),
@@ -2107,7 +2107,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                          color: cGreen,
+                          color: cGreenFill,
                           borderRadius: BorderRadius.circular(14)),
                       child: const Icon(Icons.add_rounded,
                           color: Colors.white, size: 22)),
@@ -2242,7 +2242,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                              color: cGreen,
+                              color: cGreenFill,
                               borderRadius: BorderRadius.circular(4)),
                           child: Text(tr('РЕКОМЕНДУЕТСЯ', 'ҰСЫНЫЛАДЫ'),
                               style: const TextStyle(
@@ -2250,7 +2250,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700))),
                     Text(label,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: cGreen),
@@ -2258,7 +2258,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 2),
                     Text(desc,
-                        style: const TextStyle(fontSize: 10, color: cInk2)),
+                        style: TextStyle(fontSize: 10, color: cInk2)),
                   ]))),
       if (onDelete != null)
         Positioned(
@@ -2269,7 +2269,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration:
-                  const BoxDecoration(color: cRed, shape: BoxShape.circle),
+                  BoxDecoration(color: cRed, shape: BoxShape.circle),
               child: const Icon(Icons.close, color: Colors.white, size: 10),
             ),
           ),
@@ -2283,12 +2283,12 @@ class _AddProductScreenState extends State<AddProductScreen> {
       return Center(
           child: Column(children: [
         const SizedBox(height: 40),
-        const Icon(Icons.arrow_back, size: 48, color: cInk3),
+        Icon(Icons.arrow_back, size: 48, color: cInk3),
         const SizedBox(height: 12),
         Text(
             tr('Вернитесь и выберите тип товара и цвет',
                 'Артқа оралып, тауар түрі мен түсін таңдаңыз'),
-            style: const TextStyle(color: cInk2, fontSize: 15)),
+            style: TextStyle(color: cInk2, fontSize: 15)),
         const SizedBox(height: 16),
         ElevatedButton(
             onPressed: () => setState(() => _step = 0),
@@ -2375,7 +2375,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
               border: Border.all(color: cBlue.withValues(alpha: 0.3)),
             ),
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              const Icon(Icons.copy_rounded, size: 15, color: cBlue),
+              Icon(Icons.copy_rounded, size: 15, color: cBlue),
               const SizedBox(width: 8),
               Text(
                   tr('Скопировать размеры с «${_variantLabel(donor)}»',
@@ -2395,7 +2395,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
           child: Opacity(
             opacity: _totalPairs > 0 ? 1 : 0.4,
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.bookmark_add_outlined, size: 15, color: cGreen),
+              Icon(Icons.bookmark_add_outlined, size: 15, color: cGreen),
               const SizedBox(width: 4),
               Text(tr('Сохранить как пресет', 'Пресет етіп сақтау'),
                   style: manrope(11.5, FontWeight.w700, color: cGreen)),
@@ -2532,7 +2532,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   }),
                   child: Container(
                     padding: const EdgeInsets.all(3),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                         color: cRed, shape: BoxShape.circle),
                     child:
                         const Icon(Icons.close, color: Colors.white, size: 11),
@@ -2564,7 +2564,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(children: [
-            const Icon(Icons.info_outline, size: 16, color: cBlue),
+            Icon(Icons.info_outline, size: 16, color: cBlue),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -2592,7 +2592,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.add_a_photo_outlined,
+                      Icon(Icons.add_a_photo_outlined,
                           size: 32, color: cGreen),
                       const SizedBox(height: 8),
                       Text(tr('Добавить фото', 'Фото қосу'),
@@ -2603,7 +2603,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       Text(
                           tr('Можно выбрать до $_remainingSlots сразу',
                               'Бірден $_remainingSlots дейін таңдауға болады'),
-                          style: const TextStyle(color: cInk3, fontSize: 11)),
+                          style: TextStyle(color: cInk3, fontSize: 11)),
                     ])),
           ),
         if (_remainingSlots > 0) const SizedBox(height: 16),
@@ -2615,7 +2615,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       '${trValue(_baseColor(_activeColor ?? ''))}: ${_activeImages.length} / $_maxImages фото')
                   : tr('Добавлено: ${_activeImages.length} / $_maxImages фото',
                       'Қосылды: ${_activeImages.length} / $_maxImages фото'),
-              style: const TextStyle(fontWeight: FontWeight.w600, color: cInk)),
+              style: TextStyle(fontWeight: FontWeight.w600, color: cInk)),
           const SizedBox(height: 10),
           GridView.builder(
             shrinkWrap: true,
@@ -2654,7 +2654,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                              color: cGreen,
+                              color: cGreenFill,
                               borderRadius: BorderRadius.circular(4)),
                           child: Text(tr('Главное', 'Басты'),
                               style: TextStyle(
@@ -2669,7 +2669,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
         Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-                color: Colors.white,
+                color: cSurface,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: cLine)),
             child:
@@ -2736,15 +2736,15 @@ class _StepHeader extends StatelessWidget {
         Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-                color: cGreen.withValues(alpha: 0.1),
+                color: cGreenFill.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12)),
             child: Icon(icon, color: cGreen, size: 22)),
         const SizedBox(width: 12),
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w700, color: cInk)),
-          Text(subtitle, style: const TextStyle(fontSize: 12, color: cInk2)),
+          Text(subtitle, style: TextStyle(fontSize: 12, color: cInk2)),
         ]),
       ]);
 }
@@ -2754,7 +2754,7 @@ class _Label extends StatelessWidget {
   const _Label(this.text);
   @override
   Widget build(BuildContext context) => Text(text,
-      style: const TextStyle(
+      style: TextStyle(
           fontSize: 13, fontWeight: FontWeight.w600, color: cInk2));
 }
 
@@ -2770,22 +2770,22 @@ class _Field extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TextFormField(
       controller: controller,
-      style: const TextStyle(fontSize: 15, color: cInk),
+      style: TextStyle(fontSize: 15, color: cInk),
       decoration: InputDecoration(
           labelText: label,
           hintText: hint,
           prefixIcon: Icon(icon, color: cGreen, size: 20),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: cSurface,
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: cGreen, width: 1.5))));
+              borderSide: BorderSide(color: cGreen, width: 1.5))));
 }
 
 class _SelectChip extends StatelessWidget {
@@ -2819,10 +2819,10 @@ class _SummaryRow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(children: [
-        Text(label, style: const TextStyle(fontSize: 13, color: cInk2)),
+        Text(label, style: TextStyle(fontSize: 13, color: cInk2)),
         const Spacer(),
         Text(value,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 13, fontWeight: FontWeight.w600, color: cInk)),
       ]));
 }

@@ -139,7 +139,7 @@ class _ImageCropScreenState extends State<ImageCropScreen> {
           Expanded(
             child: Center(
               child: !ready
-                  ? const CircularProgressIndicator(
+                  ? CircularProgressIndicator(
                       color: cGreen, strokeWidth: 2)
                   : LayoutBuilder(builder: (context, box) {
                       final side = box.maxWidth < box.maxHeight
@@ -213,7 +213,7 @@ class _ImageCropScreenState extends State<ImageCropScreen> {
                     child: ElevatedButton(
                       onPressed: (_busy || !ready) ? null : _confirm,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreen,
+                        backgroundColor: cGreenFill,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

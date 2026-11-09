@@ -110,7 +110,7 @@ class OrderMoneyCard extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.receipt_long_rounded, size: 15, color: cInk3),
+          Icon(Icons.receipt_long_rounded, size: 15, color: cInk3),
           const SizedBox(width: 7),
           Text(tr('Расчёт', 'Есеп-қисап'),
               style: manrope(11.5, FontWeight.w800, color: cInk3)),

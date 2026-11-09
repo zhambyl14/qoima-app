@@ -159,8 +159,8 @@ class _PromoEditSheetState extends State<_PromoEditSheet> {
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom),
       child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         constraints: BoxConstraints(
@@ -210,12 +210,12 @@ class _PromoEditSheetState extends State<_PromoEditSheet> {
                       onPressed: _generating ? null : _generate,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: cGreen,
-                        side: const BorderSide(color: cGreen),
+                        side: BorderSide(color: cGreen),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                       ),
                       icon: _generating
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 14,
                               height: 14,
                               child: CircularProgressIndicator(
@@ -277,7 +277,7 @@ class _PromoEditSheetState extends State<_PromoEditSheet> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(children: [
-                      const Icon(Icons.info_outline_rounded, color: cGreenDeep, size: 18),
+                      Icon(Icons.info_outline_rounded, color: cGreenDeep, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(

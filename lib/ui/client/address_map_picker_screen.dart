@@ -219,7 +219,7 @@ class _PickedPin extends StatelessWidget {
   const _PickedPin();
 
   @override
-  Widget build(BuildContext context) => const Stack(
+  Widget build(BuildContext context) => Stack(
         alignment: Alignment.topCenter,
         children: [
           Icon(Icons.location_on_rounded, color: cGreen, size: 42),
@@ -249,7 +249,7 @@ class _MapBtn extends StatelessWidget {
             width: 40,
             height: 40,
             child: loading
-                ? const Center(
+                ? Center(
                     child: SizedBox(
                         width: 16,
                         height: 16,

@@ -284,7 +284,7 @@ class _StoresMapScreenState extends State<StoresMapScreen> {
               ],
             ),
             if (_loading)
-              const Positioned.fill(
+              Positioned.fill(
                 child: ColoredBox(
                   color: Color(0x33000000),
                   child: Center(
@@ -380,7 +380,7 @@ class _MapBtn extends StatelessWidget {
             width: 40,
             height: 40,
             child: loading
-                ? const Center(
+                ? Center(
                     child: SizedBox(
                         width: 16,
                         height: 16,
@@ -508,7 +508,7 @@ class _StoreFloatingCard extends StatelessWidget {
                           : null,
                     ),
                     child: store.logoUrl.isEmpty
-                        ? const Icon(Icons.storefront_rounded, color: cGreenDeep, size: 22)
+                        ? Icon(Icons.storefront_rounded, color: cGreenDeep, size: 22)
                         : null,
                   ),
                   const SizedBox(width: 10),
@@ -536,7 +536,7 @@ class _StoreFloatingCard extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: onClose,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.only(left: 4),
                       child: Icon(Icons.close_rounded, size: 18, color: cInk3),
                     ),
@@ -554,7 +554,7 @@ class _StoreFloatingCard extends StatelessWidget {
                     if (distanceLabel != null) const SizedBox(width: 8),
                   ],
                   if (distanceLabel != null) ...[
-                    const Icon(Icons.directions_walk_rounded, size: 14, color: cInk3),
+                    Icon(Icons.directions_walk_rounded, size: 14, color: cInk3),
                     const SizedBox(width: 2),
                     Text(distanceLabel!,
                         style: manrope(11.5, FontWeight.w600, color: cInk3)),
@@ -574,7 +574,7 @@ class _StoreFloatingCard extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: onViewStore,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: cGreen,
+                          backgroundColor: cGreenFill,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           padding: EdgeInsets.zero,
@@ -594,11 +594,11 @@ class _StoreFloatingCard extends StatelessWidget {
                       onPressed: onOpenMaps,
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.zero,
-                        side: const BorderSide(color: cLine),
+                        side: BorderSide(color: cLine),
                         shape:
                             RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
                       ),
-                      child: const Icon(Icons.open_in_new_rounded, size: 16, color: cInk2),
+                      child: Icon(Icons.open_in_new_rounded, size: 16, color: cInk2),
                     ),
                   ),
                 ]),

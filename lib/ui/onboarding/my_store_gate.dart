@@ -126,7 +126,7 @@ class _RequestFlow extends StatelessWidget {
 class _Loading extends StatelessWidget {
   const _Loading();
   @override
-  Widget build(BuildContext context) => const Scaffold(
+  Widget build(BuildContext context) => Scaffold(
         backgroundColor: cBg,
         body: Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2),

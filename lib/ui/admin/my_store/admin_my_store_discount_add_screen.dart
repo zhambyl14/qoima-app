@@ -268,7 +268,7 @@ class _AdminMyStoreDiscountAddScreenState
               const SizedBox(height: 12),
 
               if (_loadingProducts)
-                const Center(child: Padding(
+                Center(child: Padding(
                   padding: EdgeInsets.all(24),
                   child: CircularProgressIndicator(color: cGreen)))
               else ...[
@@ -283,7 +283,7 @@ class _AdminMyStoreDiscountAddScreenState
               QCard(
                 child: Column(children: [
                   Row(children: [
-                    const Icon(Icons.calendar_today_rounded, color: cGreen, size: 20),
+                    Icon(Icons.calendar_today_rounded, color: cGreen, size: 20),
                     const SizedBox(width: 11),
                     Expanded(child: Text(tr('Ограничить по времени', 'Уақыт шектеу'), style: manrope(14, FontWeight.w700, color: cInk))),
                     MSToggle(on: _hasLimit, onTap: () => setState(() => _hasLimit = !_hasLimit)),
@@ -376,7 +376,7 @@ class _AdminMyStoreDiscountAddScreenState
                                 Text(p.brand, style: manrope(11.5, FontWeight.w500, color: cInk3)),
                             ]),
                           ),
-                          const Icon(Icons.add_circle_outline_rounded, color: cGreen, size: 20),
+                          Icon(Icons.add_circle_outline_rounded, color: cGreen, size: 20),
                         ]),
                       ),
                     );
@@ -445,11 +445,11 @@ class _AdminMyStoreDiscountAddScreenState
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: sel ? cRed : cLine, width: sel ? 5.5 : 1.5),
-                  color: Colors.white,
+                  color: cSurface,
                 ),
               ),
               const SizedBox(width: 12),
-              const Icon(Icons.warehouse_outlined, color: cInk3, size: 20),
+              Icon(Icons.warehouse_outlined, color: cInk3, size: 20),
               const SizedBox(width: 10),
               Expanded(child: Text(w.name, style: manrope(14, FontWeight.w700, color: sel ? cRed : cInk))),
             ]),
@@ -474,13 +474,13 @@ class _SelectedChip extends StatelessWidget {
           border: Border.all(color: cRed.withValues(alpha: 0.3)),
         ),
         child: Row(children: [
-          const Icon(Icons.check_circle_rounded, color: cRed, size: 18),
+          Icon(Icons.check_circle_rounded, color: cRed, size: 18),
           const SizedBox(width: 10),
           Expanded(child: Text(label, style: manrope(13.5, FontWeight.w700, color: cInk),
               maxLines: 1, overflow: TextOverflow.ellipsis)),
           GestureDetector(
             onTap: onClear,
-            child: const Icon(Icons.close_rounded, color: cInk3, size: 18),
+            child: Icon(Icons.close_rounded, color: cInk3, size: 18),
           ),
         ]),
       );

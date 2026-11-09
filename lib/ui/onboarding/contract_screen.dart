@@ -34,8 +34,8 @@ class ContractScreen extends StatelessWidget {
             canDebug: false,
             allowPrinting: false,
             allowSharing: false,
-            scrollViewDecoration: const BoxDecoration(color: cBg),
-            loadingWidget: const Center(
+            scrollViewDecoration: BoxDecoration(color: cBg),
+            loadingWidget: Center(
               child: CircularProgressIndicator(color: cGreen, strokeWidth: 2),
             ),
           ),

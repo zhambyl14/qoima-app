@@ -73,7 +73,7 @@ class _TermsScreenState extends State<TermsScreen> {
                       child: Container(
                           height: 4,
                           decoration: BoxDecoration(
-                              color: cGreen,
+                              color: cGreenFill,
                               borderRadius: BorderRadius.circular(2)))),
                   const SizedBox(width: 6),
                   Expanded(
