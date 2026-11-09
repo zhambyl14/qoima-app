@@ -13,5 +13,5 @@ J=$(ffmpeg -v info -i ${v}_mix_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_f
 MI=$(echo "$J"|python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'])"); MTP=$(echo "$J"|python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_tp'])")
 ML=$(echo "$J"|python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_lra'])"); MT=$(echo "$J"|python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_thresh'])"); OFF=$(echo "$J"|python3 -c "import json,sys;d=json.load(sys.stdin);print(d['target_offset'])")
 mkdir -p ../out
-ffmpeg -y -v error -i video_$v.mp4 -i ${v}_mix_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$ML:measured_thresh=$MT:offset=$OFF:linear=true,aresample=48000" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest ../out/qoima_$v.mp4
+ffmpeg -y -v error -i video_$v.mp4 -i ${v}_mix_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$ML:measured_thresh=$MT:offset=$OFF:linear=true,alimiter=limit=0.79:level=false:attack=2:release=60,aresample=48000" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest ../out/qoima_$v.mp4
 echo built ../out/qoima_$v.mp4
