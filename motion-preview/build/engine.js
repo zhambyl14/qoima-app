@@ -81,6 +81,7 @@ function withT(ctx, fn) { ctx.save(); fn(); ctx.restore(); }
 const SKIN = { a: '#E3B08A', b: '#F1C4A0', c: '#D9A47F', d: '#EDBE98', e: '#F7D0B0', f: '#C98E68' };
 const PEOPLE = {
   owner:  { skin: SKIN.a, body: C.navy, body2: '#183050', pants: '#16202c', shoe: C.ink, hair: '#2b2b2e', hairStyle: 'owner', wide: 1.35, legW: 50, outfit: 'suit' },
+  marat:  { skin: SKIN.b, body: '#3A6EA5', pants: '#1f2937', shoe: '#fff', hair: '#141414', hairStyle: 'side', wide: 1.08, legW: 38, outfit: 'jacket' },
   yeraly: { skin: SKIN.a, body: '#FFFFFF', pants: '#3b4a56', shoe: '#fff', hair: C.ink, hairStyle: 'short', wide: 1, legW: 36, outfit: 'apron' },
   sly:    { skin: SKIN.d, body: '#7a7f8c', pants: '#2b2f3a', shoe: '#555', hair: '#4b3320', hairStyle: 'side', wide: 1, legW: 36, outfit: 'sweater' },
   seller3:{ skin: SKIN.c, body: '#FFFFFF', pants: '#2b3a4a', shoe: '#fff', hair: '#1b1b1b', hairStyle: 'cap', wide: 1, legW: 36, outfit: 'apron', cap: C.green },

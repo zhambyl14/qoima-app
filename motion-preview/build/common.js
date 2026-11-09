@@ -77,3 +77,76 @@ function endCard(ctx, u, cues) {
   const sp = seg(u, 1.6, 2.3);
   if (sp > 0 && sp < 1) burst(ctx, W / 2 + 330, 1200, sp * 1.1, 10, '#fff', 3, 160);
 }
+
+// ── story videos: hook title + end card with stores ───────────────────────
+// hook: large kinetic title over a dimmed frame, first ~3 s
+function hookTitle(ctx, u, text, t1 = 3.0) {
+  if (u > t1 + 0.5) return;
+  const a = E.outC(seg(u, 0, 0.25)) * (1 - E.inC(seg(u, t1, t1 + 0.45)));
+  ctx.save(); ctx.globalAlpha = 0.55 * a;
+  const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, 'rgba(11,21,18,0.95)'); g.addColorStop(1, 'rgba(11,21,18,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.font = font(900, 84);
+  // last line highlighted as a block
+  const ls = wrap(ctx, text, 900);
+  const hl = ls.map((l, i) => i === ls.length - 1 ? l.split(' ').map(w => '*' + w + '*').join(' ') : l);
+  headline(ctx, u, 0.05, t1, hl, { y: 300, size: 84, color: '#fff', hcolor: C.green, htext: '#fff', stagger: 0.06 });
+  ctx.restore();
+}
+function badge(ctx, x, y, label, icon) {
+  ctx.save(); ctx.translate(x, y);
+  shadowOn(ctx, 24, 10, 0.25); fillRR(ctx, -190, -56, 380, 112, 28, C.ink); shadowOff(ctx);
+  // icon
+  ctx.save(); ctx.translate(-130, 0);
+  if (icon === 'play') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-22, -28); ctx.lineTo(28, 0); ctx.lineTo(-22, 28); ctx.closePath(); ctx.fill(); ctx.fillStyle = C.green; ctx.beginPath(); ctx.moveTo(-22, -28); ctx.lineTo(4, 0); ctx.lineTo(-22, 28); ctx.closePath(); ctx.fill(); }
+  else { circle(ctx, 0, 0, 30, '#fff'); text(ctx, 'A', 0, 2, font(900, 38), C.ink); }
+  ctx.restore();
+  text(ctx, label, -80, 2, font(800, 40), '#fff', 'left');
+  ctx.restore();
+}
+function storyEnd(ctx, u) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#00B56A'); g.addColorStop(1, C.greenDeep);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const R = rng(i + 140); const d = 0.3 + R() * 0.7;
+    const x = R() * 1400 - 160 + Math.sin(u * 0.6 + i) * 18 * d, y = R() * 2100 - 90 - u * 24 * d;
+    ctx.save(); ctx.globalAlpha = 0.1 * d; ctx.translate(x, y); ctx.rotate(R() * 0.6 - 0.3);
+    const s = 120 + d * 160; ctx.drawImage(LOGOW, -s / 2, -s / 2, s, s); ctx.restore();
+  }
+  const ls = spring(u - 0.1, 1.3, 5);
+  ctx.save(); ctx.translate(W / 2, 600); ctx.scale(ls, ls); ctx.rotate((1 - clamp(ls)) * -0.4);
+  shadowOn(ctx, 70, 30, 0.35); fillRR(ctx, -150, -150, 300, 300, 70, '#fff'); shadowOff(ctx);
+  ctx.save(); rr(ctx, -132, -132, 264, 264, 58); ctx.clip(); ctx.drawImage(LOGO, -132, -132, 264, 264); ctx.restore(); ctx.restore();
+  const wm = spring(u - 0.4, 1.4, 6);
+  ctx.save(); ctx.globalAlpha = clamp((u - 0.4) * 5); ctx.translate(W / 2, 880 + (1 - wm) * 80);
+  ctx.font = font(900, 140); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('Qoima.kz', 0, 0); ctx.restore();
+  headline(ctx, u, 0.75, 99, [T('*Тегін* қолданыңыз', 'Пользуйтесь *бесплатно*')], { y: 1060, size: 80, color: '#fff', hcolor: '#fff', htext: C.greenDeep, rot: 0.08 });
+  const b1 = E.outBack(seg(u, 1.2, 1.55)), b2 = E.outBack(seg(u, 1.35, 1.7));
+  ctx.save(); ctx.translate(W / 2, 1270); ctx.scale(b1, b1); badge(ctx, 0, 0, 'Play Market', 'play'); ctx.restore();
+  ctx.save(); ctx.translate(W / 2, 1410); ctx.scale(b2, b2); badge(ctx, 0, 0, 'App Store', 'app'); ctx.restore();
+  const sp = seg(u, 1.7, 2.4); if (sp > 0 && sp < 1) burst(ctx, W / 2 + 300, 1060, sp * 1.1, 10, '#fff', 3, 160);
+}
+// generic master for story videos
+function storyScene(def) {
+  const PFX = LANG === 'ru' ? 'ru_' : '';
+  const vo = def.vo.map(([k, t]) => { const r = STORYVO[PFX + def.id + '_' + k]; return { key: PFX + def.id + '_' + k, t, dur: r.dur, text: r.text }; });
+  const caps = vo.flatMap(v => chunkVO(v.text.replace(/Койма/g, 'Койма').replace(/Қойма/g, 'Qoima'), v.t, v.dur));
+  return {
+    dur: def.dur, sub: 3, cues: def.cues, vo: vo.map(v => ({ key: v.key, t: v.t })), music: def.music,
+    draw(ctx, t) {
+      ctx.save();
+      for (const [a, b, fn] of def.tl) { if (t >= a && t < b) { fn(ctx, t - a); break; } }
+      if (t >= def.tl[def.tl.length - 1][1]) def.tl[def.tl.length - 1][2](ctx, t - def.tl[def.tl.length - 1][0]);
+      if (def.hook) hookTitle(ctx, t, def.hook);
+      captions(ctx, t, caps, { y: 1560 });
+      ctx.restore();
+    }
+  };
+}
+// avatar face in a circle (shared)
+function face(c, x, y, r, k) {
+  const P = PEOPLE[k]; circle(c, x, y, r + 6, '#fff'); circle(c, x, y, r, P.body);
+  c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.translate(x, y + r * 0.02); c.scale(r / 98, r / 98);
+  head(c, k, P, 68, { face: 'smile' }); c.restore();
+}

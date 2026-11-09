@@ -36,4 +36,5 @@ const RU = {
   '*Qoima-ны* тегін': 'Попробуйте', 'қолданып көріңіз!': '*Койма* бесплатно!',
   'Qoima': 'Койма', '*Qoima*': '*Койма*',
 };
+function T(kk, ru) { return LANG === 'ru' ? ru : kk; }
 function L(s) { return LANG === 'ru' && Object.prototype.hasOwnProperty.call(RU, s) ? RU[s] : s; }

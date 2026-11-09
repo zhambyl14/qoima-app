@@ -231,13 +231,16 @@ def sfx(name):
 
 
 # ── music arrangement ─────────────────────────────────────────────────────
-def music(video):
+def music(video, meta=None):
+    global DUR
     buf = np.zeros((2, int((DUR + 1) * SR)))
     beats = int(DUR / BEAT)
     # chord tables (MIDI)
     minor = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]   # Am F Dm E
     major = [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]]   # C G Am F
-    if video == 'v1':
+    if meta and meta.get('music'):
+        sections = [tuple(x) for x in meta['music']]
+    elif video == 'v1':
         sections = [(0, 6, 'intro'), (6, 28.5, 'tense'), (28.5, 29.0, 'gap'), (29.0, 55.0, 'drop'), (55.0, 60, 'outro')]
     else:
         sections = [(0, 6, 'intro'), (6, 20.5, 'groove'), (20.5, 31.0, 'build'), (31.0, 52.5, 'drop'), (52.5, 60, 'outro')]
@@ -284,7 +287,13 @@ def music(video):
             sub = BEAT / (4 if s in ('drop', 'build') else 2)
             place(buf, pluck(m, 0.35, arp_amp), t + k * sub, pan=(0.35 if k % 2 else -0.35))
     # risers / hits
-    if video == 'v1':
+    if meta and meta.get('music'):
+        endt = [a for a, b, n in sections if n == 'outro'][0]
+        d = 1.2; tt = t_arr(d); x = tt / d
+        place(buf, fft_filter(noise(d), lo=800, hi=9000) * x ** 2 * 0.2, endt - d)
+        place(buf, pad_chord([48, 55, 60, 64, 67], DUR - endt + 0.5, 0.28, 3200), endt)
+        place(buf, kick(1.0), endt)
+    elif video == 'v1':
         d = 1.5; tt = t_arr(d); x = tt / d
         riser = fft_filter(noise(d), lo=800, hi=9000) * x ** 2 * 0.25 + 0.12 * np.sin(2 * np.pi * np.cumsum(220 + 900 * x ** 2) / SR) * x ** 2
         place(buf, riser, 27.0)
@@ -308,9 +317,11 @@ def load_vo(key):
 
 
 def main(video):
+    global DUR
     meta = json.load(open(os.path.join(HERE, f'{video}_meta.json')))
+    DUR = float(meta.get('dur', 60))
     n = int((DUR + 1) * SR)
-    mus = music(video[:2]) * 0.35
+    mus = music(video[:2], meta) * 0.35
     fx = np.zeros((2, n))
     vo = np.zeros((2, n))
     for c in meta['cues']:
