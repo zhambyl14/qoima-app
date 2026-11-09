@@ -81,6 +81,7 @@ function endCard(ctx, u, cues) {
 // ── story videos: hook title + end card with stores ───────────────────────
 // hook: large kinetic title over a dimmed frame, first ~3 s
 function hookTitle(ctx, u, text, t1 = 3.0) {
+  text = L(text);
   if (u > t1 + 0.5) return;
   const a = E.outC(seg(u, 0, 0.25)) * (1 - E.inC(seg(u, t1, t1 + 0.45)));
   ctx.save(); ctx.globalAlpha = 0.55 * a;

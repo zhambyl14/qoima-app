@@ -26,7 +26,7 @@ const B7 = {
         appBar(c, 'Жылдам қосу');
         rows.forEach((s, i) => { const a = E.outBack(seg(uu, 0.5 + i * 0.32, 0.8 + i * 0.32)); if (a <= 0) return; c.save(); c.globalAlpha = clamp(a); c.translate((1 - clamp(a)) * 60, 0);
           row(c, 140 + i * 104, { title: s, sub: '38 · 39 · 40 · 41 · 42', icon: sneakIcon([C.green, C.blue, C.amber, C.purple, C.red, C.ink][i]), h: 92, right: '+' + (12 + i * 5) }); c.restore(); });
-        const n = Math.round(lerp(0, 100, clamp(seg(uu, 0.5, 3.2)))); fillRR(c, 20, 790, 360, 80, 40, C.ink); text(c, n + ' тауар қосылды', 200, 831, font(800, 26), '#fff');
+        const n = Math.round(lerp(0, 100, clamp(seg(uu, 0.5, 3.2)))); fillRR(c, 20, 790, 360, 80, 40, C.ink); text(c, n + T(' тауар қосылды', ' товаров добавлено'), 200, 831, font(800, 26), '#fff');
       } else {
         appBar(c, 'Қоймалар');
         [['Қойма 1 · Орталық', '64 тауар'], ['Қойма 2 · Базар', '36 тауар']].forEach(([a, b], i) => { const p = E.outBack(seg(uu, 3.7 + i * 0.3, 4.05 + i * 0.3)); if (p <= 0) return; c.save(); c.translate(200, 230 + i * 170); c.scale(p, p); c.translate(-200, -60);
