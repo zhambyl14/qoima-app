@@ -7,3 +7,4 @@ build/*.log
 build/rev_*/
 build/__pycache__/
 shots/
+build/*.out
