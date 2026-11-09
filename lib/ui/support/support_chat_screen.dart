@@ -39,7 +39,7 @@ Future<void> openSupportChat(BuildContext context) async {
       ..showSnackBar(SnackBar(
         content:
             Text(comingSoonText()),
-        backgroundColor: cInk,
+        backgroundColor: cInkFill,
         behavior: SnackBarBehavior.floating,
       ));
     return;
@@ -134,8 +134,8 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
             width: 72,
             height: 72,
             decoration:
-                const BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
-            child: const Icon(Icons.support_agent_rounded,
+                BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
+            child: Icon(Icons.support_agent_rounded,
                 color: cGreen, size: 36),
           ),
         ),
@@ -200,7 +200,7 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
           ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : ListenableBuilder(

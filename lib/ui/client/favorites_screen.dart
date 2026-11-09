@@ -125,7 +125,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -150,7 +150,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: cGreen));
+      return Center(child: CircularProgressIndicator(color: cGreen));
     }
     if (_error != null && _display.isEmpty) {
       return Center(
@@ -318,7 +318,7 @@ class _FavCardState extends State<_FavCard> {
                     Positioned.fill(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: cInk.withValues(alpha: 0.06),
+                          color: cInkFill.withValues(alpha: 0.06),
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
@@ -353,7 +353,7 @@ class _FavCardState extends State<_FavCard> {
                               width: 64,
                               height: 15,
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: cSurface,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),

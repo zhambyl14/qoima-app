@@ -115,7 +115,7 @@ class _LiveAllScreenState extends State<LiveAllScreen> {
     }
     final items = _items;
     if (items == null) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     final followed = items.where((e) => e.followed).toList();

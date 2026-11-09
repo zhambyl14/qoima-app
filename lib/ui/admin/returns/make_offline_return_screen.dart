@@ -124,7 +124,7 @@ class _MakeOfflineReturnScreenState extends State<MakeOfflineReturnScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(context.l10n.returnRefundSuccess),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
         Navigator.pop(context);
@@ -148,7 +148,7 @@ class _MakeOfflineReturnScreenState extends State<MakeOfflineReturnScreen> {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -277,14 +277,14 @@ class _StepFind extends StatelessWidget {
               hintText: context.l10n.returnOfflineReceiptHint,
               hintStyle: manrope(14, FontWeight.w500, color: cInk3),
               prefixIcon:
-                  const Icon(Icons.search_rounded, color: cInk3, size: 20),
+                  Icon(Icons.search_rounded, color: cInk3, size: 20),
               suffixIcon: searchQuery.isNotEmpty
                   ? GestureDetector(
                       onTap: () {
                         searchCtrl.clear();
                         onQueryChanged('');
                       },
-                      child: const Icon(Icons.close_rounded,
+                      child: Icon(Icons.close_rounded,
                           color: cInk3, size: 18),
                     )
                   : null,
@@ -309,7 +309,7 @@ class _StepFind extends StatelessWidget {
         ]),
       ),
       if (loading)
-        const Expanded(
+        Expanded(
             child: Center(child: CircularProgressIndicator(color: cGreen)))
       else if (sales.isEmpty)
         Expanded(
@@ -317,7 +317,7 @@ class _StepFind extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.receipt_long_outlined,
+                Icon(Icons.receipt_long_outlined,
                     size: 52, color: cInk3),
                 const SizedBox(height: 12),
                 Text(
@@ -331,7 +331,7 @@ class _StepFind extends StatelessWidget {
                   const SizedBox(height: 8),
                   TextButton.icon(
                     onPressed: onRefresh,
-                    icon: const Icon(Icons.refresh_rounded,
+                    icon: Icon(Icons.refresh_rounded,
                         color: cGreen, size: 16),
                     label: Text(tr('Обновить', 'Жаңарту'),
                         style: manrope(13, FontWeight.w600, color: cGreen)),
@@ -379,7 +379,7 @@ class _SaleResultCard extends StatelessWidget {
         ),
         child: Row(children: [
           QIconTile(
-            icon: const Icon(Icons.receipt_long_outlined,
+            icon: Icon(Icons.receipt_long_outlined,
                 color: cGreen, size: 20),
             tone: 'green',
           ),
@@ -527,7 +527,7 @@ class _StepItems extends StatelessWidget {
           child: ElevatedButton(
             onPressed: hasSelection ? onNext : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               foregroundColor: Colors.white,
               disabledBackgroundColor: cLine,
               elevation: 0,
@@ -595,7 +595,7 @@ class _StepRefund extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.lock_outline_rounded,
+                Icon(Icons.lock_outline_rounded,
                     color: cInk3, size: 18),
               ]),
             ),
@@ -610,7 +610,7 @@ class _StepRefund extends StatelessWidget {
           child: ElevatedButton(
             onPressed: submitting ? null : onSubmit,
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(

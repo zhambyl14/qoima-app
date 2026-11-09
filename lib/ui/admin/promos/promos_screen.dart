@@ -30,7 +30,7 @@ class PromosScreen extends StatelessWidget {
             stream: service.watchPromos(),
             builder: (context, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return const Center(
+                return Center(
                     child: CircularProgressIndicator(color: cGreen));
               }
               if (snap.hasError) {
@@ -224,7 +224,7 @@ class _PromoCardState extends State<_PromoCard> {
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                   content: Text(tr('Код ${promo.code} скопирован', '${promo.code} коды көшірілді')),
                   behavior: SnackBarBehavior.floating,
-                  backgroundColor: cGreen,
+                  backgroundColor: cGreenFill,
                 ));
               },
               child: Row(children: [
@@ -236,7 +236,7 @@ class _PromoCardState extends State<_PromoCard> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(promo.code,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: 'monospace',
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
@@ -244,7 +244,7 @@ class _PromoCardState extends State<_PromoCard> {
                           color: cGreenDeep)),
                 ),
                 const SizedBox(width: 6),
-                const Icon(Icons.copy_rounded, size: 14, color: cInk3),
+                Icon(Icons.copy_rounded, size: 14, color: cInk3),
               ]),
             ),
           ),
@@ -306,7 +306,7 @@ class _PromoCardState extends State<_PromoCard> {
                     padding: const EdgeInsets.only(top: 10),
                     child: Column(children: [
                       if (_loading)
-                        const Center(
+                        Center(
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 8),
                             child: SizedBox(
@@ -340,7 +340,7 @@ class _PromoCardState extends State<_PromoCard> {
                             color: cGreenTint,
                           ),
                           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            const Icon(Icons.add_rounded, color: cGreen, size: 17),
+                            Icon(Icons.add_rounded, color: cGreen, size: 17),
                             const SizedBox(width: 6),
                             Text(tr('Добавить товар', 'Тауар қосу'), style: manrope(13, FontWeight.w700, color: cGreen)),
                           ]),
@@ -481,7 +481,7 @@ class _PromoProductRow extends StatelessWidget {
             width: 28, height: 28,
             decoration: BoxDecoration(
                 color: cRedTint, borderRadius: BorderRadius.circular(8)),
-            child: const Icon(Icons.close_rounded, color: cRed, size: 15),
+            child: Icon(Icons.close_rounded, color: cRed, size: 15),
           ),
         ),
       ]),
@@ -490,7 +490,7 @@ class _PromoProductRow extends StatelessWidget {
 
   Widget _thumb() => Container(
       color: cBg,
-      child: const Icon(Icons.inventory_2_outlined, size: 20, color: cInk3));
+      child: Icon(Icons.inventory_2_outlined, size: 20, color: cInk3));
 }
 
 // ── Тауар қосу sheet (суретімен, іздеумен) ────────────────────────────────────
@@ -557,7 +557,7 @@ class _AddPromoProductSheetState extends State<_AddPromoProductSheet> {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -584,7 +584,7 @@ class _AddPromoProductSheetState extends State<_AddPromoProductSheet> {
         ),
         const SizedBox(height: 10),
         if (_loading)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(24),
             child: CircularProgressIndicator(color: cGreen),
           )
@@ -639,7 +639,7 @@ class _AddPromoProductSheetState extends State<_AddPromoProductSheet> {
                                           style: manrope(11.5, FontWeight.w500, color: cInk3)),
                                   ]),
                             ),
-                            const Icon(Icons.add_circle_outline_rounded,
+                            Icon(Icons.add_circle_outline_rounded,
                                 color: cGreen, size: 22),
                           ]),
                         ),
@@ -653,7 +653,7 @@ class _AddPromoProductSheetState extends State<_AddPromoProductSheet> {
 
   Widget _imgPlaceholder() => Container(
       color: cBg,
-      child: const Icon(Icons.inventory_2_outlined, size: 18, color: cInk3));
+      child: Icon(Icons.inventory_2_outlined, size: 18, color: cInk3));
 }
 
 class _Chip extends StatelessWidget {

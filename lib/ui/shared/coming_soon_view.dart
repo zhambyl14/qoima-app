@@ -23,7 +23,7 @@ class ComingSoonView extends StatelessWidget {
             Container(
               width: 92,
               height: 92,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,

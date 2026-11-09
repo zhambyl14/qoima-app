@@ -160,19 +160,19 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const SizedBox(height: 8),
           ListTile(
-            leading: const Icon(Icons.photo_library_outlined, color: cGreen),
+            leading: Icon(Icons.photo_library_outlined, color: cGreen),
             title: Text(tr('Из галереи', 'Галереядан'),
                 style: manrope(14.5, FontWeight.w600, color: cInk)),
             onTap: () => Navigator.pop(ctx, 'gallery'),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_camera_outlined, color: cGreen),
+            leading: Icon(Icons.photo_camera_outlined, color: cGreen),
             title: Text(tr('Сделать фото', 'Фото түсіру'),
                 style: manrope(14.5, FontWeight.w600, color: cInk)),
             onTap: () => Navigator.pop(ctx, 'camera'),
           ),
           ListTile(
-            leading: const Icon(Icons.picture_as_pdf_outlined, color: cGreen),
+            leading: Icon(Icons.picture_as_pdf_outlined, color: cGreen),
             title: Text(tr('PDF-файл', 'PDF-файл'),
                 style: manrope(14.5, FontWeight.w600, color: cInk)),
             onTap: () => Navigator.pop(ctx, 'pdf'),
@@ -263,7 +263,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
     return Container(
       constraints: BoxConstraints(
           maxHeight: MediaQuery.of(context).size.height * 0.9),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -299,7 +299,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.info_outline, color: cAmber, size: 18),
+              Icon(Icons.info_outline, color: cAmber, size: 18),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -328,7 +328,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.delivery_dining_rounded,
+                Icon(Icons.delivery_dining_rounded,
                     color: cAmber, size: 18),
                 const SizedBox(width: 8),
                 Flexible(
@@ -357,7 +357,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.markunread_mailbox_outlined,
+                Icon(Icons.markunread_mailbox_outlined,
                     color: cGreenDeep, size: 18),
                 const SizedBox(width: 8),
                 Flexible(
@@ -373,7 +373,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
         }),
         const SizedBox(height: 16),
         if (_loading)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 30),
             child: CircularProgressIndicator(color: cGreen, strokeWidth: 2),
           )
@@ -429,7 +429,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (showTitle) ...[
           Row(children: [
-            const Icon(Icons.storefront_outlined, size: 16, color: cInk2),
+            Icon(Icons.storefront_outlined, size: 16, color: cInk2),
             const SizedBox(width: 6),
             Expanded(
               child: Text(g.storeName,
@@ -459,7 +459,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
                   border: Border.all(color: cAmber.withValues(alpha: 0.35)),
                 ),
                 child: Row(children: [
-                  const Icon(Icons.info_outline, color: cAmber, size: 18),
+                  Icon(Icons.info_outline, color: cAmber, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -482,7 +482,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
                 border: Border.all(color: cLine),
               ),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.hourglass_top_rounded,
+                Icon(Icons.hourglass_top_rounded,
                     color: cInk3, size: 20),
                 const SizedBox(height: 6),
                 Text(
@@ -502,7 +502,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
               border: Border.all(color: cGreen.withValues(alpha: 0.4)),
             ),
             child: Row(children: [
-              const Icon(Icons.check_circle_rounded, color: cGreen, size: 20),
+              Icon(Icons.check_circle_rounded, color: cGreen, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -541,7 +541,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
                     child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.qr_code_scanner_rounded,
+                          Icon(Icons.qr_code_scanner_rounded,
                               color: cGreenDeep, size: 16),
                           const SizedBox(width: 7),
                           Expanded(
@@ -579,7 +579,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.receipt_long_outlined, color: cGreen, size: 18),
+                Icon(Icons.receipt_long_outlined, color: cGreen, size: 18),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -624,7 +624,7 @@ class _BankBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = bankName(bankId);
     return Material(
-      color: Colors.white,
+      color: cSurface,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: _open,
@@ -669,7 +669,7 @@ class _QrTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: cLine),
         boxShadow: kShadowSm,

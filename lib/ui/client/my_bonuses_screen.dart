@@ -66,7 +66,7 @@ class _BonusesTabState extends State<BonusesTab>
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text(tr('Код скопирован', 'Код көшірілді')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ));
@@ -76,7 +76,7 @@ class _BonusesTabState extends State<BonusesTab>
   Widget build(BuildContext context) {
     super.build(context);
     if (_loading) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_byStore.isEmpty) {
@@ -86,7 +86,7 @@ class _BonusesTabState extends State<BonusesTab>
         child: ListView(
           padding: const EdgeInsets.fromLTRB(32, 60, 32, 32),
           children: [
-            const Icon(Icons.card_giftcard_outlined, color: cInk3, size: 40),
+            Icon(Icons.card_giftcard_outlined, color: cInk3, size: 40),
             const SizedBox(height: 12),
             Text(
                 tr('Бонусов пока нет — пригласите друга в магазин, где вы уже покупали',
@@ -121,11 +121,11 @@ class _BonusesTabState extends State<BonusesTab>
                   child: entry.key.logoUrl.isNotEmpty
                       ? Image.network(entry.key.logoUrl,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const Icon(
+                          errorBuilder: (_, __, ___) => Icon(
                               Icons.storefront_rounded,
                               color: cGreenDeep,
                               size: 14))
-                      : const Icon(Icons.storefront_rounded,
+                      : Icon(Icons.storefront_rounded,
                           color: cGreenDeep, size: 14),
                 ),
                 const SizedBox(width: 8),
@@ -135,7 +135,7 @@ class _BonusesTabState extends State<BonusesTab>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                 ),
-                const Icon(Icons.chevron_right_rounded, color: cInk3, size: 18),
+                Icon(Icons.chevron_right_rounded, color: cInk3, size: 18),
               ]),
             ),
             const SizedBox(height: 8),
@@ -151,7 +151,7 @@ class _BonusesTabState extends State<BonusesTab>
                           Border.all(color: cGreen.withValues(alpha: 0.3)),
                     ),
                     child: Row(children: [
-                      const Icon(Icons.card_giftcard_rounded,
+                      Icon(Icons.card_giftcard_rounded,
                           color: cGreen, size: 22),
                       const SizedBox(width: 11),
                       Expanded(
@@ -169,7 +169,7 @@ class _BonusesTabState extends State<BonusesTab>
                                       color: cGreen)),
                             ]),
                       ),
-                      const Icon(Icons.copy_rounded, size: 16, color: cGreen),
+                      Icon(Icons.copy_rounded, size: 16, color: cGreen),
                     ]),
                   ),
                 )),

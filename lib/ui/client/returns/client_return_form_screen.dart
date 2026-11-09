@@ -242,7 +242,7 @@ class _ClientReturnFormScreenState extends State<ClientReturnFormScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(context.l10n.returnSuccessMsg),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
         Navigator.pushReplacement(
@@ -285,7 +285,7 @@ class _ClientReturnFormScreenState extends State<ClientReturnFormScreen> {
       body: Column(children: [
         // ── Header ──────────────────────────────────────────────────────────
         Container(
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -533,7 +533,7 @@ class _LockedItemTile extends StatelessWidget {
         border: Border.all(color: cAmber.withValues(alpha: 0.45)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 1),
           child: Icon(Icons.block_rounded, color: cRedInk, size: 22),
         ),
@@ -639,13 +639,13 @@ class _ReasonPage extends StatelessWidget {
                 fillColor: cSurface,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cGreen)),
+                    borderSide: BorderSide(color: cGreen)),
                 contentPadding: const EdgeInsets.all(14),
               ),
             ),
@@ -702,7 +702,7 @@ class _ReasonPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: cLine),
                         ),
-                        child: const Icon(Icons.add_photo_alternate_outlined,
+                        child: Icon(Icons.add_photo_alternate_outlined,
                             color: cInk3, size: 28),
                       ),
                     ),
@@ -729,11 +729,11 @@ class _ReasonPage extends StatelessWidget {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: cLine,
                     borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 16),
             ListTile(
-              leading: const Icon(Icons.camera_alt_outlined, color: cGreen),
+              leading: Icon(Icons.camera_alt_outlined, color: cGreen),
               title: Text(tr('Сфотографировать', 'Суретке түсіру')),
               onTap: () {
                 Navigator.pop(context);
@@ -742,7 +742,7 @@ class _ReasonPage extends StatelessWidget {
             ),
             ListTile(
               leading:
-                  const Icon(Icons.photo_library_outlined, color: cGreen),
+                  Icon(Icons.photo_library_outlined, color: cGreen),
               title: Text(tr('Из галереи', 'Галереядан')),
               onTap: () {
                 Navigator.pop(context);
@@ -903,13 +903,13 @@ class _DeliveryPage extends StatelessWidget {
                   contentPadding: const EdgeInsets.all(14),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: cGreen, width: 1.5)),
+                      borderSide: BorderSide(color: cGreen, width: 1.5)),
                 ),
               ),
             ],
@@ -954,7 +954,7 @@ class _DeliveryPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.lock_outline_rounded, color: cInk3, size: 18),
+                Icon(Icons.lock_outline_rounded, color: cInk3, size: 18),
               ]),
             ),
           ],
@@ -1013,13 +1013,13 @@ class _DeliveryPage extends StatelessWidget {
           contentPadding: const EdgeInsets.all(14),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: cLine)),
+              borderSide: BorderSide(color: cLine)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: cGreen, width: 1.5)),
+              borderSide: BorderSide(color: cGreen, width: 1.5)),
         ),
       ),
       const SizedBox(height: 8),
@@ -1200,7 +1200,7 @@ class _SummaryPage extends StatelessWidget {
                 ),
                 // Курьер ақысы мұнда ЖОҚ: ол қайтарымнан шегерілмейді (0052), жоғарыда
                 // «курьерге бөлек төленеді» деп жазылған.
-                const Divider(height: 14, color: cGreen),
+                Divider(height: 14, color: cGreen),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -1225,7 +1225,7 @@ class _SummaryPage extends StatelessWidget {
           child: ElevatedButton(
             onPressed: submitting ? null : onSubmit,
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -1264,7 +1264,7 @@ class _NextButton extends StatelessWidget {
           child: ElevatedButton(
             onPressed: enabled ? onTap : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               foregroundColor: Colors.white,
               disabledBackgroundColor: cLine,
               elevation: 0,

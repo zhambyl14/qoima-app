@@ -109,7 +109,7 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                 QCard(
                   child: Row(children: [
                     QIconTile(
-                      icon: const Icon(Icons.storefront_rounded,
+                      icon: Icon(Icons.storefront_rounded,
                           color: cGreen, size: 20),
                       tone: 'green',
                     ),
@@ -157,7 +157,7 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                       borderRadius: BorderRadius.circular(13),
                     ),
                     child: Row(children: [
-                      const Icon(Icons.shield_outlined,
+                      Icon(Icons.shield_outlined,
                           color: cAmber, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
@@ -197,12 +197,12 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                     height: 52,
                     child: OutlinedButton.icon(
                       onPressed: _loading ? null : _reject,
-                      icon: const Icon(Icons.close_rounded,
+                      icon: Icon(Icons.close_rounded,
                           color: cRed, size: 19),
                       label: Text(tr('Вернуть — запросить причину', 'Қайтару — себеп сұрау'),
                           style: manrope(15, FontWeight.w700, color: cRed)),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: cRed),
+                        side: BorderSide(color: cRed),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15)),
                       ),
@@ -284,7 +284,7 @@ class _DiffCard extends StatelessWidget {
       child: Column(children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: cBg,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
           ),
@@ -303,7 +303,7 @@ class _DiffCard extends StatelessWidget {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.all(14),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border(right: BorderSide(color: cLine)),
                   ),
                   child: Column(

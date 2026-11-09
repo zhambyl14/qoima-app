@@ -483,16 +483,18 @@ class _StoryViewerScreenState extends State<StoryViewerScreen>
                       height: 44,
                       padding: const EdgeInsets.symmetric(horizontal: 22),
                       decoration: BoxDecoration(
+                        // Сторис әрдайым қараңғы медиа — түйме ӘРҚАШАН ақ,
+                        // мәтіні бекітілген қою жасыл (тақырыпқа тәуелсіз).
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(kRPill),
                       ),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
                         const Icon(Icons.storefront_rounded,
-                            size: 18, color: cGreenDeep),
+                            size: 18, color: Color(0xFF08382A)),
                         const SizedBox(width: 8),
                         Text(tr('Перейти в магазин', 'Дүкенге өту'),
                             style: manrope(14, FontWeight.w800,
-                                color: cGreenDeep)),
+                                color: const Color(0xFF08382A))),
                       ]),
                     ),
                   ),

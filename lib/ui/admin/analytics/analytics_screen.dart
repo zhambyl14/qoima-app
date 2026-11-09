@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/app_user.dart';
 import '../../../core/l10n_ext.dart';
@@ -46,7 +46,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(context.l10n.selectMonth,
-            style: const TextStyle(
+            style: TextStyle(
                 fontWeight: FontWeight.w700, color: cInk)),
         content: StatefulBuilder(
             builder: (_, setS) => SizedBox(
@@ -56,17 +56,17 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           IconButton(
-                              icon: const Icon(Icons.chevron_left,
+                              icon: Icon(Icons.chevron_left,
                                   color: cGreen),
                               onPressed: () => setS(() =>
                                   temp = DateTime(temp.year - 1, temp.month))),
                           Text('${temp.year}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 17,
                                   color: cInk)),
                           IconButton(
-                              icon: const Icon(Icons.chevron_right,
+                              icon: Icon(Icons.chevron_right,
                                   color: cGreen),
                               onPressed: () => setS(() =>
                                   temp = DateTime(temp.year + 1, temp.month))),
@@ -110,14 +110,14 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
           TextButton(
               onPressed: () => Navigator.pop(ctx),
               child: Text(context.l10n.cancel,
-                  style: const TextStyle(color: cInk2))),
+                  style: TextStyle(color: cInk2))),
           ElevatedButton(
               onPressed: () {
                 setState(() => _month = temp);
                 Navigator.pop(ctx);
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen,
+                  backgroundColor: cGreenFill,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10))),
@@ -144,7 +144,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen>
       body: Column(children: [
           // ── Header (пиннелген — скролл кезінде жоғалмайды/қиылмайды) ─────
           Container(
-              decoration: const BoxDecoration(gradient: kGrad),
+              decoration: BoxDecoration(gradient: kGrad),
               child: SafeArea(
                   bottom: false,
                   child: Padding(
@@ -299,7 +299,7 @@ class _OverviewTabState extends State<_OverviewTab> {
           builder: (_, sSnap) {
             if (sSnap.connectionState == ConnectionState.waiting &&
                 sSnap.data == null) {
-              return const Center(
+              return Center(
                   child: CircularProgressIndicator(color: cGreen));
             }
             if (sSnap.hasError) {
@@ -312,9 +312,9 @@ class _OverviewTabState extends State<_OverviewTab> {
                     Container(
                       width: 72,
                       height: 72,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                           color: cGreenTint, shape: BoxShape.circle),
-                      child: const Icon(Icons.wifi_off_rounded,
+                      child: Icon(Icons.wifi_off_rounded,
                           color: cGreen, size: 32),
                     ),
                     const SizedBox(height: 16),
@@ -338,7 +338,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                           style: manrope(14, FontWeight.w700,
                               color: Colors.white)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreen,
+                        backgroundColor: cGreenFill,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -461,7 +461,7 @@ class _OverviewTabState extends State<_OverviewTab> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(children: [
-                              const Icon(Icons.arrow_downward_rounded,
+                              Icon(Icons.arrow_downward_rounded,
                                   size: 16, color: cRed),
                               const SizedBox(width: 6),
                               Text(tr('Себестоимость', 'Өзіндік құн'),
@@ -617,7 +617,7 @@ class _SellersTab extends StatelessWidget {
       stream: FirestoreService().watchSalesForMonth(month),
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return const Center(
+          return Center(
               child: CircularProgressIndicator(color: cGreen));
         }
 
@@ -725,7 +725,7 @@ class _SellersTab extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: cSurface,
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
                       BoxShadow(
@@ -748,17 +748,17 @@ class _SellersTab extends StatelessWidget {
                             tr(
                                 '${stat.count < 0 ? 0 : stat.count} прод · ${stat.pairs} шт',
                                 '${stat.count < 0 ? 0 : stat.count} сат · ${stat.pairs} дана'),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11, color: cInk2)),
                       ],
                     )),
                     Text('${_fmt(stat.revenue)} ₸',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: cGreen)),
                     const SizedBox(width: 8),
-                    const Icon(Icons.chevron_right_rounded,
+                    Icon(Icons.chevron_right_rounded,
                         color: cInk3, size: 22),
                   ]),
                 ),
@@ -799,7 +799,7 @@ class _WarehousesTab extends StatelessWidget {
           stream: FirestoreService().watchSalesForMonth(month),
           builder: (_, snap) {
             if (snap.connectionState == ConnectionState.waiting) {
-              return const Center(
+              return Center(
                   child: CircularProgressIndicator(color: cGreen));
             }
             final allSales =
@@ -877,7 +877,7 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cSurface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -891,17 +891,17 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: cGreenTint,
               borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
             child: Row(children: [
-              const Icon(Icons.warehouse_rounded,
+              Icon(Icons.warehouse_rounded,
                   color: cGreen, size: 20),
               const SizedBox(width: 10),
               Expanded(
                   child: Text(warehouse.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: cGreen))),
@@ -909,7 +909,7 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text('${_fmt(revenue)} ₸',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w900,
                           color: cGreen)),
@@ -953,12 +953,12 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                             width: 22,
                             height: 22,
                             decoration: BoxDecoration(
-                              color: cGreen.withValues(alpha: 0.1),
+                              color: cGreenFill.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Center(
                                 child: Text('${e.key + 1}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w800,
                                         color: cGreen))),
@@ -968,13 +968,13 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                             e.value.key.length > 20
                                 ? '${e.value.key.substring(0, 20)}...'
                                 : e.value.key,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12, color: cInk),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           )),
                           Text(tr('${qtyByName[e.value.key] ?? 0} шт', '${qtyByName[e.value.key] ?? 0} дана'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: cGreen)),
@@ -992,7 +992,7 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                   future: _loadStale(warehouse.id),
                   builder: (_, snap) {
                     if (!snap.hasData) {
-                      return const SizedBox(
+                      return SizedBox(
                           height: 30,
                           child: Center(
                               child: CircularProgressIndicator(
@@ -1008,12 +1008,12 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                           .map((item) => Padding(
                                 padding: const EdgeInsets.only(bottom: 6),
                                 child: Row(children: [
-                                  const Icon(Icons.warning_amber_rounded,
+                                  Icon(Icons.warning_amber_rounded,
                                       color: cAmber, size: 16),
                                   const SizedBox(width: 8),
                                   Expanded(
                                       child: Text(item.product.name,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 12,
                                               color: cInk),
                                           maxLines: 1,
@@ -1026,7 +1026,7 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(tr('${item.days} дней', '${item.days} күн'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.w700,
                                             color: cAmber)),
@@ -1067,12 +1067,12 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                               Row(children: [
                                 Expanded(
                                     child: Text(e.key,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 12, color: cInk),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis)),
                                 Text(tr('${e.value} шт', '${e.value} дана'),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
                                         color: cGreen)),
@@ -1085,7 +1085,7 @@ class _WarehouseAnalyticsCard extends StatelessWidget {
                                   minHeight: 5,
                                   backgroundColor: cLine,
                                   valueColor:
-                                      const AlwaysStoppedAnimation<Color>(
+                                      AlwaysStoppedAnimation<Color>(
                                           cGreen),
                                 ),
                               ),
@@ -1174,7 +1174,7 @@ class _OnlineTab extends StatelessWidget {
           stream: FirestoreService().watchOnlineOrders(),
           builder: (_, snap) {
             if (snap.connectionState == ConnectionState.waiting) {
-              return const Center(
+              return Center(
                   child: CircularProgressIndicator(color: cGreen));
             }
 
@@ -1274,14 +1274,14 @@ class _OnlineTab extends StatelessWidget {
                       border: Border.all(color: cLine),
                     ),
                     child: Row(children: [
-                      const Icon(Icons.delivery_dining_rounded,
+                      Icon(Icons.delivery_dining_rounded,
                           size: 17, color: cAmber),
                       const SizedBox(width: 9),
                       Expanded(
                         child: Text(
                             tr('Клиенты заплатили курьерам ${_fmt(courierPaid)} ₸ — мимо вашей кассы',
                                 'Клиенттер курьерлерге ${_fmt(courierPaid)} ₸ төледі — сіздің кассаға түспейді'),
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: cInk3)),
@@ -1360,7 +1360,7 @@ class _OnlineTab extends StatelessWidget {
                   Text(
                       tr('Самые продаваемые товары (онлайн)',
                           'Ең көп сатылатын тауарлар (онлайн)'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: cInk)),
@@ -1375,12 +1375,12 @@ class _OnlineTab extends StatelessWidget {
                               Row(children: [
                                 Expanded(
                                     child: Text(e.key,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                             fontSize: 12.5, color: cInk),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis)),
                                 Text(tr('${e.value} шт', '${e.value} дана'),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.w700,
                                         color: cGreen)),
@@ -1393,7 +1393,7 @@ class _OnlineTab extends StatelessWidget {
                                   minHeight: 5,
                                   backgroundColor: cLine,
                                   valueColor:
-                                      const AlwaysStoppedAnimation<Color>(
+                                      AlwaysStoppedAnimation<Color>(
                                           cGreen),
                                 ),
                               ),
@@ -1405,7 +1405,7 @@ class _OnlineTab extends StatelessWidget {
                 if (monthBuyers.isNotEmpty) ...[
                   const SizedBox(height: 20),
                   Text(tr('Постоянные клиенты', 'Тұрақты клиенттер'),
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 14, fontWeight: FontWeight.w700, color: cInk)),
                   const SizedBox(height: 10),
                   Row(children: [
@@ -1428,12 +1428,12 @@ class _OnlineTab extends StatelessWidget {
                   if (topSpenders.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Text(tr('Лучшие клиенты (за всё время)', 'Үздік клиенттер (барлық уақыт)'),
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 13, fontWeight: FontWeight.w700, color: cInk)),
                     const SizedBox(height: 10),
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: cSurface,
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: [
                           BoxShadow(
@@ -1451,7 +1451,7 @@ class _OnlineTab extends StatelessWidget {
                           return Container(
                             padding: const EdgeInsets.symmetric(vertical: 11),
                             decoration: i < topSpenders.length - 1
-                                ? const BoxDecoration(
+                                ? BoxDecoration(
                                     border: Border(bottom: BorderSide(color: cLine, width: 1)))
                                 : null,
                             child: Row(children: [
@@ -1555,7 +1555,7 @@ class _MobileDailyChartState extends State<_MobileDailyChart> {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cSurface,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(

@@ -130,7 +130,7 @@ class CourierCityField extends StatelessWidget {
                 border: Border.all(color: cLine, width: 1.5),
               ),
               child: Row(children: [
-                const Icon(Icons.location_city_outlined,
+                Icon(Icons.location_city_outlined,
                     size: 18, color: cInk3),
                 const SizedBox(width: 10),
                 Expanded(
@@ -141,7 +141,7 @@ class CourierCityField extends StatelessWidget {
                       style: manrope(14.5, FontWeight.w600,
                           color: value.isEmpty ? cInk3 : cInk)),
                 ),
-                const Icon(Icons.expand_more_rounded, color: cInk3),
+                Icon(Icons.expand_more_rounded, color: cInk3),
               ]),
             ),
           ),
@@ -160,7 +160,7 @@ Future<String?> showCourierCityPicker(BuildContext context,
     builder: (ctx) => Container(
       constraints:
           BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.7),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -188,7 +188,7 @@ Future<String?> showCourierCityPicker(BuildContext context,
                     style: manrope(14.5, FontWeight.w700,
                         color: selected ? cGreenDeep : cInk)),
                 trailing: selected
-                    ? const Icon(Icons.check_circle_rounded,
+                    ? Icon(Icons.check_circle_rounded,
                         color: cGreen, size: 20)
                     : null,
               );

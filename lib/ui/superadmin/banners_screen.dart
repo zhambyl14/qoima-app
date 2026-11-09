@@ -39,7 +39,7 @@ class BannersScreen extends StatelessWidget {
             stream: repo.watchAllBanners(),
             builder: (context, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return const Center(
+                return Center(
                     child: CircularProgressIndicator(
                         color: cGreen, strokeWidth: 2));
               }
@@ -68,8 +68,8 @@ class BannersScreen extends StatelessWidget {
             width: 72,
             height: 72,
             decoration:
-                const BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
-            child: const Icon(Icons.photo_library_outlined,
+                BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
+            child: Icon(Icons.photo_library_outlined,
                 color: cGreen, size: 34),
           ),
           const SizedBox(height: 14),
@@ -366,7 +366,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
       isScrollControlled: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) => Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: cSurface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
           ),
@@ -414,7 +414,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                       controlAffinity: ListTileControlAffinity.leading,
                       activeColor: cGreen,
                       secondary:
-                          const Icon(Icons.storefront_rounded, color: cGreen),
+                          Icon(Icons.storefront_rounded, color: cGreen),
                       title: Text(s.name,
                           style:
                               manrope(14.5, FontWeight.w600, color: cInk)),
@@ -447,7 +447,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
       padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom),
       child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
@@ -555,7 +555,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                         style: manrope(13.5, FontWeight.w700)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cGreenDeep,
-                      side: const BorderSide(color: cGreen),
+                      side: BorderSide(color: cGreen),
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
@@ -571,7 +571,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),
-                    icon: const Icon(Icons.delete_outline_rounded,
+                    icon: Icon(Icons.delete_outline_rounded,
                         color: cRed),
                   ),
                 ],
@@ -622,7 +622,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                               color:
                                   _selectedStores.isEmpty ? cInk3 : cInk)),
                     ),
-                    const Icon(Icons.expand_more_rounded,
+                    Icon(Icons.expand_more_rounded,
                         color: cInk3, size: 20),
                   ]),
                 ),
@@ -666,7 +666,7 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                     onPressed: _delete,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cRed,
-                      side: const BorderSide(color: cRed),
+                      side: BorderSide(color: cRed),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14)),
                     ),
@@ -758,10 +758,10 @@ class _BannerEditSheetState extends State<_BannerEditSheet> {
                   margin: const EdgeInsets.all(3),
                   padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.85),
+                    color: cSurface.withValues(alpha: 0.85),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: const Icon(Icons.palette_outlined,
+                  child: Icon(Icons.palette_outlined,
                       size: 12, color: cInk2),
                 ),
               ),
@@ -840,7 +840,7 @@ class _ColorPickerSheetState extends State<_ColorPickerSheet> {
     final hueColor =
         HSVColor.fromAHSV(1, _hsv.hue, 1, 1).toColor(); // таза тон
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),

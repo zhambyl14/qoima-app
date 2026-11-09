@@ -411,7 +411,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
       backgroundColor: cBg,
       body: Stack(children: [
         if (_loading)
-          const Center(
+          Center(
               child: CircularProgressIndicator(color: cGreen, strokeWidth: 2))
         else if (_error != null)
           _errorView()
@@ -462,7 +462,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
               maxBlastForce: 24,
               minBlastForce: 8,
               gravity: 0.25,
-              colors: const [
+              colors: [
                 cGreen,
                 cGreenBright,
                 cAmber,
@@ -497,7 +497,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
             alignment: Alignment.centerLeft,
             child: IconButton(
               onPressed: () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.arrow_back_rounded, color: cInk),
+              icon: Icon(Icons.arrow_back_rounded, color: cInk),
             ),
           ),
           Expanded(
@@ -532,7 +532,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
         ? g.giverFirstName
         : tr('Кто-то особенный', 'Бір жақсы адам');
     return Container(
-      decoration: const BoxDecoration(gradient: kGrad),
+      decoration: BoxDecoration(gradient: kGrad),
       child: SafeArea(
         child: Column(children: [
           Align(
@@ -578,7 +578,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
               child: ElevatedButton.icon(
                 onPressed: _opening ? null : _unwrap,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
+                  backgroundColor: cSurface,
                   foregroundColor: cGreenDeep,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -661,7 +661,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
               const SizedBox(height: 14),
               QSoftButton(
                 label: tr('Открыть заказ', 'Тапсырысты ашу'),
-                icon: const Icon(Icons.receipt_long_rounded,
+                icon: Icon(Icons.receipt_long_rounded,
                     color: cGreen, size: 20),
                 onPressed: _openOrder,
               ),
@@ -865,7 +865,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
           border: Border.all(color: cAmber.withValues(alpha: 0.35)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.format_quote_rounded, color: cAmber, size: 28),
+          Icon(Icons.format_quote_rounded, color: cAmber, size: 28),
           Text(g.message.trim(),
               style: manrope(17, FontWeight.w600, height: 1.4)),
           if (g.giverFirstName.isNotEmpty) ...[
@@ -988,7 +988,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
           label: _loadingOptions
               ? tr('Загружаем…', 'Жүктелуде…')
               : tr('Другой размер или товар', 'Басқа өлшем не тауар'),
-          icon: const Icon(Icons.swap_horiz_rounded, color: cGreen, size: 20),
+          icon: Icon(Icons.swap_horiz_rounded, color: cGreen, size: 20),
           onPressed: _loadingOptions ? null : _pickOther,
         ),
         const SizedBox(height: 6),
@@ -1086,7 +1086,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
           decoration: BoxDecoration(
               color: cGreenTint, borderRadius: BorderRadius.circular(kR12)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.location_city_rounded, color: cGreen, size: 18),
+            Icon(Icons.location_city_rounded, color: cGreen, size: 18),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -1102,7 +1102,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (final a in _savedAddresses)
               ActionChip(
-                avatar: const Icon(Icons.bookmark_outline_rounded,
+                avatar: Icon(Icons.bookmark_outline_rounded,
                     size: 16, color: cGreen),
                 label: Text(
                     (a['label'] as String?)?.isNotEmpty == true
@@ -1110,7 +1110,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
                         : (a['address'] as String? ?? ''),
                     style: manrope(13, FontWeight.w600)),
                 backgroundColor: cSurface,
-                side: const BorderSide(color: cLine),
+                side: BorderSide(color: cLine),
                 onPressed: () => setState(
                     () => _addressCtrl.text = (a['address'] as String?) ?? ''),
               ),
@@ -1154,7 +1154,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
           height: 24,
           alignment: Alignment.center,
           decoration:
-              const BoxDecoration(color: cGreen, shape: BoxShape.circle),
+              BoxDecoration(color: cGreenFill, shape: BoxShape.circle),
           child: Text('$n',
               style: manrope(13, FontWeight.w800, color: Colors.white)),
         ),
@@ -1203,7 +1203,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
                 ),
               ),
               if (selected)
-                const Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
+                Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
             ]),
           ),
         ),
@@ -1265,7 +1265,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
                 _size = g.chosenSize;
               }
             }),
-            icon: const Icon(Icons.close_rounded, color: cInk3),
+            icon: Icon(Icons.close_rounded, color: cInk3),
           ),
         ]),
       );
@@ -1332,7 +1332,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
             16, 10, 16, 12 + MediaQuery.of(context).padding.bottom),
         decoration: BoxDecoration(
           color: cSurface,
-          border: const Border(top: BorderSide(color: cLine)),
+          border: Border(top: BorderSide(color: cLine)),
           boxShadow: kShadowSm,
         ),
         child: QPrimaryButton(
@@ -1354,7 +1354,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
       border: Border.all(color: cGreenTint2),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.check_circle_rounded, color: cGreen, size: 26),
+          Icon(Icons.check_circle_rounded, color: cGreen, size: 26),
           const SizedBox(width: 10),
           Expanded(
             child: Text(tr('Подарок ваш!', 'Сыйлық сізде!'),
@@ -1447,7 +1447,7 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
       const SizedBox(height: 10),
       QSoftButton(
         label: tr('Скопировать ссылку', 'Сілтемені көшіру'),
-        icon: const Icon(Icons.link_rounded, color: cGreen, size: 20),
+        icon: Icon(Icons.link_rounded, color: cGreen, size: 20),
         onPressed: () => copyGiftToken(context, widget.token),
       ),
     ]);
@@ -1461,15 +1461,15 @@ class _GiftReceiveScreenState extends State<GiftReceiveScreen>
         fillColor: cSurface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cLine),
+          borderSide: BorderSide(color: cLine),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cLine),
+          borderSide: BorderSide(color: cLine),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cGreen, width: 1.6),
+          borderSide: BorderSide(color: cGreen, width: 1.6),
         ),
       );
 }

@@ -202,7 +202,7 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [cGreenTint, Color(0xFFF1FBF6)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -240,7 +240,7 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
                     ),
                   ]),
             ),
-            const Icon(Icons.chevron_right_rounded, color: cGreenDeep),
+            Icon(Icons.chevron_right_rounded, color: cGreenDeep),
           ]),
         ),
       ),
@@ -261,7 +261,7 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
           width: w,
           height: h,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cSurface,
             borderRadius: BorderRadius.circular(6),
           ),
         );
@@ -280,7 +280,7 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cSurface,
                   borderRadius: BorderRadius.circular(kR14),
                 ),
               ),
@@ -310,7 +310,7 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
       padding: const EdgeInsets.all(14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.auto_awesome, color: cGreen, size: 18),
+          Icon(Icons.auto_awesome, color: cGreen, size: 18),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -329,12 +329,12 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
         const SizedBox(height: 12),
         // Таңдалған (базалық) тауар
         _baseRow(look.base),
-        const Divider(height: 22, color: cLine2),
+        Divider(height: 22, color: cLine2),
         for (var i = 0; i < look.items.length; i++) ...[
           _itemRow(look.items[i]),
           if (i != look.items.length - 1) const SizedBox(height: 14),
         ],
-        const Divider(height: 24, color: cLine2),
+        Divider(height: 24, color: cLine2),
         Row(children: [
           Expanded(
             child: Text(
@@ -369,11 +369,11 @@ class _CompleteLookSectionState extends State<CompleteLookSection> {
           width: size,
           height: size,
           child: url.isEmpty
-              ? const ColoredBox(color: cLine2)
+              ? ColoredBox(color: cLine2)
               : Image.network(url,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) =>
-                      const ColoredBox(color: cLine2)),
+                      ColoredBox(color: cLine2)),
         ),
       );
 

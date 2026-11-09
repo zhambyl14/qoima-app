@@ -290,7 +290,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
               borderRadius: BorderRadius.circular(kR14),
             ),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Icon(Icons.error_outline_rounded, color: cRedInk, size: 18),
+              Icon(Icons.error_outline_rounded, color: cRedInk, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(_error!,
@@ -327,7 +327,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                     child: Image.network(images[i],
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) =>
-                            const ColoredBox(color: cLine2)),
+                            ColoredBox(color: cLine2)),
                   ),
                 ),
               );
@@ -353,9 +353,9 @@ class _TryOnScreenState extends State<TryOnScreen> {
               Container(
                 width: 64,
                 height: 64,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     color: cGreenTint, shape: BoxShape.circle),
-                child: const Icon(Icons.person_outline_rounded,
+                child: Icon(Icons.person_outline_rounded,
                     color: cGreenDeep, size: 32),
               ),
               const SizedBox(height: 12),
@@ -424,7 +424,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
             borderRadius: BorderRadius.circular(kR14),
           ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.lock_outline_rounded, color: cBlueInk, size: 18),
+            Icon(Icons.lock_outline_rounded, color: cBlueInk, size: 18),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -456,7 +456,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
   Widget _tip(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 1),
             child: Icon(Icons.check_circle_rounded, color: cGreen, size: 16),
           ),
@@ -483,7 +483,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                 child: Stack(fit: StackFit.expand, children: [
                   Image.memory(_person!, fit: BoxFit.cover),
                   Container(color: Colors.white.withValues(alpha: 0.35)),
-                  const Center(
+                  Center(
                     child: CircularProgressIndicator(
                         color: cGreen, strokeWidth: 3),
                   ),
@@ -542,7 +542,7 @@ class _TryOnScreenState extends State<TryOnScreen> {
                         fit: BoxFit.cover,
                         loadingBuilder: (_, child, p) => p == null
                             ? child
-                            : const Center(
+                            : Center(
                                 child: CircularProgressIndicator(
                                     color: cGreen, strokeWidth: 2)),
                         errorBuilder: (_, __, ___) => Center(

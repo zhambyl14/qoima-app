@@ -78,7 +78,7 @@ class _ReferralSettingsScreenState extends State<ReferralSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(children: [
-                        const Icon(Icons.card_giftcard_rounded,
+                        Icon(Icons.card_giftcard_rounded,
                             color: cGreen, size: 22),
                         const SizedBox(width: 10),
                         Expanded(
@@ -148,7 +148,7 @@ class _ReferralSettingsScreenState extends State<ReferralSettingsScreen> {
                     border: Border.all(color: cGreen.withValues(alpha: 0.25)),
                   ),
                   child: Row(children: [
-                    const Icon(Icons.check_circle_rounded,
+                    Icon(Icons.check_circle_rounded,
                         color: cGreen, size: 20),
                     const SizedBox(width: 10),
                     Expanded(

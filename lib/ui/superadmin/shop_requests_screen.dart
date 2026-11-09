@@ -364,7 +364,7 @@ class _ShopRequestsScreenState extends State<ShopRequestsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -399,9 +399,9 @@ class _ShopRequestsScreenState extends State<ShopRequestsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.inbox_outlined, color: cGreen, size: 34),
+              child: Icon(Icons.inbox_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Нет заявок', 'Өтінім жоқ'),

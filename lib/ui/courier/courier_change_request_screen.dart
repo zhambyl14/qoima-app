@@ -112,7 +112,7 @@ class _CourierChangeRequestScreenState
                 child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.info_outline_rounded,
+                      Icon(Icons.info_outline_rounded,
                           color: cBlueInk, size: 18),
                       const SizedBox(width: 8),
                       Expanded(

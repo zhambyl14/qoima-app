@@ -145,13 +145,13 @@ class _SalesScreenState extends State<SalesScreen>
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.wifi_off_rounded, color: cRed, size: 40),
+                  Icon(Icons.wifi_off_rounded, color: cRed, size: 40),
                   const SizedBox(height: 12),
                   Text(
                       tr('Не удалось загрузить продажи. Проверьте интернет и повторите.',
                           'Сатылымдар жүктелмеді. Интернетті тексеріп, қайталаңыз.'),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: cInk2, fontSize: 13)),
+                      style: TextStyle(color: cInk2, fontSize: 13)),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
                     onPressed: () => setState(() {
@@ -190,7 +190,7 @@ class _SalesScreenState extends State<SalesScreen>
               return Column(children: [
                 // ── Header ──────────────────────────────────────────
                 Container(
-                  decoration: const BoxDecoration(gradient: kGrad),
+                  decoration: BoxDecoration(gradient: kGrad),
                   child: SafeArea(
                     bottom: false,
                     child: Padding(
@@ -385,17 +385,17 @@ class _SalesScreenState extends State<SalesScreen>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           IconButton(
-                              icon: const Icon(Icons.chevron_left,
+                              icon: Icon(Icons.chevron_left,
                                   color: cGreen),
                               onPressed: () => setS(() =>
                                   temp = DateTime(temp.year - 1, temp.month))),
                           Text('${temp.year}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 17,
                                   color: cInk)),
                           IconButton(
-                              icon: const Icon(Icons.chevron_right,
+                              icon: Icon(Icons.chevron_right,
                                   color: cGreen),
                               onPressed: () => setS(() =>
                                   temp = DateTime(temp.year + 1, temp.month))),
@@ -444,7 +444,7 @@ class _SalesScreenState extends State<SalesScreen>
                 Navigator.pop(ctx);
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen,
+                  backgroundColor: cGreenFill,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -491,13 +491,13 @@ class _SalesBody extends StatelessWidget {
                   color: cGreenTint,
                   borderRadius: BorderRadius.circular(20)),
               child: Row(children: [
-                const Icon(Icons.calendar_today_outlined,
+                Icon(Icons.calendar_today_outlined,
                     size: 14, color: cGreen),
                 const SizedBox(width: 6),
                 Text(_fmtShort(month, context),
                     style: manrope(13, FontWeight.w600, color: cGreen)),
                 const SizedBox(width: 4),
-                const Icon(Icons.keyboard_arrow_down_rounded,
+                Icon(Icons.keyboard_arrow_down_rounded,
                     color: cGreen, size: 16),
               ]),
             ),
@@ -526,7 +526,7 @@ class _SalesBody extends StatelessWidget {
                 size: 64, color: Colors.grey.shade300),
             const SizedBox(height: 16),
             Text(context.l10n.noSalesThisMonth,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 16,
                     color: cInk2,
                     fontWeight: FontWeight.w500)),
@@ -538,7 +538,7 @@ class _SalesBody extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(context.l10n.operations,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: cInk)),
@@ -675,23 +675,23 @@ class _SaleCard extends StatelessWidget {
           child: Row(children: [
             QIconTile(
               icon: sale.isReturn
-                  ? const Icon(Icons.assignment_return_rounded,
+                  ? Icon(Icons.assignment_return_rounded,
                       color: cRed, size: 19)
                   : sale.isWriteOff
-                      ? const Icon(Icons.remove_shopping_cart_outlined,
+                      ? Icon(Icons.remove_shopping_cart_outlined,
                           color: cRed, size: 19)
                       // Қызмет кірісі (өлшеп көру / дүкен жеткізуі) — тауар жоқ.
                       : sale.isService
-                          ? const Icon(Icons.room_service_rounded,
+                          ? Icon(Icons.room_service_rounded,
                               color: cBlue, size: 19)
                       : product.images.isNotEmpty
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: Image.network(product.images.first,
                               width: 40, height: 40, fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const Icon(
+                              errorBuilder: (_, __, ___) => Icon(
                                   Icons.check_rounded, color: cGreen, size: 19)))
-                      : const Icon(Icons.check_rounded, color: cGreen, size: 19),
+                      : Icon(Icons.check_rounded, color: cGreen, size: 19),
               tone: (sale.isReturn || sale.isWriteOff)
                   ? 'red'
                   : sale.isService
@@ -796,7 +796,7 @@ class _SaleCard extends StatelessWidget {
                       width: 36,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: cLine,
                           borderRadius: BorderRadius.circular(2)))),
               const SizedBox(height: 16),
               Row(children: [
@@ -815,12 +815,12 @@ class _SaleCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                       Text(product.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 16,
                               color: cInk)),
                       Text('${product.brand} · ${trValue(product.type)}',
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: cInk2, fontSize: 12)),
                     ])),
               ]),
@@ -926,7 +926,7 @@ class _SaleCard extends StatelessWidget {
       width: 56,
       height: 56,
       color: cGreenTint,
-      child: const Icon(Icons.inventory_2_outlined, color: cGreen));
+      child: Icon(Icons.inventory_2_outlined, color: cGreen));
 }
 
 // ── History Sheet ─────────────────────────────────────────────────────────────
@@ -973,7 +973,7 @@ class _HistorySheet extends StatelessWidget {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
+                      color: cLine,
                       borderRadius: BorderRadius.circular(2)))),
           const SizedBox(height: 12),
           Row(children: [
@@ -984,7 +984,7 @@ class _HistorySheet extends StatelessWidget {
                     color: cInk)),
             const Spacer(),
             Text(tr('${sales.length} записей', '${sales.length} жазба'),
-                style: const TextStyle(color: cInk3, fontSize: 13)),
+                style: TextStyle(color: cInk3, fontSize: 13)),
           ]),
           const SizedBox(height: 12),
           const Divider(height: 1),

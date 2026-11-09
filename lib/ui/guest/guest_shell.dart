@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../core/lang.dart';
 import '../../theme/qoima_design.dart';
+import '../../theme/qoima_icons.dart';
 import '../auth/auth_widgets.dart';
 import '../auth/login_screen.dart';
 import '../client/client_home_screen.dart';
@@ -29,13 +30,15 @@ class GuestShellState extends State<GuestShell> {
   void setIndex(int i) => setState(() => _index = i);
 
   static const List<_TabDef> _tabs = [
-    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Басты', false),
-    _TabDef(
-        Icons.grid_view_outlined, Icons.grid_view_rounded, 'Каталог', false),
+    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Басты', false,
+        kind: QIconKind.yurt),
+    _TabDef(Icons.grid_view_outlined, Icons.grid_view_rounded, 'Каталог', false,
+        kind: QIconKind.shanyrak),
     _TabDef(Icons.shopping_bag_outlined, Icons.shopping_bag_rounded, 'Себет',
-        false),
-    _TabDef(
-        Icons.person_outline_rounded, Icons.person_rounded, 'Профиль', true),
+        false,
+        kind: QIconKind.qorzhyn),
+    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль', true,
+        kind: QIconKind.tumar),
   ];
 
   // Тек ашық табтардың экрандары (0..2). «Профиль» (3) — locked.
@@ -61,8 +64,8 @@ class GuestShellState extends State<GuestShell> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
-              border: const Border(top: BorderSide(color: cLine, width: 1)),
+              color: cSurface.withValues(alpha: 0.92),
+              border: Border(top: BorderSide(color: cLine, width: 1)),
             ),
             // Edge-to-edge (Android 15+) режимде bottomPad жүйелік навбардың
             // өз биіктігін береді — оған тұрақты 26 қоспаймыз, әйтпесе екі
@@ -99,8 +102,11 @@ class GuestShellState extends State<GuestShell> {
                         QNavPill(
                             active: active,
                             child: Stack(clipBehavior: Clip.none, children: [
-                              Icon(
-                                active ? _tabs[i].activeIcon : _tabs[i].icon,
+                              QNavIcon(
+                                kind: _tabs[i].kind,
+                                fallback: _tabs[i].icon,
+                                fallbackActive: _tabs[i].activeIcon,
+                                active: active,
                                 color: locked
                                     ? cInk3.withValues(alpha: 0.45)
                                     : (active ? cGreen : cInk3),
@@ -113,7 +119,7 @@ class GuestShellState extends State<GuestShell> {
                                   child: Container(
                                     width: 14,
                                     height: 14,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                         color: cRed, shape: BoxShape.circle),
                                     child: Center(
                                       child: Text(
@@ -176,7 +182,8 @@ class _GuestCartPage extends StatelessWidget {
 
 class _TabDef {
   final IconData icon, activeIcon;
+  final QIconKind kind;
   final String label;
   final bool locked;
-  const _TabDef(this.icon, this.activeIcon, this.label, this.locked);
+  const _TabDef(this.icon, this.activeIcon, this.label, this.locked, {required this.kind});
 }

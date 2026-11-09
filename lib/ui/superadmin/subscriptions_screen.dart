@@ -133,7 +133,7 @@ class _SubscriptionsScreenState extends State<SubscriptionsScreen> {
                 ),
                 Expanded(
                   child: ownersSnap.connectionState == ConnectionState.waiting
-                      ? const Center(
+                      ? Center(
                           child: CircularProgressIndicator(
                               color: cGreen, strokeWidth: 2))
                       : list.isEmpty
@@ -284,9 +284,9 @@ class _SubscriptionsScreenState extends State<SubscriptionsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.card_membership_outlined,
+              child: Icon(Icons.card_membership_outlined,
                   color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
@@ -517,7 +517,7 @@ class _OwnerSubRow extends StatelessWidget {
                   width: 40,
                   decoration: BoxDecoration(
                       color: cBg, borderRadius: BorderRadius.circular(11)),
-                  child: const Icon(Icons.restart_alt_rounded,
+                  child: Icon(Icons.restart_alt_rounded,
                       color: cInk3, size: 18),
                 ),
               ),
@@ -609,7 +609,7 @@ class _ExtendSheet extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -631,9 +631,9 @@ class _ExtendSheet extends StatelessWidget {
               child: Container(
                 width: 56,
                 height: 56,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     color: cGreenTint, shape: BoxShape.circle),
-                child: const Icon(Icons.card_membership_rounded,
+                child: Icon(Icons.card_membership_rounded,
                     color: cGreen, size: 26),
               ),
             ),
@@ -712,7 +712,7 @@ class _ExtendSheet extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.calendar_month_rounded,
+                    Icon(Icons.calendar_month_rounded,
                         color: cInk2, size: 19),
                     const SizedBox(width: 8),
                     Text(tr('Выбрать точную дату', 'Нақты күнді таңдау'),
@@ -775,7 +775,7 @@ class _BlockReasonSheetState extends State<_BlockReasonSheet> {
     final canSubmit = _reason.isNotEmpty;
     return Container(
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -839,7 +839,7 @@ class _BlockReasonSheetState extends State<_BlockReasonSheet> {
                                 child: Container(
                                   width: 10,
                                   height: 10,
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                       color: cRed, shape: BoxShape.circle),
                                 ),
                               )
@@ -872,10 +872,10 @@ class _BlockReasonSheetState extends State<_BlockReasonSheet> {
                   fillColor: cBg,
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: cRed, width: 1.5)),
+                      borderSide: BorderSide(color: cRed, width: 1.5)),
                 ),
               ),
               const SizedBox(height: 8),
@@ -907,7 +907,7 @@ class _BlockReasonSheetState extends State<_BlockReasonSheet> {
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: cInk2,
-                  side: const BorderSide(color: cLine),
+                  side: BorderSide(color: cLine),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)),
                 ),

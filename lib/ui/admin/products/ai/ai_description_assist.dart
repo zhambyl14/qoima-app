@@ -67,7 +67,7 @@ class AiDescriptionAssist extends StatelessWidget {
                   alignment: Alignment.center,
                   child: busy
                       ? Row(mainAxisSize: MainAxisSize.min, children: [
-                          const SizedBox(
+                          SizedBox(
                               width: 16,
                               height: 16,
                               child: CircularProgressIndicator(
@@ -78,7 +78,7 @@ class AiDescriptionAssist extends StatelessWidget {
                                   color: cPurpleInk)),
                         ])
                       : Row(mainAxisSize: MainAxisSize.min, children: [
-                          const Icon(Icons.auto_awesome_rounded,
+                          Icon(Icons.auto_awesome_rounded,
                               color: cPurple, size: 17),
                           const SizedBox(width: 7),
                           Flexible(
@@ -131,12 +131,12 @@ class AiDescriptionAssist extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cSurface,
                   borderRadius: BorderRadius.circular(kRPill),
                   border: Border.all(color: cLine),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.add_rounded, size: 14, color: cGreen),
+                  Icon(Icons.add_rounded, size: 14, color: cGreen),
                   const SizedBox(width: 4),
                   Text(t.title,
                       style: manrope(12, FontWeight.w700, color: cInk2)),
@@ -205,7 +205,7 @@ Future<AiDescriptionChoice?> showAiDescriptionPreview(
   return showModalBottomSheet<AiDescriptionChoice>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
+    backgroundColor: cSurface,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
     builder: (ctx) => SafeArea(
@@ -219,7 +219,7 @@ Future<AiDescriptionChoice?> showAiDescriptionPreview(
                   color: cLine, borderRadius: BorderRadius.circular(2))),
           const SizedBox(height: 14),
           Row(children: [
-            const Icon(Icons.auto_awesome_rounded, color: cPurple, size: 20),
+            Icon(Icons.auto_awesome_rounded, color: cPurple, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text(tr('AI предлагает описание', 'AI сипаттама ұсынады'),
@@ -257,7 +257,7 @@ Future<AiDescriptionChoice?> showAiDescriptionPreview(
             child: ElevatedButton(
               onPressed: () => Navigator.pop(ctx, AiDescriptionChoice.replace),
               style: ElevatedButton.styleFrom(
-                backgroundColor: cGreen,
+                backgroundColor: cGreenFill,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -281,7 +281,7 @@ Future<AiDescriptionChoice?> showAiDescriptionPreview(
                     onPressed: () =>
                         Navigator.pop(ctx, AiDescriptionChoice.append),
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: cLine),
+                      side: BorderSide(color: cLine),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(kR14)),
                     ),

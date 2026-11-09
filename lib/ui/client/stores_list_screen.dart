@@ -265,7 +265,7 @@ class _StoresListScreenState extends State<StoresListScreen> {
         ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _error != null
@@ -275,7 +275,7 @@ class _StoresListScreenState extends State<StoresListScreen> {
                       child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                          const Icon(Icons.storefront_outlined,
+                          Icon(Icons.storefront_outlined,
                               size: 56, color: cInk3),
                           const SizedBox(height: 12),
                           Text(
@@ -447,7 +447,7 @@ class _AddressNudgeCard extends StatelessWidget {
         border: Border.all(color: cGreen.withValues(alpha: 0.25)),
       ),
       child: Row(children: [
-        const Icon(Icons.near_me_outlined, color: cGreen, size: 22),
+        Icon(Icons.near_me_outlined, color: cGreen, size: 22),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -464,7 +464,7 @@ class _AddressNudgeCard extends StatelessWidget {
           onPressed: onAdd,
           style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              backgroundColor: cGreen,
+              backgroundColor: cGreenFill,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
           child: Text(tr('Добавить', 'Қосу'),
@@ -472,7 +472,7 @@ class _AddressNudgeCard extends StatelessWidget {
         ),
         GestureDetector(
           onTap: onDismiss,
-          child: const Padding(
+          child: Padding(
             padding: EdgeInsets.only(left: 6),
             child: Icon(Icons.close_rounded, size: 17, color: cGreen),
           ),
@@ -525,7 +525,7 @@ class _StoreCard extends StatelessWidget {
                   : null,
             ),
             child: store.logoUrl.isEmpty
-                ? const Icon(Icons.storefront_rounded,
+                ? Icon(Icons.storefront_rounded,
                     color: cGreenDeep, size: 26)
                 : null,
           ),
@@ -555,7 +555,7 @@ class _StoreCard extends StatelessWidget {
                   ]),
                   const SizedBox(height: 3),
                   Row(children: [
-                    const Icon(Icons.location_on_outlined,
+                    Icon(Icons.location_on_outlined,
                         size: 13, color: cInk3),
                     const SizedBox(width: 3),
                     Flexible(
@@ -599,7 +599,7 @@ class _StoreCard extends StatelessWidget {
                 ]),
           ),
           const SizedBox(width: 4),
-          const Icon(Icons.chevron_right_rounded, color: cInk3, size: 22),
+          Icon(Icons.chevron_right_rounded, color: cInk3, size: 22),
         ]),
       ),
     );

@@ -49,7 +49,7 @@ class NonReturnableFields extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.assignment_return_outlined,
+              Icon(Icons.assignment_return_outlined,
                   size: 20, color: cAmberInk),
               const SizedBox(width: 10),
               Expanded(
@@ -87,17 +87,17 @@ class NonReturnableFields extends StatelessWidget {
                   hintText: tr(
                       'Напр: нижнее бельё, гигиена', 'Мыс: іш киім, гигиена'),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: cSurface,
                   counterText: '',
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: cGreen, width: 1.5)),
+                      borderSide: BorderSide(color: cGreen, width: 1.5)),
                 ),
               ),
             ],

@@ -252,7 +252,7 @@ class _RegistryPublicScreenState extends State<RegistryPublicScreen> {
 
   Widget _body() {
     if (_loading) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_error != null) {
@@ -502,7 +502,7 @@ class _ItemCard extends StatelessWidget {
                         ? tr('Вы подарили', 'Сіз сыйладыңыз')
                         : tr('Ваш подарок', 'Сіздің сыйлығыңыз'),
                     tone: 'green',
-                    icon: const Icon(Icons.card_giftcard_rounded,
+                    icon: Icon(Icons.card_giftcard_rounded,
                         size: 13, color: cGreenDeep)),
               )
             else if (isOwner)
@@ -519,12 +519,12 @@ class _ItemCard extends StatelessWidget {
                   label: tr('Я подарю', 'Мен сыйлаймын'),
                   height: 40,
                   icon: busy
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 16,
                           height: 16,
                           child: CircularProgressIndicator(
                               strokeWidth: 2, color: cGreen))
-                      : const Icon(Icons.card_giftcard_rounded,
+                      : Icon(Icons.card_giftcard_rounded,
                           size: 17, color: cGreen),
                   onPressed: canTap ? onGift : null,
                 ),
@@ -592,7 +592,7 @@ class _MyClaimRow extends StatelessWidget {
             IconButton(
               tooltip: tr('Оплатить подарок', 'Сыйлықты төлеу'),
               onPressed: onToCart,
-              icon: const Icon(Icons.card_giftcard_rounded, color: cGreen),
+              icon: Icon(Icons.card_giftcard_rounded, color: cGreen),
             ),
           TextButton(
             onPressed: onRelease,

@@ -85,7 +85,7 @@ class ReturnPolicyBody extends StatelessWidget {
           border: Border.all(color: cAmber.withValues(alpha: 0.45)),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.block_rounded, size: 20, color: cRedInk),
+          Icon(Icons.block_rounded, size: 20, color: cRedInk),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -103,7 +103,7 @@ class ReturnPolicyBody extends StatelessWidget {
     final d = policy.days;
     final last = kazpost ? deadline?.toLocal() : null;
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Icon(Icons.event_note_outlined, size: 20, color: cInk2),
+      Icon(Icons.event_note_outlined, size: 20, color: cInk2),
       const SizedBox(width: 10),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -147,7 +147,7 @@ class ReturnPolicyBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 1),
               child: Icon(Icons.check_rounded, size: 16, color: cInk3),
             ),
@@ -266,7 +266,7 @@ class _ReturnNoticeSheetState extends State<ReturnNoticeSheet> {
       child: Container(
         constraints:
             BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),

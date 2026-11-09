@@ -226,7 +226,7 @@ class _GiftExchangePickerState extends State<_GiftExchangePicker> {
     return Container(
       constraints:
           BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -245,7 +245,7 @@ class _GiftExchangePickerState extends State<_GiftExchangePicker> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
             child: Row(children: [
-              const QIconTile(
+              QIconTile(
                   icon: Icon(Icons.swap_horiz_rounded, color: cGreen, size: 22),
                   tone: 'green',
                   size: 40),
@@ -271,17 +271,17 @@ class _GiftExchangePickerState extends State<_GiftExchangePicker> {
                   hintText: tr('Поиск товара', 'Тауар іздеу'),
                   hintStyle: manrope(14, FontWeight.w500, color: cInk3),
                   prefixIcon:
-                      const Icon(Icons.search_rounded, color: cInk3, size: 20),
+                      Icon(Icons.search_rounded, color: cInk3, size: 20),
                   filled: true,
                   fillColor: cSurface,
                   isDense: true,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(kR14),
-                    borderSide: const BorderSide(color: cLine),
+                    borderSide: BorderSide(color: cLine),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(kR14),
-                    borderSide: const BorderSide(color: cLine),
+                    borderSide: BorderSide(color: cLine),
                   ),
                 ),
               ),
@@ -309,7 +309,7 @@ class _GiftExchangePickerState extends State<_GiftExchangePicker> {
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
             decoration: BoxDecoration(
               color: cSurface,
-              border: const Border(top: BorderSide(color: cLine)),
+              border: Border(top: BorderSide(color: cLine)),
               boxShadow: kShadowSm,
             ),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -379,7 +379,7 @@ class _GiftExchangePickerState extends State<_GiftExchangePicker> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 1.5),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 5),
                 child: Icon(Icons.circle, size: 5, color: cGreenDeep),
               ),

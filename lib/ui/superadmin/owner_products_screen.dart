@@ -42,7 +42,7 @@ class OwnerProductsScreen extends StatelessWidget {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? const Center(
+                  ? Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : all.isEmpty
@@ -73,9 +73,9 @@ class OwnerProductsScreen extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: const Icon(Icons.inventory_2_outlined,
+              child: Icon(Icons.inventory_2_outlined,
                   color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
@@ -119,13 +119,13 @@ class _ProductCard extends StatelessWidget {
                   img.isEmpty
                       ? Container(
                           color: cGreenTint,
-                          child: const Icon(Icons.image_outlined,
+                          child: Icon(Icons.image_outlined,
                               color: cGreen, size: 30))
                       : Image.network(img,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Container(
                               color: cGreenTint,
-                              child: const Icon(Icons.broken_image_outlined,
+                              child: Icon(Icons.broken_image_outlined,
                                   color: cGreen, size: 30))),
                   Positioned(
                     top: 8,
@@ -199,7 +199,7 @@ class _ProductDetailSheet extends StatelessWidget {
       constraints: BoxConstraints(
           maxHeight: MediaQuery.of(context).size.height * 0.85),
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -232,7 +232,7 @@ class _ProductDetailSheet extends StatelessWidget {
                         errorBuilder: (_, __, ___) => Container(
                             width: 180,
                             color: cGreenTint,
-                            child: const Icon(Icons.broken_image_outlined,
+                            child: Icon(Icons.broken_image_outlined,
                                 color: cGreen))),
                   ),
                 ),

@@ -21,7 +21,7 @@ Future<void> generateAndShareMonthlyReport({
   showDialog(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const Center(
+    builder: (_) => Center(
         child: CircularProgressIndicator(color: cGreen, strokeWidth: 2.5)),
   );
   try {
@@ -66,7 +66,7 @@ class _ReportPreviewScreen extends StatelessWidget {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(

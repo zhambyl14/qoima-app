@@ -506,11 +506,11 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
               width: 152,
               height: 140,
               child: h.imageUrl.isEmpty
-                  ? const ColoredBox(color: cLine2)
+                  ? ColoredBox(color: cLine2)
                   : Image.network(h.imageUrl,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) =>
-                          const ColoredBox(color: cLine2)),
+                          ColoredBox(color: cLine2)),
             ),
             Positioned(
               right: 8,
@@ -520,8 +520,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                 child: Container(
                   width: 34,
                   height: 34,
-                  decoration: const BoxDecoration(
-                    color: cGreen,
+                  decoration: BoxDecoration(
+                    color: cGreenFill,
                     shape: BoxShape.circle,
                     boxShadow: kShadowGreen,
                   ),
@@ -571,7 +571,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
   Widget _buildInput() {
     final noQuota = _remaining == 0;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         border: Border(top: BorderSide(color: cLine)),
       ),
@@ -635,7 +635,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                     shape: BoxShape.circle,
                   ),
                   child: _sending
-                      ? const Padding(
+                      ? Padding(
                           padding: EdgeInsets.all(13),
                           child: CircularProgressIndicator(
                               color: cGreen, strokeWidth: 2),
@@ -692,7 +692,7 @@ class _SizeSheetState extends State<_SizeSheet> {
                 width: 56,
                 height: 56,
                 child: h.imageUrl.isEmpty
-                    ? const ColoredBox(color: cLine2)
+                    ? ColoredBox(color: cLine2)
                     : Image.network(h.imageUrl, fit: BoxFit.cover),
               ),
             ),
@@ -784,8 +784,8 @@ class _TypingBubbleState extends State<_TypingBubble>
                 child: Container(
                   width: 7,
                   height: 7,
-                  decoration: const BoxDecoration(
-                      color: cGreen, shape: BoxShape.circle),
+                  decoration: BoxDecoration(
+                      color: cGreenFill, shape: BoxShape.circle),
                 ),
               ),
             ),

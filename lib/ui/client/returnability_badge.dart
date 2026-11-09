@@ -57,7 +57,7 @@ class ReturnabilityBadge extends StatelessWidget {
         border: Border.all(color: cAmber.withValues(alpha: 0.45)),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Icon(Icons.block_rounded, size: 20, color: cRedInk),
+        Icon(Icons.block_rounded, size: 20, color: cRedInk),
         const SizedBox(width: 10),
         Expanded(
           child:

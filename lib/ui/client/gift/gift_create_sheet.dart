@@ -420,7 +420,7 @@ class _GiftSheetState extends State<_GiftSheet> {
     return Container(
       constraints:
           BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.92),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -443,7 +443,7 @@ class _GiftSheetState extends State<_GiftSheet> {
 
   Widget _body() {
     if (_loading) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.all(56),
         child: Center(
             child: CircularProgressIndicator(color: cGreen, strokeWidth: 2)),
@@ -453,7 +453,7 @@ class _GiftSheetState extends State<_GiftSheet> {
       return Padding(
         padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.inventory_2_outlined, size: 44, color: cInk3),
+          Icon(Icons.inventory_2_outlined, size: 44, color: cInk3),
           const SizedBox(height: 12),
           Text(
             _loadError != null
@@ -482,7 +482,7 @@ class _GiftSheetState extends State<_GiftSheet> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const QIconTile(
+          QIconTile(
               icon: Icon(Icons.card_giftcard_rounded, color: cGreen, size: 24),
               tone: 'green'),
           const SizedBox(width: 12),
@@ -523,7 +523,7 @@ class _GiftSheetState extends State<_GiftSheet> {
                         : tr('Размер выберет получатель',
                             'Өлшемді алушы өзі таңдайды'),
                     tone: 'green',
-                    icon: const Icon(Icons.straighten_rounded,
+                    icon: Icon(Icons.straighten_rounded,
                         size: 12, color: cGreenDeep),
                   ),
                 ],
@@ -544,7 +544,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               borderRadius: BorderRadius.circular(kR14),
             ),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Icon(Icons.info_outline_rounded,
+              Icon(Icons.info_outline_rounded,
                   color: cAmberInk, size: 18),
               const SizedBox(width: 8),
               Expanded(
@@ -572,7 +572,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Icon(Icons.info_outline_rounded,
+                Icon(Icons.info_outline_rounded,
                     color: cAmberInk, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
@@ -676,7 +676,7 @@ class _GiftSheetState extends State<_GiftSheet> {
             ActionChip(
               label: Text(s, style: manrope(13, FontWeight.w600)),
               backgroundColor: cGreenTint,
-              side: const BorderSide(color: cGreenTint2),
+              side: BorderSide(color: cGreenTint2),
               onPressed: () {
                 HapticFeedback.selectionClick();
                 setState(() {
@@ -712,7 +712,7 @@ class _GiftSheetState extends State<_GiftSheet> {
         QCard(
           padding: const EdgeInsets.all(14),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.mark_email_read_outlined, color: cGreen, size: 24),
+            Icon(Icons.mark_email_read_outlined, color: cGreen, size: 24),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -818,7 +818,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               ),
             ),
             if (fit > 0) ...[
-              const Divider(height: 20, color: cGreenTint2),
+              Divider(height: 20, color: cGreenTint2),
               Row(children: [
                 Expanded(
                   child: Text(
@@ -840,7 +840,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               ),
             ],
             if (useCourier) ...[
-              const Divider(height: 20, color: cGreenTint2),
+              Divider(height: 20, color: cGreenTint2),
               Row(children: [
                 Expanded(
                   child: Text(
@@ -853,7 +853,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               ]),
             ],
             if (_discount > 0) ...[
-              const Divider(height: 20, color: cGreenTint2),
+              Divider(height: 20, color: cGreenTint2),
               Row(children: [
                 Expanded(
                   child: Text(tr('Промокод', 'Промокод'),
@@ -863,7 +863,7 @@ class _GiftSheetState extends State<_GiftSheet> {
                     style: manrope(14, FontWeight.w700, color: cGreenDeep)),
               ]),
             ],
-            const Divider(height: 20, color: cGreenTint2),
+            Divider(height: 20, color: cGreenTint2),
             Row(children: [
               Expanded(
                 child: Text(tr('Оплатить сейчас', 'Қазір төлеу'),
@@ -989,7 +989,7 @@ class _GiftSheetState extends State<_GiftSheet> {
               ),
             ),
             if (selected)
-              const Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
+              Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
           ]),
         ),
       ),
@@ -1004,15 +1004,15 @@ class _GiftSheetState extends State<_GiftSheet> {
         fillColor: cSurface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cLine),
+          borderSide: BorderSide(color: cLine),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cLine),
+          borderSide: BorderSide(color: cLine),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kR14),
-          borderSide: const BorderSide(color: cGreen, width: 1.6),
+          borderSide: BorderSide(color: cGreen, width: 1.6),
         ),
       );
 }

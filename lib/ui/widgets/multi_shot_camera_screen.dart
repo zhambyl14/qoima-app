@@ -532,7 +532,7 @@ class _MultiShotCameraScreenState extends State<MultiShotCameraScreen>
       return [
         Positioned.fromRect(
           rect: frame,
-          child: const Center(
+          child: Center(
               child: CircularProgressIndicator(color: cGreen, strokeWidth: 2)),
         ),
       ];
@@ -670,6 +670,7 @@ class _MultiShotCameraScreenState extends State<MultiShotCameraScreen>
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 4),
                   ),
+                  // Камера әрдайым қараңғы — түсіру түймесі ӘРҚАШАН ақ.
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
                         color: Colors.white, shape: BoxShape.circle),
@@ -683,7 +684,7 @@ class _MultiShotCameraScreenState extends State<MultiShotCameraScreen>
                   onPressed:
                       (_shots.isEmpty || _finishRequested) ? null : _onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: cGreen,
+                    backgroundColor: cGreenFill,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor:
                         Colors.white.withValues(alpha: 0.14),

@@ -66,7 +66,7 @@ class CourierPendingScreen extends StatelessWidget {
                   border: Border.all(color: cLine),
                 ),
                 child: Row(children: [
-                  const Icon(Icons.location_city_outlined,
+                  Icon(Icons.location_city_outlined,
                       color: cInk3, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
@@ -86,7 +86,7 @@ class CourierPendingScreen extends StatelessWidget {
               const SizedBox(height: 28),
               TextButton.icon(
                 onPressed: () => AuthService().signOut(),
-                icon: const Icon(Icons.logout_rounded, size: 18, color: cInk3),
+                icon: Icon(Icons.logout_rounded, size: 18, color: cInk3),
                 label: Text(tr('Выйти', 'Шығу'),
                     style: manrope(14, FontWeight.w700, color: cInk3)),
               ),

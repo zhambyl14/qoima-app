@@ -172,7 +172,7 @@ class _ReturnPolicySettingsScreenState
         ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _error != null || _store == null
@@ -328,13 +328,13 @@ class _ReturnPolicySettingsScreenState
                 contentPadding: const EdgeInsets.all(14),
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cLine)),
+                    borderSide: BorderSide(color: cLine)),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: cGreen, width: 1.5)),
+                    borderSide: BorderSide(color: cGreen, width: 1.5)),
               ),
             ),
           ]),
@@ -506,7 +506,7 @@ class _Step extends StatelessWidget {
           height: 22,
           alignment: Alignment.center,
           decoration:
-              const BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
+              BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
           child: Text('$n',
               style: manrope(11.5, FontWeight.w800, color: cGreenDeep)),
         ),

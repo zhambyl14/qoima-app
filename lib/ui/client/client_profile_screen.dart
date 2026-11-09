@@ -1,3 +1,4 @@
+import '../shared/night_mode_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_user.dart';
@@ -42,7 +43,7 @@ class ClientProfileScreen extends StatelessWidget {
         // ── Gradient header with avatar ────────────────────────────────
         Container(
           width: double.infinity,
-          decoration: const BoxDecoration(gradient: kGrad),
+          decoration: BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -187,6 +188,18 @@ class ClientProfileScreen extends StatelessWidget {
                 onTap: () => _showLanguageDialog(context),
               ),
               const SizedBox(height: 10),
+              NightModeMenuGate(
+                builder: (ctx, label) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _MenuItem(
+                    icon: Icons.dark_mode_outlined,
+                    tone: 'gray',
+                    title: tr('Тема', 'Тақырып'),
+                    value: label,
+                    onTap: () => showNightModeSheet(ctx),
+                  ),
+                ),
+              ),
               _MenuItem(
                 icon: Icons.visibility_off_outlined,
                 tone: 'gray',
@@ -340,7 +353,7 @@ class ClientProfileScreen extends StatelessWidget {
                                 color: selected ? cGreen : cInk)),
                       ),
                       if (selected)
-                        const Icon(Icons.check_circle_rounded,
+                        Icon(Icons.check_circle_rounded,
                             color: cGreen, size: 20),
                     ]),
                   ),
@@ -409,7 +422,7 @@ class _OrdersTile extends StatelessWidget {
           child: Row(children: [
             Stack(clipBehavior: Clip.none, children: [
               QIconTile(
-                icon: const Icon(Icons.receipt_long_rounded,
+                icon: Icon(Icons.receipt_long_rounded,
                     color: cGreen, size: 21),
                 tone: 'green',
                 size: 44,
@@ -423,7 +436,7 @@ class _OrdersTile extends StatelessWidget {
                         const BoxConstraints(minWidth: 20, minHeight: 20),
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
-                      color: cGreen,
+                      color: cGreenFill,
                       shape: BoxShape.circle,
                       border: Border.all(color: cSurface, width: 2),
                     ),
@@ -449,7 +462,7 @@ class _OrdersTile extends StatelessWidget {
                         style: manrope(12.5, FontWeight.w500, color: cInk3)),
                   ]),
             ),
-            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       );
@@ -522,7 +535,7 @@ class _MenuItem extends StatelessWidget {
             if (value != null)
               Text(value!, style: manrope(13.5, FontWeight.w600, color: cInk2)),
             if (!danger)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 6),
                 child:
                     Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
@@ -561,7 +574,7 @@ class _LangTile extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       color: selected ? cGreen : cInk))),
           if (selected)
-            const Icon(Icons.check_circle_rounded, color: cGreen, size: 18),
+            Icon(Icons.check_circle_rounded, color: cGreen, size: 18),
         ]),
       ),
     );

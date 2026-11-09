@@ -152,7 +152,7 @@ class _ReportSheetState extends State<_ReportSheet> {
         content: Text(tr(
             'Жалоба отправлена. Мы рассмотрим её в ближайшее время.',
             'Шағым жіберілді. Жақын арада қараймыз.')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
       ));
     } catch (e) {
@@ -176,7 +176,7 @@ class _ReportSheetState extends State<_ReportSheet> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -198,7 +198,7 @@ class _ReportSheetState extends State<_ReportSheet> {
                 color: cRed.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.flag_outlined, color: cRed, size: 20),
+              child: Icon(Icons.flag_outlined, color: cRed, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -268,15 +268,15 @@ class _ReportSheetState extends State<_ReportSheet> {
               counterStyle: manrope(11, FontWeight.w500, color: cInk3),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cLine),
+                borderSide: BorderSide(color: cLine),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cLine),
+                borderSide: BorderSide(color: cLine),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: const BorderSide(color: cGreen, width: 1.5),
+                borderSide: BorderSide(color: cGreen, width: 1.5),
               ),
             ),
           ),

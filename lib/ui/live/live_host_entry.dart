@@ -359,7 +359,7 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
                   fillColor: cSurface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(kR14),
-                    borderSide: const BorderSide(color: cLine),
+                    borderSide: BorderSide(color: cLine),
                   ),
                 ),
               ),
@@ -386,7 +386,7 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
           top: false,
           child: Container(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: cSurface,
               border: Border(top: BorderSide(color: cLine)),
             ),
@@ -409,7 +409,7 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
         child: Container(
           color: Colors.black,
           child: _mediaLoading
-              ? const Center(child: CircularProgressIndicator(color: cGreen))
+              ? Center(child: CircularProgressIndicator(color: cGreen))
               : _mediaError != null
                   ? Center(
                       child: Padding(
@@ -444,7 +444,7 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
 
   Widget _buildGrid() {
     if (_itemsLoading) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 30),
         child: Center(child: CircularProgressIndicator(color: cGreen)),
       );
@@ -504,7 +504,7 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
                       fit: BoxFit.cover,
                       cacheWidth: 260,
                       errorBuilder: (_, __, ___) =>
-                          const ColoredBox(color: cLine2),
+                          ColoredBox(color: cLine2),
                     ),
                   ),
                 ),
@@ -523,12 +523,12 @@ class _LiveSetupScreenState extends State<LiveSetupScreen> {
                 ),
               ]),
               if (on)
-                const Positioned(
+                Positioned(
                   top: 5,
                   right: 5,
                   child: CircleAvatar(
                     radius: 11,
-                    backgroundColor: cGreen,
+                    backgroundColor: cGreenFill,
                     child: Icon(Icons.check_rounded,
                         size: 15, color: Colors.white),
                   ),

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/warehouse_context.dart';
 import '../../../data/models/store_model.dart';
@@ -75,7 +75,7 @@ class _AdminStoreVisibilityScreenState
         setState(() => _dirty = false);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Сохранено', 'Сақталды')),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -113,7 +113,7 @@ class _AdminStoreVisibilityScreenState
         ),
         Expanded(
           child: _loading
-              ? const Center(child: CircularProgressIndicator(color: cGreen))
+              ? Center(child: CircularProgressIndicator(color: cGreen))
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(18),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -124,7 +124,7 @@ class _AdminStoreVisibilityScreenState
                     if (warehouses.isEmpty)
                       QCard(
                         child: Row(children: [
-                          const Icon(Icons.warehouse_outlined, color: cInk3, size: 20),
+                          Icon(Icons.warehouse_outlined, color: cInk3, size: 20),
                           const SizedBox(width: 10),
                           Expanded(child: Text(tr('Складов нет', 'Қойма жоқ'),
                               style: manrope(13.5, FontWeight.w600, color: cInk2))),

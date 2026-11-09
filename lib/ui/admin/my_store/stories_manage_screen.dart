@@ -120,14 +120,14 @@ class _StoriesManageScreenState extends State<StoriesManageScreen> {
           const SizedBox(height: 8),
           ListTile(
             key: const ValueKey('pick-camera'),
-            leading: const Icon(Icons.photo_camera_outlined, color: cGreen),
+            leading: Icon(Icons.photo_camera_outlined, color: cGreen),
             title: Text(tr('Камера', 'Камера'),
                 style: manrope(15, FontWeight.w700, color: cInk)),
             onTap: () => Navigator.pop(ctx, ImageSource.camera),
           ),
           ListTile(
             key: const ValueKey('pick-gallery'),
-            leading: const Icon(Icons.photo_library_outlined, color: cGreen),
+            leading: Icon(Icons.photo_library_outlined, color: cGreen),
             title: Text(tr('Галерея', 'Галерея'),
                 style: manrope(15, FontWeight.w700, color: cInk)),
             onTap: () => Navigator.pop(ctx, ImageSource.gallery),
@@ -259,7 +259,7 @@ class _StoriesManageScreenState extends State<StoriesManageScreen> {
     }
     final items = _items;
     if (items == null) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     return Column(children: [
@@ -284,7 +284,7 @@ class _StoriesManageScreenState extends State<StoriesManageScreen> {
             decoration: BoxDecoration(
                 color: cAmberTint, borderRadius: BorderRadius.circular(12)),
             child: Row(children: [
-              const Icon(Icons.info_outline_rounded,
+              Icon(Icons.info_outline_rounded,
                   size: 18, color: cAmberInk),
               const SizedBox(width: 8),
               Expanded(
@@ -356,7 +356,7 @@ class _StoriesManageScreenState extends State<StoriesManageScreen> {
               errorBuilder: (_, __, ___) => Container(
                   color: cLine2,
                   child:
-                      const Icon(Icons.broken_image_outlined, color: cInk3))),
+                      Icon(Icons.broken_image_outlined, color: cInk3))),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -448,7 +448,7 @@ class _StoryComposeScreenState extends State<StoryComposeScreen> {
         appBar: AppBar(
           backgroundColor: cBg,
           elevation: 0,
-          iconTheme: const IconThemeData(color: cInk),
+          iconTheme: IconThemeData(color: cInk),
           title: Text(tr('Новый сторис', 'Жаңа сторис'),
               style: manrope(17, FontWeight.w800, color: cInk)),
         ),
@@ -496,7 +496,7 @@ class _StoryComposeScreenState extends State<StoryComposeScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Row(children: [
-                      const Expanded(
+                      Expanded(
                         child: LinearProgressIndicator(
                           key: ValueKey('compose-progress'),
                           color: cGreen,

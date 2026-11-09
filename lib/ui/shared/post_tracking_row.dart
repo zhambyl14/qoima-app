@@ -35,7 +35,7 @@ class PostTrackingRow extends StatelessWidget {
                   textAlign: TextAlign.end),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.copy_outlined, size: 14, color: cInk3),
+            Icon(Icons.copy_outlined, size: 14, color: cInk3),
           ]),
         ),
       );

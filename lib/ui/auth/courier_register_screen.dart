@@ -211,7 +211,7 @@ class _CourierRegisterScreenState extends State<CourierRegisterScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(children: [
-                const Icon(Icons.info_outline_rounded,
+                Icon(Icons.info_outline_rounded,
                     color: cGreenDeep, size: 16),
                 const SizedBox(width: 8),
                 Expanded(
@@ -247,9 +247,9 @@ class _CourierRegisterScreenState extends State<CourierRegisterScreen> {
               child: DropdownButtonFormField<String>(
                 initialValue: _city,
                 isExpanded: true,
-                icon: const Icon(Icons.expand_more_rounded, color: cInk3),
+                icon: Icon(Icons.expand_more_rounded, color: cInk3),
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.location_city_outlined,
+                  prefixIcon: Icon(Icons.location_city_outlined,
                       color: cGreen, size: 20),
                   hintText: tr('Выберите город', 'Қаланы таңдаңыз'),
                   hintStyle: manrope(15, FontWeight.w500, color: cInk3),

@@ -199,7 +199,7 @@ class _ZoomablePhotoState extends State<_ZoomablePhoto>
       fit: BoxFit.contain,
       loadingBuilder: (_, child, progress) => progress == null
           ? child
-          : const Center(
+          : Center(
               child: CircularProgressIndicator(color: cGreen, strokeWidth: 2)),
       errorBuilder: (_, __, ___) => const Center(
         child:

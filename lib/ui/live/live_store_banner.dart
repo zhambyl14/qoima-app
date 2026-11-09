@@ -133,7 +133,7 @@ class _LiveStoreBannerState extends State<LiveStoreBanner>
             child: Ink(
               padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                     colors: [Color(0xFFFF4D5E), cRed, Color(0xFFD81B3C)]),
                 borderRadius: BorderRadius.circular(kR16),
               ),

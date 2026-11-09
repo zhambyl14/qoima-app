@@ -21,7 +21,9 @@ Future<bool?> openCatalogHit(BuildContext context, CatalogHit hit) async {
           error: true);
       return null;
     }
-    return Navigator.push<bool>(
+    // await МІНДЕТТІ: онсыз карточка ішіндегі қате осы try/catch-тен
+    // қашып шығып, ұсталмаған қате болып қалады.
+    return await Navigator.push<bool>(
       context,
       MaterialPageRoute(
         builder: (_) => ClientProductDetail(product: product, store: store),

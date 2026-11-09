@@ -96,7 +96,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreen, foregroundColor: Colors.white),
+                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
               child: Text(tr('Да, вручено', 'Иә, табысталды'))),
         ],
       ),
@@ -140,7 +140,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.local_post_office_rounded,
+          Icon(Icons.local_post_office_rounded,
               size: 17, color: cPurpleInk),
           const SizedBox(width: 8),
           Expanded(
@@ -162,7 +162,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
         ]),
         const SizedBox(height: 4),
         ...rows,
-        const Divider(height: 18, color: cLine),
+        Divider(height: 18, color: cLine),
         Row(children: [
           Expanded(
             child: Text(tr('Стоимость почты', 'Почта ақысы'),
@@ -256,7 +256,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
       if (delivered != null) ...[
         const SizedBox(height: 4),
         Row(children: [
-          const Icon(Icons.task_alt_rounded, size: 15, color: cGreen),
+          Icon(Icons.task_alt_rounded, size: 15, color: cGreen),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -299,7 +299,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
                       color: cInk, letterSpacing: 0.6)),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.copy_outlined, size: 15, color: cInk3),
+            Icon(Icons.copy_outlined, size: 15, color: cInk3),
           ]),
         ),
       );
@@ -320,7 +320,7 @@ class _KazpostStoreCardState extends State<KazpostStoreCard> {
                   style: manrope(12.5, FontWeight.w700, color: cInk)),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.copy_outlined, size: 14, color: cInk3),
+            Icon(Icons.copy_outlined, size: 14, color: cInk3),
           ]),
         ),
       );

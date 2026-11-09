@@ -49,7 +49,7 @@ class _FittingSwapSheetState extends State<_FittingSwapSheet> {
     return Container(
       constraints:
           BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.85),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -123,7 +123,7 @@ class _FittingSwapSheetState extends State<_FittingSwapSheet> {
               border: Border.all(color: cAmber.withValues(alpha: 0.5)),
             ),
             child: Row(children: [
-              const Icon(Icons.info_outline_rounded,
+              Icon(Icons.info_outline_rounded,
                   color: cAmberInk, size: 17),
               const SizedBox(width: 8),
               Expanded(

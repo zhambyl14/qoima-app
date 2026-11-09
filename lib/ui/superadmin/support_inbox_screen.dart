@@ -205,7 +205,7 @@ class _SupportInboxScreenState extends State<SupportInboxScreen> {
 
   Widget _body(List<SupportThread> list) {
     if (_loading) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_error != null && _threads.isEmpty) {
@@ -221,7 +221,7 @@ class _SupportInboxScreenState extends State<SupportInboxScreen> {
     if (list.isEmpty) {
       return Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.forum_outlined, size: 44, color: cInk3),
+          Icon(Icons.forum_outlined, size: 44, color: cInk3),
           const SizedBox(height: 10),
           Text(tr('Обращений нет', 'Өтініштер жоқ'),
               style: manrope(14, FontWeight.w700, color: cInk2)),
@@ -479,7 +479,7 @@ class _SupportThreadScreenState extends State<SupportThreadScreen> {
         if (t != null && _infoOpen) _infoCard(t),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : t == null

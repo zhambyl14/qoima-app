@@ -64,7 +64,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text(tr('Код скопирован', 'Код көшірілді')),
-        backgroundColor: cGreen,
+        backgroundColor: cGreenFill,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ));
@@ -104,7 +104,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
         ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child: CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _code == null
                   ? Center(
@@ -129,7 +129,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
                         Container(
                           padding: const EdgeInsets.all(18),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
+                            gradient: LinearGradient(
                                 colors: [cGreen, cGreenDeep],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight),
@@ -170,13 +170,13 @@ class _ReferralScreenState extends State<ReferralScreen> {
                               height: 46,
                               child: ElevatedButton.icon(
                                 onPressed: _share,
-                                icon: const Icon(Icons.share_rounded,
+                                icon: Icon(Icons.share_rounded,
                                     size: 18, color: cGreenDeep),
                                 label: Text(tr('Поделиться', 'Бөлісу'),
                                     style: manrope(14, FontWeight.w800,
                                         color: cGreenDeep)),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.white,
+                                  backgroundColor: cSurface,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(13)),
@@ -219,7 +219,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
                               border: Border.all(color: cLine),
                             ),
                             child: Row(children: [
-                              const Icon(Icons.card_giftcard_rounded,
+                              Icon(Icons.card_giftcard_rounded,
                                   color: cInk3, size: 20),
                               const SizedBox(width: 10),
                               Expanded(
@@ -244,7 +244,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
                                         color: cGreen.withValues(alpha: 0.3)),
                                   ),
                                   child: Row(children: [
-                                    const Icon(Icons.card_giftcard_rounded,
+                                    Icon(Icons.card_giftcard_rounded,
                                         color: cGreen, size: 22),
                                     const SizedBox(width: 11),
                                     Expanded(
@@ -265,7 +265,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
                                                     color: cGreen)),
                                           ]),
                                     ),
-                                    const Icon(Icons.copy_rounded,
+                                    Icon(Icons.copy_rounded,
                                         size: 16, color: cGreen),
                                   ]),
                                 ),

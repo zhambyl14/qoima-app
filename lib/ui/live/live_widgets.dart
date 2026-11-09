@@ -57,6 +57,7 @@ class _LiveBadgeState extends State<LiveBadge>
           child: Container(
             width: small ? 5 : 7,
             height: small ? 5 : 7,
+            // Қызыл белгідегі нүкте — тақырыпқа тәуелсіз, әрқашан ақ.
             decoration: const BoxDecoration(
                 color: Colors.white, shape: BoxShape.circle),
           ),
@@ -203,7 +204,7 @@ class _LiveMessageRow extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: cGreen.withValues(alpha: 0.85),
+              color: cGreenFill.withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(kR12),
             ),
             child: Text(

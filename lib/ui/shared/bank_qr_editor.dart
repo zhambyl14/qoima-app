@@ -46,7 +46,7 @@ class _BankQrEditorState extends State<BankQrEditor> {
         decoration: BoxDecoration(
             color: cGreenTint, borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
-          const Icon(Icons.qr_code_2_rounded, color: cGreenDeep, size: 18),
+          Icon(Icons.qr_code_2_rounded, color: cGreenDeep, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -84,13 +84,13 @@ class _BankQrEditorState extends State<BankQrEditor> {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cLine)),
+                      borderSide: BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: cGreen, width: 1.5)),
+                      borderSide: BorderSide(color: cGreen, width: 1.5)),
                 ),
               ),
             ),

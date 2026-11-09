@@ -7,8 +7,11 @@ class ProductsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Shimmer.fromColors(
-        baseColor: const Color(0xFFE7EEEA),
-        highlightColor: const Color(0xFFF7FBF9),
+        // Түнгі режимде бекітілген ашық түс қолданбасаңыз, қара фонда «ақ
+        // жарқыл» пайда болады (баг: «ақ карточка» қараңғыда жарқырап тұрады).
+        // Токенге негізделген мәнмен ауыстырамыз.
+        baseColor: cSurface,
+        highlightColor: cLine,
         child: ListView.builder(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
           itemCount: 6,
@@ -16,7 +19,7 @@ class ProductsSkeleton extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             height: 96,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cSurface,
               borderRadius: BorderRadius.circular(kR20),
             ),
           ),
@@ -31,8 +34,8 @@ class CatalogGridSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Shimmer.fromColors(
-        baseColor: const Color(0xFFE7EEEA),
-        highlightColor: const Color(0xFFF7FBF9),
+        baseColor: cSurface,
+        highlightColor: cLine,
         child: GridView.builder(
           padding: const EdgeInsets.fromLTRB(12, 14, 12, 20),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -44,7 +47,7 @@ class CatalogGridSkeleton extends StatelessWidget {
           itemCount: 6,
           itemBuilder: (_, __) => Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: cSurface,
               borderRadius: BorderRadius.circular(kR20),
             ),
           ),

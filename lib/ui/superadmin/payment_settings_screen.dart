@@ -137,7 +137,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Реквизиты сохранены ✓', 'Реквизиттер сақталды ✓')),
-          backgroundColor: cGreen,
+          backgroundColor: cGreenFill,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -168,7 +168,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
         ),
         Expanded(
           child: _loading
-              ? const Center(
+              ? Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : ListView(
@@ -213,7 +213,7 @@ class _PaymentSettingsScreenState extends State<PaymentSettingsScreen> {
                       child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.info_outline_rounded,
+                            Icon(Icons.info_outline_rounded,
                                 color: cBlue, size: 18),
                             const SizedBox(width: 10),
                             Expanded(
