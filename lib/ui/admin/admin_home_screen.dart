@@ -7,6 +7,7 @@ import '../../data/services/return_service.dart';
 import '../../data/repositories/admin_reviews_repository.dart';
 import '../../data/repositories/admin_questions_repository.dart';
 import '../../theme/qoima_design.dart';
+import 'tools/business_tools_screen.dart';
 import 'settings/sellers_screen.dart';
 import 'settings/warehouses_screen.dart';
 import 'online_orders_screen.dart';
@@ -535,6 +536,21 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                       },
                     );
                   },
+                ),
+
+                const SizedBox(height: 10),
+
+                // Құралдар: импорт, 1С-пен байланыс және т.б.
+                _QMenuItem(
+                  icon: Icons.handyman_outlined,
+                  tone: 'amber',
+                  title: tr('Инструменты', 'Құралдар'),
+                  sub: tr('Импорт из Excel, связь с 1С',
+                      'Excel-ден импорт, 1С-пен байланыс'),
+                  onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const BusinessToolsScreen())),
                 ),
               ],
             ),
