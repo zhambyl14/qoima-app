@@ -268,7 +268,7 @@ class QPalette {
 /// (ол [QTheme.revision]-ді MaterialApp key-іне қосады).
 class QTheme {
   QTheme._();
-  static QDesign design = QDesign.emerald;
+  static QDesign design = QDesign.classic;
   static bool night = false;
   static QPalette p = QPalette.emerald;
   static int revision = 0;

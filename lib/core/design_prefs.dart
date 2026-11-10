@@ -64,8 +64,13 @@ class DesignPrefs extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// Дизайн 2.0 (изумруд + өрнек) өшірілген: әрқашан ескі дизайн.
+  /// Қайта қосу керек болса — `=> _serverClassic` деп ауыстыру.
+  bool get classic => true;
+
   /// Жалауша серверден жүктелсе — соны, әйтпесе кэшті береді.
-  bool get classic {
+  // ignore: unused_element
+  bool get _serverClassic {
     if (_previewClassic != null) return _previewClassic!;
     final ff = FeatureFlags.instance;
     if (!ff.isLoaded) return _cachedClassic;
