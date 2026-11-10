@@ -8,6 +8,7 @@ import 'reject_reason_sheet.dart';
 
 import '../../core/lang.dart';
 import '../../core/error_text.dart';
+
 const _editRejectReasons = [
   'Данные не соответствуют действительности',
   'Карта не совпадает с владельцем ИИН',
@@ -67,7 +68,8 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
       );
       if (mounted) {
         Navigator.pop(context);
-        _snack(tr('Запрос возвращён владельцу', 'Сұраныс иесіне қайтарылды'), cInk);
+        _snack(tr('Запрос возвращён владельцу', 'Сұраныс иесіне қайтарылды'),
+            cInk);
       }
     } catch (e) {
       if (mounted) {
@@ -121,13 +123,12 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                           Text(req.shopName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style:
-                                  manrope(15, FontWeight.w800, color: cInk)),
+                              style: manrope(15, FontWeight.w800, color: cInk)),
                           Text(
                               'Отправлено: ${_fmtDateTime(req.createdAt)} · '
                               '${req.changes.length} изм.',
-                              style: manrope(11.5, FontWeight.w500,
-                                  color: cInk3)),
+                              style:
+                                  manrope(11.5, FontWeight.w500, color: cInk3)),
                         ],
                       ),
                     ),
@@ -135,19 +136,18 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                     QPill(_statusLabel(req), tone: _statusTone(req)),
                   ]),
                 ),
-
                 const SizedBox(height: 18),
                 QSecLabel(tr('Изменения', 'Өзгерістер')),
                 ...req.changes.map((c) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: _DiffCard(
+                        field: c.field,
                         label: c.label,
                         icon: editFieldIcon(c.field),
-                        oldValue: editFieldDisplay(c.field, c.oldValue),
-                        newValue: editFieldDisplay(c.field, c.newValue),
+                        oldValue: c.oldValue,
+                        newValue: c.newValue,
                       ),
                     )),
-
                 if (cardChanged) ...[
                   const SizedBox(height: 4),
                   Container(
@@ -170,7 +170,6 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                     ]),
                   ),
                 ],
-
                 if (req.ownerComment.isNotEmpty) ...[
                   const SizedBox(height: 18),
                   QSecLabel(tr('Комментарий владельца', 'Иесінің пікірі')),
@@ -181,7 +180,6 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                             .copyWith(fontStyle: FontStyle.italic)),
                   ),
                 ],
-
                 const SizedBox(height: 20),
                 if (req.isPending) ...[
                   QPrimaryButton(
@@ -199,7 +197,9 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                       onPressed: _loading ? null : _reject,
                       icon: const Icon(Icons.close_rounded,
                           color: cRed, size: 19),
-                      label: Text(tr('Вернуть — запросить причину', 'Қайтару — себеп сұрау'),
+                      label: Text(
+                          tr('Вернуть — запросить причину',
+                              'Қайтару — себеп сұрау'),
                           style: manrope(15, FontWeight.w700, color: cRed)),
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: cRed),
@@ -221,7 +221,8 @@ class _StoreEditDiffScreenState extends State<StoreEditDiffScreen> {
                       children: [
                         Text(
                             req.isApproved
-                                ? tr('Изменения приняты', 'Өзгерістер қабылданды')
+                                ? tr('Изменения приняты',
+                                    'Өзгерістер қабылданды')
                                 : tr('Запрос возвращён', 'Сұраныс қайтарылды'),
                             style: manrope(14, FontWeight.w700,
                                 color: req.isApproved
@@ -261,11 +262,13 @@ String _statusTone(StoreEditRequestModel r) {
 
 // ── Diff card (Было | Новое) ─────────────────────────────────────────────────────
 class _DiffCard extends StatelessWidget {
+  final String field;
   final String label;
   final IconData icon;
   final String oldValue;
   final String newValue;
   const _DiffCard({
+    required this.field,
     required this.label,
     required this.icon,
     required this.oldValue,
@@ -312,7 +315,9 @@ class _DiffCard extends StatelessWidget {
                       Text(tr('БЫЛО', 'БҰРЫН'),
                           style: manrope(10, FontWeight.w700, color: cInk3)),
                       const SizedBox(height: 5),
-                      Text(oldValue,
+                      EditFieldValue(
+                          field: field,
+                          value: oldValue,
                           style: manrope(13.5, FontWeight.w600, color: cInk)),
                     ],
                   ),
@@ -329,7 +334,9 @@ class _DiffCard extends StatelessWidget {
                           style:
                               manrope(10, FontWeight.w700, color: cGreenDeep)),
                       const SizedBox(height: 5),
-                      Text(newValue,
+                      EditFieldValue(
+                          field: field,
+                          value: newValue,
                           style: manrope(13.5, FontWeight.w800,
                               color: cGreenDeep)),
                     ],

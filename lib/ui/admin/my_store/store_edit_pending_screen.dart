@@ -8,6 +8,7 @@ import '../../shared/edit_field_display.dart';
 import 'store_edit_screen.dart';
 
 import '../../../core/lang.dart';
+
 /// Owner — өзгерту запросын күту экраны (v10 §9). Статус өзгерісін бақылайды:
 /// approved → дүкен мәліметтеріне қайтару; rejected → себеп + «Редактировать заново».
 class StoreEditPendingScreen extends StatelessWidget {
@@ -23,18 +24,20 @@ class StoreEditPendingScreen extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(tr('Отозвать запрос?', 'Сұранысты кері қайтару керек пе?'),
             style: manrope(16, FontWeight.w800, color: cInk)),
-        content: Text(tr('Изменения не будут отправлены модератору.', 'Өзгерістер модераторға жіберілмейді.'),
+        content: Text(
+            tr('Изменения не будут отправлены модератору.',
+                'Өзгерістер модераторға жіберілмейді.'),
             style: manrope(13.5, FontWeight.w500, color: cInk2)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child:
-                Text(tr('Нет', 'Жоқ'), style: manrope(14, FontWeight.w600, color: cInk2)),
+            child: Text(tr('Нет', 'Жоқ'),
+                style: manrope(14, FontWeight.w600, color: cInk2)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child:
-                Text(tr('Отозвать', 'Кері қайтару'), style: manrope(14, FontWeight.w700, color: cRed)),
+            child: Text(tr('Отозвать', 'Кері қайтару'),
+                style: manrope(14, FontWeight.w700, color: cRed)),
           ),
         ],
       ),
@@ -78,8 +81,7 @@ class StoreEditPendingScreen extends StatelessWidget {
                   : (req == null || req.isCancelled)
                       ? _empty()
                       : SingleChildScrollView(
-                          padding:
-                              const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
                           child: _content(context, req),
                         ),
             ),
@@ -98,8 +100,7 @@ class StoreEditPendingScreen extends StatelessWidget {
               height: 72,
               decoration: const BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child:
-                  const Icon(Icons.inbox_outlined, color: cGreen, size: 34),
+              child: const Icon(Icons.inbox_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Нет активных запросов', 'Белсенді сұраныс жоқ'),
@@ -115,10 +116,13 @@ class StoreEditPendingScreen extends StatelessWidget {
           tone: 'green',
           icon: Icons.check_circle_rounded,
           title: tr('Изменения одобрены!', 'Өзгерістер мақұлданды!'),
-          sub: tr('Данные магазина обновлены модератором.', 'Дүкен деректерін модератор жаңартты.'),
+          sub: tr('Данные магазина обновлены модератором.',
+              'Дүкен деректерін модератор жаңартты.'),
         ),
         const SizedBox(height: 16),
-        _ChangesCard(req: req, title: tr('Применённые изменения', 'Қолданылған өзгерістер')),
+        _ChangesCard(
+            req: req,
+            title: tr('Применённые изменения', 'Қолданылған өзгерістер')),
         const SizedBox(height: 18),
         QPrimaryButton(
           label: tr('К данным магазина', 'Дүкен деректеріне'),
@@ -137,10 +141,13 @@ class StoreEditPendingScreen extends StatelessWidget {
           title: tr('Изменения отклонены', 'Өзгерістер қабылданбады'),
           sub: req.reviewNote.isNotEmpty
               ? req.reviewNote
-              : tr('Модератор отклонил запрос.', 'Модератор сұранысты қабылдамады.'),
+              : tr('Модератор отклонил запрос.',
+                  'Модератор сұранысты қабылдамады.'),
         ),
         const SizedBox(height: 16),
-        _ChangesCard(req: req, title: tr('Отклонённые изменения', 'Қабылданбаған өзгерістер')),
+        _ChangesCard(
+            req: req,
+            title: tr('Отклонённые изменения', 'Қабылданбаған өзгерістер')),
         const SizedBox(height: 18),
         QPrimaryButton(
           label: tr('Редактировать заново', 'Қайта өңдеу'),
@@ -172,14 +179,17 @@ class StoreEditPendingScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tr('Изменения отправлены модератору', 'Өзгерістер модераторға жіберілді'),
+                Text(
+                    tr('Изменения отправлены модератору',
+                        'Өзгерістер модераторға жіберілді'),
                     style: manrope(14, FontWeight.w800, color: cInk)),
                 const SizedBox(height: 2),
                 Text(
-                    tr('Отправлено: ${_fmtDateTime(req.createdAt)} · '
-            '${req.changes.length} поля · решение в течение 1–2 дней',
-        'Жіберілді: ${_fmtDateTime(req.createdAt)} · '
-            '${req.changes.length} өріс · шешім 1–2 күн ішінде'),
+                    tr(
+                        'Отправлено: ${_fmtDateTime(req.createdAt)} · '
+                            '${req.changes.length} поля · решение в течение 1–2 дней',
+                        'Жіберілді: ${_fmtDateTime(req.createdAt)} · '
+                            '${req.changes.length} өріс · шешім 1–2 күн ішінде'),
                     style: manrope(11.5, FontWeight.w500,
                         color: cInk2, height: 1.35)),
               ],
@@ -188,7 +198,10 @@ class StoreEditPendingScreen extends StatelessWidget {
         ]),
       ),
       const SizedBox(height: 18),
-      _ChangesCard(req: req, title: tr('Изменения на проверке', 'Өзгерістер тексеруде'), pending: true),
+      _ChangesCard(
+          req: req,
+          title: tr('Изменения на проверке', 'Өзгерістер тексеруде'),
+          pending: true),
       const SizedBox(height: 16),
       Container(
         padding: const EdgeInsets.all(12),
@@ -202,10 +215,11 @@ class StoreEditPendingScreen extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-                tr('До решения эти поля нельзя редактировать повторно. '
-            'Запрос можно отозвать.',
-        'Шешімге дейін бұл өрістерді қайта өңдеуге болмайды. '
-            'Сұранысты кері қайтаруға болады.'),
+                tr(
+                    'До решения эти поля нельзя редактировать повторно. '
+                        'Запрос можно отозвать.',
+                    'Шешімге дейін бұл өрістерді қайта өңдеуге болмайды. '
+                        'Сұранысты кері қайтаруға болады.'),
                 style: manrope(12, FontWeight.w500, color: cInk2, height: 1.4)),
           ),
         ]),
@@ -221,8 +235,8 @@ class StoreEditPendingScreen extends StatelessWidget {
               style: manrope(15, FontWeight.w700, color: cRed)),
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: cRed),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
           ),
         ),
       ),
@@ -326,10 +340,11 @@ class _ChangesCard extends StatelessWidget {
                           const SizedBox(height: 3),
                           Row(children: [
                             Flexible(
-                              child: Text(
-                                  editFieldDisplay(c.field, c.oldValue),
+                              child: EditFieldValue(
+                                  field: c.field,
+                                  value: c.oldValue,
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  imageSize: 40,
                                   style: manrope(12.5, FontWeight.w600,
                                           color: cInk3)
                                       .copyWith(
@@ -339,10 +354,11 @@ class _ChangesCard extends StatelessWidget {
                             const Icon(Icons.chevron_right_rounded,
                                 color: cAmber, size: 16),
                             Flexible(
-                              child: Text(
-                                  editFieldDisplay(c.field, c.newValue),
+                              child: EditFieldValue(
+                                  field: c.field,
+                                  value: c.newValue,
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  imageSize: 40,
                                   style: manrope(12.5, FontWeight.w800,
                                       color: cInk)),
                             ),

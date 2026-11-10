@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/lang.dart';
+
 class CloudinaryService {
   static const String _cloudName = 'divynstru';
   static const String _uploadPreset = 'qoima_unsigned';
@@ -13,6 +14,7 @@ class CloudinaryService {
   static const String _bannersFolder = 'qoima_banners';
   static const String _returnsFolder = 'qoima_returns';
   static const String _storiesFolder = 'qoima_stories';
+  static const String _logosFolder = 'qoima_logos';
 
   // Суретті ЖОЮ Supabase Edge Function `cloudinary-cleanup` арқылы жасалады —
   // api_secret серверде (Edge Function → Secrets), клиент аппта ЕШҚАШАН болмайды.
@@ -37,7 +39,8 @@ class CloudinaryService {
   Future<List<String>> uploadBytesList(List<Uint8List> images) async {
     if (images.isEmpty) return [];
     return Future.wait(images.map(
-      (bytes) => _upload(bytes, 'product_${DateTime.now().microsecondsSinceEpoch}.jpg'),
+      (bytes) => _upload(
+          bytes, 'product_${DateTime.now().microsecondsSinceEpoch}.jpg'),
     ));
   }
 
@@ -54,15 +57,20 @@ class CloudinaryService {
   /// Дүкен сторисі (0084) — тек `qoima_stories` қалтасына: story_create тек
   /// осы қалтаның URL-ін қабылдайды (сторис өшкенде сурет те жойылады,
   /// сондықтан тауар суретін сторис ретінде қолдануға болмайды).
-  Future<String> uploadStory(Uint8List bytes) => _upload(
-      bytes, 'story_${DateTime.now().microsecondsSinceEpoch}.jpg',
-      folder: _storiesFolder);
+  Future<String> uploadStory(Uint8List bytes) =>
+      _upload(bytes, 'story_${DateTime.now().microsecondsSinceEpoch}.jpg',
+          folder: _storiesFolder);
+
+  /// Дүкен логотипі (қиылған шаршы JPG) — `qoima_logos` қалтасына. URL
+  /// «Данные магазина» сұранысына түседі, модератор бекіткенде қолданылады.
+  Future<String> uploadLogo(Uint8List bytes) =>
+      _upload(bytes, 'logo_${DateTime.now().microsecondsSinceEpoch}.jpg',
+          folder: _logosFolder);
 
   /// Баннер суретін жүктеу (XFile) — бөлек қалтаға (`qoima_banners`)
   Future<String> uploadBanner(XFile xFile) async {
     final bytes = await xFile.readAsBytes();
-    return _upload(bytes, _resolveFileName(xFile.path),
-        folder: _bannersFolder);
+    return _upload(bytes, _resolveFileName(xFile.path), folder: _bannersFolder);
   }
 
   /// Чек жүктеу (XFile, тек фото) — бөлек қалтаға (`qoima_receipts`)
@@ -75,33 +83,32 @@ class CloudinaryService {
   /// Чек жүктеу (bytes + атау) — PDF + фото. image/upload: PDF → image ретінде
   /// сақталады, `receiptPreviewUrl` арқылы pg_1,f_jpg трансформациясы қолданылады.
   Future<String> uploadReceiptBytes(List<int> bytes, String fileName) async {
-    final request =
-        http.MultipartRequest('POST', Uri.parse(_uploadUrl))
-          ..fields['upload_preset'] = _uploadPreset
-          ..fields['folder'] = _receiptsFolder
-          ..files.add(http.MultipartFile.fromBytes('file', bytes,
-              filename: fileName));
+    final request = http.MultipartRequest('POST', Uri.parse(_uploadUrl))
+      ..fields['upload_preset'] = _uploadPreset
+      ..fields['folder'] = _receiptsFolder
+      ..files
+          .add(http.MultipartFile.fromBytes('file', bytes, filename: fileName));
     final streamed = await request.send().timeout(
-      const Duration(seconds: 60),
-      onTimeout: () =>
-          throw CloudinaryException(tr('Время ожидания истекло. Проверьте интернет.', 'Күту уақыты өтті. Интернетті тексеріңіз.')),
-    );
+          const Duration(seconds: 60),
+          onTimeout: () => throw CloudinaryException(tr(
+              'Время ожидания истекло. Проверьте интернет.',
+              'Күту уақыты өтті. Интернетті тексеріңіз.')),
+        );
     final resp = await http.Response.fromStream(streamed);
     if (resp.statusCode == 200) {
-      final url =
-          (jsonDecode(resp.body) as Map<String, dynamic>)['secure_url']
-              as String?;
+      final url = (jsonDecode(resp.body) as Map<String, dynamic>)['secure_url']
+          as String?;
       if (url == null || url.isEmpty) {
-        throw CloudinaryException(tr('Cloudinary не вернул URL.', 'Cloudinary URL қайтармады.'));
+        throw CloudinaryException(
+            tr('Cloudinary не вернул URL.', 'Cloudinary URL қайтармады.'));
       }
       return url;
     }
-    final errorBody =
-        jsonDecode(resp.body) as Map<String, dynamic>?;
-    final msg =
-        (errorBody?['error'] as Map?)?['message'] as String? ??
-            tr('Неизвестная ошибка', 'Белгісіз қате');
-    throw CloudinaryException(tr('Ошибка [${resp.statusCode}]: $msg', 'Қате [${resp.statusCode}]: $msg'));
+    final errorBody = jsonDecode(resp.body) as Map<String, dynamic>?;
+    final msg = (errorBody?['error'] as Map?)?['message'] as String? ??
+        tr('Неизвестная ошибка', 'Белгісіз қате');
+    throw CloudinaryException(tr('Ошибка [${resp.statusCode}]: $msg',
+        'Қате [${resp.statusCode}]: $msg'));
   }
 
   /// Чек PDF пе?
@@ -136,7 +143,8 @@ class CloudinaryService {
     final streamedResponse = await request.send().timeout(
           const Duration(seconds: 60),
           onTimeout: () => throw CloudinaryException(
-            tr('Время ожидания истекло. Проверьте интернет.', 'Күту уақыты өтті. Интернетті тексеріңіз.'),
+            tr('Время ожидания истекло. Проверьте интернет.',
+                'Күту уақыты өтті. Интернетті тексеріңіз.'),
           ),
         );
 
@@ -146,14 +154,16 @@ class CloudinaryService {
       final json = jsonDecode(response.body) as Map<String, dynamic>;
       final url = json['secure_url'] as String?;
       if (url == null || url.isEmpty) {
-        throw CloudinaryException(tr('Cloudinary не вернул URL.', 'Cloudinary URL қайтармады.'));
+        throw CloudinaryException(
+            tr('Cloudinary не вернул URL.', 'Cloudinary URL қайтармады.'));
       }
       return url;
     } else {
       final errorBody = jsonDecode(response.body) as Map<String, dynamic>?;
       final message = (errorBody?['error'] as Map?)?['message'] as String? ??
           tr('Неизвестная ошибка Cloudinary', 'Белгісіз Cloudinary қатесі');
-      throw CloudinaryException(tr('Ошибка [${response.statusCode}]: $message', 'Қате [${response.statusCode}]: $message'));
+      throw CloudinaryException(tr('Ошибка [${response.statusCode}]: $message',
+          'Қате [${response.statusCode}]: $message'));
     }
   }
 
@@ -207,7 +217,8 @@ class CloudinaryService {
     if (list.isEmpty) return;
     for (var i = 0; i < list.length; i += _maxUrlsPerCall) {
       final end = i + _maxUrlsPerCall;
-      await _deleteChunk(list.sublist(i, end < list.length ? end : list.length));
+      await _deleteChunk(
+          list.sublist(i, end < list.length ? end : list.length));
     }
   }
 
@@ -224,9 +235,9 @@ class CloudinaryService {
     }
     if (!ok) {
       try {
-        await Supabase.instance.client
-            .from('cloudinary_delete_queue')
-            .insert([for (final u in list) {'url': u}]);
+        await Supabase.instance.client.from('cloudinary_delete_queue').insert([
+          for (final u in list) {'url': u}
+        ]);
       } catch (_) {
         // best-effort — жетім сурет қалуы мүмкін, бірақ UX бұзылмайды
       }

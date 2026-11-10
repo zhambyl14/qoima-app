@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/store_edit_request_model.dart';
 import '../models/store_model.dart';
+import '../services/cloudinary_service.dart';
 
 /// `store_edit_requests` кестесімен жұмыс істейтін қабат (Supabase, v10).
 /// Approve кезінде өзгерістер `stores` кестесіне қолданылады.
@@ -19,6 +20,7 @@ class StoreEditRepository {
     'paymentCardNumber': 'payment_card_number',
     'kaspiLink': 'kaspi_link',
     'bankQrs': 'bank_qrs',
+    'logoUrl': 'logo_url',
   };
 
   // ── Owner ──────────────────────────────────────────────────────────────────
@@ -81,7 +83,15 @@ class StoreEditRepository {
       'updated_at': DateTime.now().toIso8601String()
     };
     for (final c in req.changes) {
-      final col = _fieldToColumn[c.field] ?? c.field;
+      // Тек ақ тізімдегі өрістер: changes JSON-ын иесі жазады, сондықтан белгісіз
+      // кілт (мыс. 'is_published') stores-тың кез келген бағанына жазылмауы керек.
+      final col = _fieldToColumn[c.field];
+      if (col == null) continue;
+      if (col == 'logo_url' &&
+          c.newValue.isNotEmpty &&
+          !CloudinaryService.isOwnCloudinaryUrl(c.newValue)) {
+        continue;
+      }
       // bank_qrs — jsonb: JSON жолын картаға айналдырамыз (әйтпесе мәтін болып қалады).
       if (col == 'bank_qrs') {
         try {
