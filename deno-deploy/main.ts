@@ -203,6 +203,24 @@
     .item .s{font-size:12px;color:#8A968F;margin-top:2px}
     .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;margin-left:6px}
     .tag.ok{background:#E4F7EE;color:#00713F}.tag.done{background:#EEF1F0;color:#8A968F}
+    .shead{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:16px 18px;
+      box-shadow:0 8px 28px rgba(0,100,60,.10)}
+    .shead img{width:64px;height:64px;border-radius:18px;object-fit:cover;background:#E4F7EE;flex:0 0 auto}
+    .shead h1{font-size:20px;font-weight:800;letter-spacing:-.4px;margin:0;line-height:1.2}
+    .shead p{margin:3px 0 0;color:#566B61;font-size:13px}
+    .sdesc{color:#3d4a44;font-size:13.5px;line-height:1.5;margin:12px 4px 0;white-space:pre-wrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .pc{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;
+      box-shadow:0 4px 14px rgba(0,100,60,.08);position:relative}
+    .pc img,.pc .noimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#E4F7EE}
+    .pc .in{padding:10px 12px 12px}
+    .pc .b{font-size:10px;font-weight:800;letter-spacing:.8px;color:#00A862;text-transform:uppercase}
+    .pc .n{font-size:13px;font-weight:700;line-height:1.3;margin-top:2px;display:-webkit-box;
+      -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .pc .p{font-size:15px;font-weight:800;margin-top:6px}
+    .pc .old{font-size:11.5px;color:#8A968F;text-decoration:line-through;font-weight:600;margin-left:6px}
+    .pc .off{position:absolute;top:8px;left:8px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;
+      padding:3px 7px;border-radius:8px}
   `;
 
   function landingShell(opts: {
@@ -212,6 +230,8 @@
     pageUrl: string;
     body: string;
     status?: number;
+    /** true — іздеу жүйелері индекстей алады (публик дүкен витринасы). */
+    index?: boolean;
   }): Response {
     const img = safeImg(opts.image);
     const html = `<!doctype html><html lang="ru"><head>
@@ -219,7 +239,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${esc(opts.title)} · Qoima</title>
   <meta name="description" content="${esc(opts.desc)}">
-  <meta name="robots" content="noindex,nofollow">
+  ${opts.index ? "" : `<meta name="robots" content="noindex,nofollow">`}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Qoima">
   <meta property="og:title" content="${esc(opts.title)}">
@@ -417,6 +437,149 @@
     });
   }
 
+  // ─── 🏪 Дүкеннің веб-витринасы (?s=<admin_uid>) ───────────────────────────────
+  //
+  // Дүкен иесі бұл сілтемені Instagram/WhatsApp-қа қояды: кез келген адам
+  // қосымшасыз дүкеннің қолда бар тауарларын көреді, тауарды басса — оның
+  // share-беті (?id=) ашылады.
+  //
+  // Көріну ережесі қосымшадағы клиент каталогымен БІРДЕЙ (products_read RLS):
+  //  • дүкен жарияланған (is_published) және бұғатталмаған, иесі бұғатталмаған;
+  //  • тауар витринадан жасырылмаған (storefront_hidden = false);
+  //  • қалдық тек көрінетін қоймалардан есептеледі; қолда жоғы көрсетілмейді.
+  // Тек публик өрістер: өзіндік құн, телефон, реквизит МҮЛДЕМ сұралмайды.
+  const STORE_PAGE_LIMIT = 60;
+
+  type StoreCard = {
+    id: string;
+    name: string;
+    brand: string;
+    image: string;
+    price: number;
+    basePrice: number;
+  };
+
+  /** Тауарлар мен партиялардан витрина карточкаларын жинайды (таза функция). */
+  function buildStoreCards(
+    products: any[],
+    batchesRaw: any[],
+    visibleWh: string[],
+  ): StoreCard[] {
+    const byProduct = new Map<string, Batch[]>();
+    for (const b of batchesRaw) {
+      if (visibleWh.length > 0 && !visibleWh.includes(b.warehouse_id ?? "")) continue;
+      const list = byProduct.get(b.product_id) ?? [];
+      list.push(b as Batch);
+      byProduct.set(b.product_id, list);
+    }
+    const cards: StoreCard[] = [];
+    for (const p of products) {
+      const batches = byProduct.get(p.id) ?? [];
+      // Қолжетімді данасы бар бірінші партия — бағаның көзі (тауар бетіндегідей).
+      const priceBatch = batches.find((b) =>
+        Object.keys(b.sizes_quantity ?? {}).some((sz) => availableForSize(b, sz) > 0)
+      );
+      if (!priceBatch) continue; // қолда жоқ
+      const images: string[] = Array.isArray(p.images)
+        ? p.images.map(safeImg).filter(Boolean)
+        : [];
+      cards.push({
+        id: String(p.id),
+        name: String(p.name ?? ""),
+        brand: String(p.brand ?? ""),
+        image: images[0] ?? "",
+        price: effectivePrice(priceBatch),
+        basePrice: Number(priceBatch.selling_price) || 0,
+      });
+      if (cards.length >= STORE_PAGE_LIMIT) break;
+    }
+    return cards;
+  }
+
+  function storeNotFound(): Response {
+    return landingShell({
+      title: "Магазин не найден",
+      desc: "Qoima",
+      image: "",
+      pageUrl: "",
+      status: 404,
+      body: `<div class="hero"><span class="em">🏪</span>
+        <h1>Магазин не найден · Дүкен табылмады</h1>
+        <p>Ссылка неверна или магазин закрыт.<br>Сілтеме қате немесе дүкен жабық.</p></div>`,
+    });
+  }
+
+  async function storeLanding(adminUid: string, origin: string): Promise<Response> {
+    const uid = encodeURIComponent(adminUid);
+    const [storeRows, ownerRows] = await Promise.all([
+      rest(
+        `stores?admin_uid=eq.${uid}&limit=1&select=store_name,city,description,logo_url,status,is_published,visible_warehouse_ids`,
+      ),
+      rest(`users?id=eq.${uid}&limit=1&select=blocked`),
+    ]);
+    const store = storeRows?.[0];
+    if (
+      !store || store.is_published !== true || store.status === "blocked" ||
+      ownerRows?.[0]?.blocked === true
+    ) {
+      return storeNotFound();
+    }
+
+    const [products, batchesRaw] = await Promise.all([
+      rest(
+        `products?owner_uid=eq.${uid}&storefront_hidden=eq.false&select=id,name,brand,images&order=created_at.desc&limit=400`,
+      ),
+      rest(
+        `batches?owner_uid=eq.${uid}&select=product_id,selling_price,sizes_quantity,reserved_sizes,warehouse_id,discount`,
+      ),
+    ]);
+    const visibleWh: string[] = Array.isArray(store.visible_warehouse_ids)
+      ? store.visible_warehouse_ids
+      : [];
+    const cards = buildStoreCards(products ?? [], batchesRaw ?? [], visibleWh);
+
+    const name = String(store.store_name ?? "").trim() || "Магазин";
+    const city = String(store.city ?? "").trim();
+    const desc = String(store.description ?? "").trim();
+    const logo = safeImg(store.logo_url);
+    const pageUrl = `${origin}/?s=${adminUid}`;
+
+    const grid = cards.map((c) => {
+      const off = c.price < c.basePrice && c.basePrice > 0
+        ? Math.round((1 - c.price / c.basePrice) * 100)
+        : 0;
+      return `<a class="pc" href="${esc(`${origin}/?id=${c.id}`)}">
+        ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="noimg"></div>`}
+        ${off > 0 ? `<span class="off">−${off}%</span>` : ""}
+        <div class="in">
+          ${c.brand.trim() ? `<div class="b">${esc(c.brand)}</div>` : ""}
+          <div class="n">${esc(c.name)}</div>
+          <div class="p">${c.price > 0 ? esc(money(c.price)) : ""}${off > 0 ? `<span class="old">${esc(money(c.basePrice))}</span>` : ""}</div>
+        </div></a>`;
+    }).join("");
+
+    return landingShell({
+      title: name,
+      desc: [city, desc].filter(Boolean).join(" · ").slice(0, 200) ||
+        "Магазин в Qoima · Qoima-дағы дүкен",
+      image: logo || cards.find((c) => c.image)?.image || "",
+      pageUrl,
+      index: true,
+      body: `
+      <div class="shead">
+        ${logo ? `<img src="${esc(logo)}" alt="">` : ""}
+        <div><h1>${esc(name)}</h1>${city ? `<p>📍 ${esc(city)}</p>` : ""}</div>
+      </div>
+      ${desc ? `<div class="sdesc">${esc(desc.slice(0, 600))}</div>` : ""}
+      ${cards.length
+        ? `<div class="grid">${grid}</div>`
+        : `<div class="state">Сейчас товаров в наличии нет.<br>Қазір қолда бар тауар жоқ.</div>`}
+      ${PLAY_STORE_URL ? `<a class="btn" href="${esc(PLAY_STORE_URL)}">Заказать в приложении Qoima · Qoima қосымшасында тапсырыс беру</a>` : ""}
+      ${APP_STORE_URL ? `<a class="btn alt" href="${esc(APP_STORE_URL)}">Скачать для iPhone · iPhone үшін жүктеу</a>` : ""}
+      <div class="hint">Доставка, примерка и оплата — в приложении.<br>Жеткізу, өлшеп көру және төлем — қосымшада.</div>`,
+    });
+  }
+
   Deno.serve(async (req) => {
     const url = new URL(req.url);
 
@@ -432,6 +595,14 @@
       return UUID_RE.test(wTok)
         ? await registryLanding(wTok.toLowerCase(), url.origin)
         : landingNotFound("registry");
+    }
+
+    // ?s=<admin_uid> — дүкеннің веб-витринасы.
+    const sId = url.searchParams.get("s");
+    if (sId !== null) {
+      return UUID_RE.test(sId)
+        ? await storeLanding(sId.toLowerCase(), url.origin)
+        : storeNotFound();
     }
 
     const id = url.searchParams.get("id") ?? "";

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../core/error_text.dart';
 import '../../../core/feature_flags.dart';
+import '../../../core/supabase_config.dart';
 import '../../../core/warehouse_context.dart';
 import '../../../data/models/store_discount_model.dart';
 import '../../../data/models/store_model.dart';
@@ -358,6 +360,20 @@ class AdminMyStoreHubScreen extends StatelessWidget {
                                   builder: (_) =>
                                       StorefrontManageScreen(store: store))),
                         ),
+                        // Веб-витрина: қосымшасыз ашылатын дүкен беті —
+                        // Instagram/WhatsApp-қа қоюға (deno-deploy storeLanding).
+                        // Жарияланбаған дүкеннің беті 404 береді, сондықтан
+                        // сілтеме тек жарияланған дүкенге ұсынылады.
+                        if (store != null &&
+                            store.isPublished &&
+                            SupabaseConfig.storeShareUrl(store.adminUid)
+                                .isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          _StoreLinkItem(
+                            storeName: store.storeName,
+                            url: SupabaseConfig.storeShareUrl(store.adminUid),
+                          ),
+                        ],
                         const SizedBox(height: 20),
 
                         QSecLabel(tr('Магазин', 'Дүкен')),
@@ -725,4 +741,29 @@ class _OnlineToggleRowState extends State<_OnlineToggleRow> {
       ]),
     );
   }
+}
+
+/// «Дүкен сілтемесі» — веб-витринаны бөлісу жолы.
+class _StoreLinkItem extends StatelessWidget {
+  final String storeName;
+  final String url;
+  const _StoreLinkItem({required this.storeName, required this.url});
+
+  @override
+  Widget build(BuildContext context) => QMenuItem(
+        icon: Icons.link_rounded,
+        tone: 'green',
+        title: tr('Ссылка на магазин', 'Дүкен сілтемесі'),
+        subtitle: tr('Веб-витрина для Instagram и WhatsApp',
+            'Instagram мен WhatsApp-қа веб-витрина'),
+        onTap: () {
+          final box = context.findRenderObject() as RenderBox?;
+          Share.share(
+            '$storeName\n$url',
+            subject: storeName,
+            sharePositionOrigin:
+                box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+          );
+        },
+      );
 }

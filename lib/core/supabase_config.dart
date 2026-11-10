@@ -57,6 +57,13 @@ class SupabaseConfig {
   static String productShareUrl(String productId) =>
       shareBaseUrl.isEmpty ? '' : '$shareBaseUrl/?id=$productId';
 
+  /// Дүкеннің веб-витринасы: `shareBaseUrl/?s=<admin_uid>`. Қосымшасыз ашылады —
+  /// иесі Instagram/WhatsApp-қа қояды (deno-deploy/main.ts → storeLanding).
+  static String storeShareUrl(String adminUid) =>
+      shareBaseUrl.isEmpty || adminUid.isEmpty
+          ? ''
+          : '$shareBaseUrl/?s=$adminUid';
+
   /// Сыйлық сілтемесі: `shareBaseUrl/?g=<gift_token>` (0070). Бет алушыға
   /// сыйлықты көрсетіп, «Qoima-да ашу» → `qoima://gift/<token>` береді.
   static String giftShareUrl(String token) =>
