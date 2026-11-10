@@ -6,7 +6,7 @@
 ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-blue?style=flat-square&logo=flutter)
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-enabled-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
 **Киім дүкені мен қойма есебіне арналған мобильді маркетплейс платформасы**
@@ -19,7 +19,7 @@
 
 ## Жоба туралы
 
-**Qoima** — киім және аяқ киім сататын дүкендерге арналған кешенді B2C мобильді платформа. Жүйе бір уақытта бірнеше рөлді қолдайды: **superadmin**, **admin (дүкен иесі)**, **seller (сатушы)**, **courier (курьер)**, **client (сатып алушы)** және **guest (қонақ)**. Firebase негізіндегі нақты уақыттағы деректер синхронизациясы арқылы дүкен иесі қойманы, тапсырыстарды, аналитиканы және маркетплейс профилін бір қолданбадан басқарады.
+**Qoima** — киім және аяқ киім сататын дүкендерге арналған кешенді B2C мобильді платформа. Жүйе бір уақытта бірнеше рөлді қолдайды: **superadmin**, **admin (дүкен иесі)**, **seller (сатушы)**, **courier (курьер)**, **client (сатып алушы)** және **guest (қонақ)**. Supabase (Postgres + Realtime) негізіндегі нақты уақыттағы деректер синхронизациясы арқылы дүкен иесі қойманы, тапсырыстарды, аналитиканы және маркетплейс профилін бір қолданбадан басқарады.
 
 ---
 
@@ -29,12 +29,14 @@
 |---|---|
 | ![Flutter](https://img.shields.io/badge/-Flutter-02569B?logo=flutter&logoColor=white&style=flat-square) | Кросс-платформалы UI |
 | ![Dart](https://img.shields.io/badge/-Dart-0175C2?logo=dart&logoColor=white&style=flat-square) | Бағдарламалау тілі |
-| ![Firebase Auth](https://img.shields.io/badge/-Firebase_Auth-FFCA28?logo=firebase&logoColor=black&style=flat-square) | Аутентификация |
-| ![Firestore](https://img.shields.io/badge/-Cloud_Firestore-FFCA28?logo=firebase&logoColor=black&style=flat-square) | NoSQL дерекқор |
+| ![Supabase](https://img.shields.io/badge/-Supabase_Auth-3ECF8E?logo=supabase&logoColor=white&style=flat-square) | Аутентификация (телефон + құпиясөз, Telegram арқылы растау) |
+| ![Postgres](https://img.shields.io/badge/-Postgres_+_RLS-4169E1?logo=postgresql&logoColor=white&style=flat-square) | Дерекқор, RLS саясаттары, RPC функциялары (`supabase/migrations`) |
+| ![Edge](https://img.shields.io/badge/-Edge_Functions-3ECF8E?logo=deno&logoColor=white&style=flat-square) | AI, push, LiveKit, 1С интеграция API-і (`supabase/functions`) |
+| ![FCM](https://img.shields.io/badge/-Firebase_Messaging-FFCA28?logo=firebase&logoColor=black&style=flat-square) | Тек push-хабарлама (FCM) |
 | ![Cloudinary](https://img.shields.io/badge/-Cloudinary-3448C5?logo=cloudinary&logoColor=white&style=flat-square) | Сурет хостинг |
 | ![Provider](https://img.shields.io/badge/-Provider-02569B?logo=flutter&logoColor=white&style=flat-square) | State management |
 
-**Негізгі пакеттер:** `provider` · `cloud_firestore` · `firebase_auth` · `fl_chart` · `pdf` · `printing` · `qr_flutter` · `image_picker` · `shimmer` · `google_fonts`
+**Негізгі пакеттер:** `supabase_flutter` · `provider` · `firebase_messaging` · `livekit_client` · `mobile_scanner` · `flutter_map` · `pdf` · `printing` · `qr_flutter` · `image_picker` · `shimmer` · `google_fonts`
 
 ---
 
@@ -71,6 +73,19 @@
 - `fl_chart` негізіндегі сатылым графиктері
 - PDF форматындағы чектер мен есептер (`pdf` + `printing`)
 - Денормализацияланған счётчиктер арқылы жылдам статистика
+
+### Есеп құралдары (Qoima 3.0 — Басты бет → Құралдар)
+- **Excel / CSV импорты** — 1С не кез келген кестеден тауар, баға, қалдықты көшіру (бағандарды автоматты таниды)
+- **1С-пен байланыс** — ортақ қойма: 1С тауар/қалдық/сатылым жібереді, Qoima сатылымдарын алады (`docs/integration/1c-integration.md`)
+- **Штрих-код сканері** — кассада сканерлеп сату, тауарға/өлшемге код байлау
+- **Шығын мен таза пайда** — айлық пайда-шығын есебі (жалға алу, жалақы, жарнама шегерілген)
+- **Касса ауысымы** — ашу/жабу, қолма-қол ақшаны сервер есебімен салыстыру
+- **Жеткізушілер** — кіріс, төлем және қарыз журналы
+- **Сатушылар жалақысы** — сатылымнан пайыз және айлық есеп
+- **Қайта әкелу керек** — сату қарқыны бойынша қор неше күнге жететіні
+
+### Клиентке
+- **Өлшем кестесі** — дене өлшемі бойынша «сізге 42 сәйкес келеді» ұсынысы
 
 ### Курьер
 - Жеткізу тапсырмаларының тізімі мен күйін жаңарту
@@ -120,9 +135,11 @@
 
 ### Алғышарттар
 
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) >= 3.0.0
-- [Dart SDK](https://dart.dev/get-dart) >= 3.0.0
-- Firebase жобасы (Firestore, Authentication қосылған)
+- [Flutter SDK](https://flutter.dev/docs/get-started/install) >= 3.41 (Dart >= 3.11)
+- Supabase жобасы: `supabase/migrations/` ішіндегі миграциялар ретімен қолданылған,
+  `supabase/functions/` edge функциялары деплой етілген; URL мен publishable кілт —
+  `lib/core/supabase_config.dart`
+- Firebase жобасы — тек push-хабарлама (FCM) үшін
 - Android Studio / VS Code
 
 ### 1. Репозиторийді клондау
@@ -138,7 +155,7 @@ cd qoima
 flutter pub get
 ```
 
-### 3. Firebase конфигурациясы
+### 3. Firebase конфигурациясы (тек push үшін)
 
 Firebase консолінен жүктеп алынған файлдарды орналастырыңыз:
 
@@ -155,6 +172,16 @@ lib/firebase_options.dart            # FlutterFire CLI генерациясы
 ```bash
 flutter run
 ```
+
+### Тексеру
+
+```bash
+flutter analyze
+flutter test
+```
+
+Дәл осы екеуі әр pull request-те GitHub Actions арқылы жүреді
+(`.github/workflows/flutter.yml`).
 
 ### 5. Release build (Android)
 

@@ -42,7 +42,12 @@ void main() {
       url: 'http://127.0.0.1:9',
       publishableKey: 'test',
       httpClient: backend,
-      authOptions: const FlutterAuthClientOptions(autoRefreshToken: false),
+      authOptions: const FlutterAuthClientOptions(
+        autoRefreshToken: false,
+        // Тест ортасында app_links плагині жоқ: deep-link тыңдауы қосулы болса,
+        // MissingPluginException кездейсоқ бір тестке түсіп, оны құлатады.
+        detectSessionInUri: false,
+      ),
     );
     svc = ProductAssistService();
   });

@@ -7,6 +7,7 @@ import '../accounting/commissions_screen.dart';
 import '../accounting/finance_screen.dart';
 import '../accounting/low_stock_screen.dart';
 import '../accounting/suppliers_screen.dart';
+import '../integration/export_catalog_tile.dart';
 import '../integration/import_products_screen.dart';
 import '../integration/integration_screen.dart';
 
@@ -33,8 +34,8 @@ class BusinessToolsScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
             children: [
-              QSecLabel(tr('Товары из другой программы',
-                  'Басқа бағдарламадағы тауарлар')),
+              QSecLabel(tr('Excel и другие программы',
+                  'Excel және басқа бағдарламалар')),
               QMenuItem(
                 icon: Icons.upload_file_rounded,
                 tone: 'green',
@@ -43,6 +44,8 @@ class BusinessToolsScreen extends StatelessWidget {
                     'Тауар, баға және қалдықты файлмен көшіру'),
                 onTap: () => open(const ImportProductsScreen()),
               ),
+              const SizedBox(height: 10),
+              const ExportCatalogTile(),
               const SizedBox(height: 10),
               QMenuItem(
                 icon: Icons.sync_alt_rounded,

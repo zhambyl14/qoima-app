@@ -1,0 +1,37 @@
+name: Flutter
+
+# Әр pull request пен main-ге push-та: статикалық анализ + тесттер.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Тәуелділіктер
+        run: flutter pub get
+
+      # info деңгейіндегі ескертулер (deprecated т.б.) құлатпайды; қате мен
+      # warning — құлатады.
+      - name: Анализ
+        run: flutter analyze --no-fatal-infos
+
+      - name: Тесттер
+        run: flutter test
