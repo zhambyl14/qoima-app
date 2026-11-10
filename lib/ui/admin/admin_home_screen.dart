@@ -545,8 +545,8 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                   icon: Icons.handyman_outlined,
                   tone: 'amber',
                   title: tr('Инструменты', 'Құралдар'),
-                  sub: tr('Импорт из Excel, связь с 1С',
-                      'Excel-ден импорт, 1С-пен байланыс'),
+                  sub: tr('Прибыль, касса, поставщики, импорт, 1С',
+                      'Пайда, касса, жеткізушілер, импорт, 1С'),
                   onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(

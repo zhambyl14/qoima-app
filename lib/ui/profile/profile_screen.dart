@@ -1,3 +1,4 @@
+import '../shared/cash_shift_screen.dart';
 import '../shared/night_mode_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -244,6 +245,20 @@ class ProfileScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                         builder: (_) => const SellerShopMembershipScreen())),
+              ),
+              const SizedBox(height: 8),
+              // Касса ауысымы (0092): сатушы күнін ашып-жабады, қолма-қол
+              // ақшаны салыстырады. Иесінде бұл «Құралдар» бетінде де бар.
+              QMenuItem(
+                icon: Icons.point_of_sale_rounded,
+                tone: 'amber',
+                title: tr('Кассовая смена', 'Касса ауысымы'),
+                subtitle: tr('Открыть, закрыть, сверить наличные',
+                    'Ашу, жабу, қолма-қол ақшаны салыстыру'),
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const CashShiftScreen())),
               ),
               const SizedBox(height: 8),
               QMenuItem(
