@@ -172,7 +172,7 @@ class _StoreEditScreenState extends State<StoreEditScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(msg),
-      backgroundColor: cInkFill,
+      backgroundColor: cInk,
       behavior: SnackBarBehavior.floating,
     ));
   }
@@ -204,7 +204,7 @@ class _StoreEditScreenState extends State<StoreEditScreen> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(children: [
-                    Icon(Icons.info_outline_rounded,
+                    const Icon(Icons.info_outline_rounded,
                         color: cAmber, size: 19),
                     const SizedBox(width: 10),
                     Expanded(
@@ -314,7 +314,7 @@ class _StoreEditScreenState extends State<StoreEditScreen> {
                         _loading ? null : () => Navigator.maybePop(context),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cInk2,
-                      side: BorderSide(color: cLine),
+                      side: const BorderSide(color: cLine),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                     ),
@@ -490,7 +490,7 @@ class _CityEdit extends StatelessWidget {
             isExpanded: true,
             decoration: InputDecoration(
               prefixIcon:
-                  Icon(Icons.location_on_outlined, color: cInk3, size: 19),
+                  const Icon(Icons.location_on_outlined, color: cInk3, size: 19),
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,

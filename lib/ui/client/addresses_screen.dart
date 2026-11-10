@@ -62,7 +62,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
       ),
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -85,7 +85,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
             stream: service.watchAddresses(),
             builder: (context, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator(color: cGreen));
+                return const Center(child: CircularProgressIndicator(color: cGreen));
               }
               final items = (snap.data ?? [])
                   .where((a) => !_removed.contains(a['id'] as String))
@@ -127,10 +127,10 @@ class _AddressesScreenState extends State<AddressesScreen> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: cGreenFill.withValues(alpha: 0.1),
+                          color: cGreen.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Icon(Icons.location_on_outlined,
+                        child: const Icon(Icons.location_on_outlined,
                             color: cGreen, size: 20),
                       ),
                       const SizedBox(width: 12),
@@ -144,7 +144,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
                           if (hasGeo) ...[
                             const SizedBox(height: 3),
                             Row(mainAxisSize: MainAxisSize.min, children: [
-                              Icon(Icons.map_rounded, size: 12, color: cGreen),
+                              const Icon(Icons.map_rounded, size: 12, color: cGreen),
                               const SizedBox(width: 3),
                               Text(tr('Точка на карте указана', 'Картадағы нүкте белгіленген'),
                                   style: manrope(11, FontWeight.w600, color: cGreen)),
@@ -269,7 +269,7 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: cSurface,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -340,7 +340,7 @@ class _AddAddressSheetState extends State<_AddAddressSheet> {
             child: ElevatedButton(
               onPressed: _saving ? null : _save,
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill,
+                  backgroundColor: cGreen,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../data/models/models.dart';
 import '../../../data/services/firestore_service.dart';
 import '../../../theme/qoima_design.dart';
@@ -30,7 +30,7 @@ class SellerDrilldownScreen extends StatelessWidget {
             stream: FirestoreService().watchSalesHistory(),
             builder: (_, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return Center(
+                return const Center(
                     child: CircularProgressIndicator(color: cGreen));
               }
               final all = snap.data ?? [];
@@ -216,7 +216,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [cGreen, cGreenBright],
             begin: Alignment.topLeft,
@@ -290,7 +290,7 @@ class _KpiCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis),
             Text(sub,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 11, color: cInk2)),
           ]),
         ),
@@ -313,7 +313,7 @@ class _RevenueCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -328,10 +328,10 @@ class _RevenueCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: cGreenFill.withValues(alpha: 0.12),
+              color: cGreen.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(Icons.payments_outlined,
+            child: const Icon(Icons.payments_outlined,
                 color: cGreen, size: 22),
           ),
           const SizedBox(width: 12),
@@ -342,7 +342,7 @@ class _RevenueCard extends StatelessWidget {
                   style:
                       TextStyle(fontSize: 12, color: cInk2)),
               Text(_fmt(totalRevenue),
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: cGreen)),
@@ -354,7 +354,7 @@ class _RevenueCard extends StatelessWidget {
                   style:
                       TextStyle(fontSize: 11, color: cInk2)),
               Text('−${_fmt(totalDiscount)}',
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: cAmber)),
@@ -386,7 +386,7 @@ class _DiscountCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(children: [
-        Icon(Icons.local_offer_outlined,
+        const Icon(Icons.local_offer_outlined,
             color: cAmber, size: 20),
         const SizedBox(width: 10),
         Expanded(
@@ -438,7 +438,7 @@ class _DailyChartState extends State<_DailyChart> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
@@ -457,18 +457,18 @@ class _DailyChartState extends State<_DailyChart> {
             child: Row(children: [
               if (_tapped != null) ...[
                 Text(tr('${_tapped! + 1} день', '${_tapped! + 1} күн'),
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: cInk2)),
                 const Spacer(),
                 Text('${qtyByDay[_tapped!]} ${tr('шт', 'дана')} · ',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
                         color: cGreen)),
                 Text(_fmtRevenue(byDay[_tapped!]),
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
                         color: cGreen)),
@@ -478,14 +478,14 @@ class _DailyChartState extends State<_DailyChart> {
                 const Spacer(),
                 Text(
                     '${qtyByDay.fold(0, (s, v) => s + v)} ${tr('шт', 'дана')} · ',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
                         color: cGreen)),
                 Text(
                   _fmtRevenue(
                       widget.sales.fold(0.0, (s, e) => s + e.totalPrice)),
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: cGreen),
@@ -604,7 +604,7 @@ class _SaleRow extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -635,7 +635,7 @@ class _SaleRow extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (productName.isNotEmpty)
               Text(productName,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: cInk),
@@ -661,7 +661,7 @@ class _SaleRow extends StatelessWidget {
                   color: isReturn ? cRed : cInk)),
           if (hasDiscount)
             Text('−${sale.discountAmount.toStringAsFixed(0)} ₸',
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 11,
                     color: cAmber,
                     fontWeight: FontWeight.w500)),

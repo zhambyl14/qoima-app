@@ -133,7 +133,7 @@ class _CategoryAttributesEditorState extends State<CategoryAttributesEditor> {
       radius: 16,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.fact_check_outlined, size: 18, color: cGreen),
+          const Icon(Icons.fact_check_outlined, size: 18, color: cGreen),
           const SizedBox(width: 8),
           Expanded(
             child: Text(tr('Характеристики', 'Сипаттамалары'),
@@ -224,18 +224,18 @@ class _CategoryAttributesEditorState extends State<CategoryAttributesEditor> {
         counterText: '',
         isDense: true,
         filled: true,
-        fillColor: cSurface,
+        fillColor: Colors.white,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cGreen, width: 1.5)),
+            borderSide: const BorderSide(color: cGreen, width: 1.5)),
       );
 
   Widget _textField(AttrDef d) => TextField(

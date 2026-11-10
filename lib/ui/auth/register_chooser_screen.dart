@@ -135,7 +135,7 @@ class _RoleCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Icon(Icons.chevron_right_rounded, color: cInk3, size: 24),
+          const Icon(Icons.chevron_right_rounded, color: cInk3, size: 24),
         ]),
       ),
     );

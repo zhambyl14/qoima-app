@@ -36,22 +36,8 @@ class StoryRing extends StatelessWidget {
       decoration: BoxDecoration(
         shape: r == null ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: outerR == null ? null : BorderRadius.circular(outerR),
-        // Жаңа дизайн: көрілмеген сторис — алтын→изумруд айналма шеңбер
-        // (өрнек түсі + бренд түсі; басқа қосымшалардың түрлі-түсті
-        // шеңберін қайталамайды). Көрілгені — жұқа бейтарап сызық.
-        gradient: unseen
-            ? (QTheme.isV2
-                ? SweepGradient(
-                    startAngle: 0,
-                    endAngle: 6.283,
-                    colors: [cGold, cGreenBright, cGreen, cGold],
-                    stops: const [0, 0.4, 0.75, 1],
-                  )
-                : kGrad)
-            : null,
-        color: unseen
-            ? null
-            : (QTheme.isV2 ? cLine : cInk3.withValues(alpha: 0.35)),
+        gradient: unseen ? kGrad : null,
+        color: unseen ? null : cInk3.withValues(alpha: 0.35),
       ),
       child: Container(
         padding: const EdgeInsets.all(_gap),

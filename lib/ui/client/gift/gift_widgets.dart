@@ -107,7 +107,7 @@ class GiftStoreNote extends StatelessWidget {
               border: Border.all(color: cRed.withValues(alpha: 0.35)),
             ),
             child: Row(children: [
-              Icon(Icons.payments_rounded, color: cRedInk, size: 20),
+              const Icon(Icons.payments_rounded, color: cRedInk, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -166,7 +166,7 @@ class GiftStoreNote extends StatelessWidget {
           QSoftButton(
             label: tr('Обмен', 'Ауыстыру'),
             height: 42,
-            icon: Icon(Icons.swap_horiz_rounded, color: cGreen, size: 19),
+            icon: const Icon(Icons.swap_horiz_rounded, color: cGreen, size: 19),
             onPressed: () async {
               final ok = await showGiftStoreExchange(context, order);
               if (ok) onChanged?.call();
@@ -216,7 +216,7 @@ Future<String?> askGiftExtraPayment(BuildContext context, double amount) =>
             const SizedBox(height: 10),
             QSoftButton(
               label: 'Kaspi',
-              icon: Icon(Icons.phone_iphone_rounded,
+              icon: const Icon(Icons.phone_iphone_rounded,
                   color: cGreen, size: 19),
               onPressed: () => Navigator.pop(ctx, 'kaspi'),
             ),

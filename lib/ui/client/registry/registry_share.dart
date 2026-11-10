@@ -47,7 +47,7 @@ Future<void> shareRegistryLink(
     if (originContext.mounted) {
       ScaffoldMessenger.of(originContext).showSnackBar(SnackBar(
         content: Text(tr('Ссылка скопирована', 'Сілтеме көшірілді')),
-        backgroundColor: cGreenFill,
+        backgroundColor: cGreen,
         behavior: SnackBarBehavior.floating,
       ));
     }

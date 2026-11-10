@@ -88,9 +88,9 @@ class _BlockedScreenState extends State<BlockedScreen> {
                 Container(
                   width: 92,
                   height: 92,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       color: cRedTint, shape: BoxShape.circle),
-                  child: Icon(Icons.lock_rounded, color: cRed, size: 42),
+                  child: const Icon(Icons.lock_rounded, color: cRed, size: 42),
                 ),
                 const SizedBox(height: 22),
                 Text(
@@ -153,7 +153,7 @@ class _BlockedScreenState extends State<BlockedScreen> {
                           style: manrope(15, FontWeight.w700,
                               color: Colors.white)),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreenFill,
+                        backgroundColor: cGreen,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -176,7 +176,7 @@ class _BlockedScreenState extends State<BlockedScreen> {
                         style: manrope(14.5, FontWeight.w700, color: cInk2)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cInk2,
-                      side: BorderSide(color: cLine, width: 1.5),
+                      side: const BorderSide(color: cLine, width: 1.5),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                     ),

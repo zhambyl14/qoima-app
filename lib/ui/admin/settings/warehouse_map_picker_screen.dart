@@ -356,7 +356,7 @@ class _WarehouseMapPickerScreenState extends State<WarehouseMapPickerScreen> {
                       if (_picked != null)
                         GestureDetector(
                           onTap: _openInMaps,
-                          child: Padding(
+                          child: const Padding(
                             padding: EdgeInsets.only(left: 8),
                             child: Icon(Icons.open_in_new_rounded,
                                 color: cGreen, size: 18),
@@ -366,7 +366,7 @@ class _WarehouseMapPickerScreenState extends State<WarehouseMapPickerScreen> {
                     if (_cityKnown) ...[
                       const SizedBox(height: 7),
                       Row(children: [
-                        Icon(Icons.info_outline_rounded,
+                        const Icon(Icons.info_outline_rounded,
                             size: 14, color: cInk3),
                         const SizedBox(width: 6),
                         Expanded(
@@ -380,7 +380,7 @@ class _WarehouseMapPickerScreenState extends State<WarehouseMapPickerScreen> {
                     ] else ...[
                       const SizedBox(height: 7),
                       Row(children: [
-                        Icon(Icons.warning_amber_rounded,
+                        const Icon(Icons.warning_amber_rounded,
                             size: 14, color: cAmber),
                         const SizedBox(width: 6),
                         Expanded(
@@ -409,7 +409,7 @@ class _PickedPin extends StatelessWidget {
   const _PickedPin();
 
   @override
-  Widget build(BuildContext context) => Stack(
+  Widget build(BuildContext context) => const Stack(
         alignment: Alignment.topCenter,
         children: [
           Icon(Icons.location_on_rounded, color: cRed, size: 42),
@@ -439,7 +439,7 @@ class _MapBtn extends StatelessWidget {
             width: 40,
             height: 40,
             child: loading
-                ? Center(
+                ? const Center(
                     child: SizedBox(
                         width: 16,
                         height: 16,

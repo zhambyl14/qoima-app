@@ -90,7 +90,7 @@ class _AdminReturnAnalyticsScreenState
           const SizedBox(height: 16),
 
           if (_loading)
-            Padding(
+            const Padding(
               padding: EdgeInsets.only(top: 60),
               child: Center(
                   child: CircularProgressIndicator(color: cGreen)),
@@ -217,7 +217,7 @@ class _AnalyticsContent extends StatelessWidget {
                       minHeight: 6,
                       backgroundColor: cLine,
                       valueColor:
-                          AlwaysStoppedAnimation<Color>(cGreen),
+                          const AlwaysStoppedAnimation<Color>(cGreen),
                     ),
                   ),
                 ],

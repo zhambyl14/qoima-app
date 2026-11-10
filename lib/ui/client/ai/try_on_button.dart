@@ -47,7 +47,7 @@ class TryOnButton extends StatelessWidget {
           padding: const EdgeInsets.only(top: 12),
           child: QSoftButton(
             label: tr('Примерить онлайн', 'Онлайн киіп көру'),
-            icon: Icon(Icons.auto_awesome, size: 18, color: cGreenDeep),
+            icon: const Icon(Icons.auto_awesome, size: 18, color: cGreenDeep),
             onPressed: () => _open(context),
           ),
         );

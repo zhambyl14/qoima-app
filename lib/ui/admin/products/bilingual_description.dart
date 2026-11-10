@@ -113,7 +113,7 @@ class BilingualDescriptionField extends StatelessWidget {
             minLines: 3,
             maxLength: ProductModel.descriptionMaxLength,
             textCapitalization: TextCapitalization.sentences,
-            style: TextStyle(fontSize: 15, color: cInk),
+            style: const TextStyle(fontSize: 15, color: cInk),
             decoration: decoration,
           ),
           if (onTranslate != null) ...[
@@ -134,7 +134,7 @@ class BilingualDescriptionField extends StatelessWidget {
                     ),
                     child: translateBusy
                         ? Row(mainAxisSize: MainAxisSize.min, children: [
-                            SizedBox(
+                            const SizedBox(
                                 width: 14,
                                 height: 14,
                                 child: CircularProgressIndicator(
@@ -145,7 +145,7 @@ class BilingualDescriptionField extends StatelessWidget {
                                     color: cPurpleInk)),
                           ])
                         : Row(mainAxisSize: MainAxisSize.min, children: [
-                            Icon(Icons.translate_rounded,
+                            const Icon(Icons.translate_rounded,
                                 size: 15, color: cPurple),
                             const SizedBox(width: 6),
                             Text(

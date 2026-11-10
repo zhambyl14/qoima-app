@@ -72,7 +72,7 @@ Future<void> copyGiftToken(BuildContext context, String token) async {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       content: Text(tr('Ссылка скопирована', 'Сілтеме көшірілді')),
-      backgroundColor: cGreenFill,
+      backgroundColor: cGreen,
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
     ));
@@ -139,7 +139,7 @@ class _GiftShareScreenState extends State<GiftShareScreen> {
                 alignment: Alignment.centerLeft,
                 child: IconButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: Icon(Icons.close_rounded, color: cInk),
+                  icon: const Icon(Icons.close_rounded, color: cInk),
                 ),
               ),
               const SizedBox(height: 4),
@@ -214,7 +214,7 @@ class _GiftShareScreenState extends State<GiftShareScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(children: [
-                        Icon(Icons.receipt_long_rounded,
+                        const Icon(Icons.receipt_long_rounded,
                             color: cAmberInk, size: 20),
                         const SizedBox(width: 8),
                         Expanded(
@@ -260,7 +260,7 @@ class _GiftShareScreenState extends State<GiftShareScreen> {
                 const SizedBox(height: 10),
                 QSoftButton(
                   label: tr('Скопировать ссылку', 'Сілтемені көшіру'),
-                  icon: Icon(Icons.link_rounded, color: cGreen, size: 20),
+                  icon: const Icon(Icons.link_rounded, color: cGreen, size: 20),
                   onPressed: () => copyGiftLink(context, o),
                 ),
                 const SizedBox(height: 10),
@@ -285,7 +285,7 @@ class _GiftShareScreenState extends State<GiftShareScreen> {
             maxBlastForce: 22,
             minBlastForce: 8,
             gravity: 0.25,
-            colors: [
+            colors: const [
               cGreen,
               cGreenBright,
               cAmber,

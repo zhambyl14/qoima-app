@@ -58,7 +58,7 @@ class _ColorPickerSheetState extends State<_ColorPickerSheet> {
   Widget build(BuildContext context) {
     final hueColor = HSVColor.fromAHSV(1, _hsv.hue, 1, 1).toColor();
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),

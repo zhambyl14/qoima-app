@@ -171,7 +171,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           ],
         ]),
         if (_loading)
-          Padding(
+          const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
             child: Center(
                 child: CircularProgressIndicator(
@@ -182,7 +182,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
             QCard(
               padding: const EdgeInsets.all(16),
               child: Row(children: [
-                Icon(Icons.rate_review_outlined,
+                const Icon(Icons.rate_review_outlined,
                     color: cInk3, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
@@ -318,7 +318,7 @@ class _ReviewTile extends StatelessWidget {
           Container(
             width: 34,
             height: 34,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
                 color: cGreenTint, shape: BoxShape.circle),
             child: Center(
                 child: Text(initial,
@@ -366,7 +366,7 @@ class _ReviewTile extends StatelessWidget {
             GestureDetector(
               onTap: onEdit,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: const Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(Icons.edit_outlined, size: 17, color: cInk3),
               ),
@@ -375,7 +375,7 @@ class _ReviewTile extends StatelessWidget {
             GestureDetector(
               onTap: onReport,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: const Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(Icons.flag_outlined, size: 17, color: cInk3),
               ),
@@ -401,7 +401,7 @@ class _ReviewTile extends StatelessWidget {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(Icons.storefront_rounded,
+                const Icon(Icons.storefront_rounded,
                     size: 14, color: cGreenDeep),
                 const SizedBox(width: 5),
                 Text(tr('Ответ магазина', 'Дүкен жауабы'),
@@ -501,7 +501,7 @@ class _WriteReviewSheetState extends State<_WriteReviewSheet> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -561,22 +561,22 @@ class _WriteReviewSheetState extends State<_WriteReviewSheet> {
               counterStyle: manrope(11, FontWeight.w500, color: cInk3),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cLine),
+                borderSide: const BorderSide(color: cLine),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cLine),
+                borderSide: const BorderSide(color: cLine),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cGreen, width: 1.5),
+                borderSide: const BorderSide(color: cGreen, width: 1.5),
               ),
             ),
           ),
           if (_error != null) ...[
             const SizedBox(height: 8),
             Row(children: [
-              Icon(Icons.error_outline_rounded, size: 15, color: cRed),
+              const Icon(Icons.error_outline_rounded, size: 15, color: cRed),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(_error!,

@@ -1,5 +1,3 @@
-import '../../core/feature_flags.dart';
-import '../shared/store_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:provider/provider.dart';
@@ -16,6 +14,7 @@ import '../shared/favorite_fly_animation.dart';
 import 'client_shell.dart';
 
 import '../../core/lang.dart';
+import '../../core/feature_flags.dart';
 
 /// Wildberries-стиль карточка группы: одна карточка на товар, цветовые
 /// варианты (same name+brand+type) переключаются точками под названием.
@@ -71,11 +70,16 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
   StoreModel? get _store => widget.storeByProductId[_product.id];
 
   BatchModel? get _priceBatch => _batches.isNotEmpty ? _batches.first : null;
+  double get _basePrice => _priceBatch?.sellingPrice ?? 0.0;
+  double get _price => _priceBatch != null ? effectivePrice(_priceBatch!) : 0.0;
+  bool get _hasDiscount =>
+      _priceBatch != null && hasActiveDiscount(_priceBatch!);
+  int get _discountPct =>
+      _priceBatch != null ? discountBadgePercent(_priceBatch!) : 0;
 
-  /// Барлық партиядағы қолжетімді жалпы саны 1..5 болса — сол сан, әйтпесе
-  /// null. Жалауша өшік болса — әрқашан null.
+  /// «Тірі қойма» (live_stock жалаушасы): барлық партиядағы қалдық 1..5
+  /// болса — сол сан, әйтпесе null.
   int? get _lowStock {
-    // Provider-сіз: карточка кез келген экранда (тестте де) құламауы үшін.
     if (!FeatureFlags.instance.isOn(FeatureFlags.liveStock)) return null;
     var total = 0;
     for (final b in _batches) {
@@ -85,12 +89,6 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
     }
     return total > 0 && total <= 5 ? total : null;
   }
-  double get _basePrice => _priceBatch?.sellingPrice ?? 0.0;
-  double get _price => _priceBatch != null ? effectivePrice(_priceBatch!) : 0.0;
-  bool get _hasDiscount =>
-      _priceBatch != null && hasActiveDiscount(_priceBatch!);
-  int get _discountPct =>
-      _priceBatch != null ? discountBadgePercent(_priceBatch!) : 0;
 
   void _quickAdd() {
     final store = _store;
@@ -195,8 +193,8 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
                       child: Container(
                         width: 9,
                         height: 9,
-                        decoration: BoxDecoration(
-                          color: cSurface,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -213,8 +211,8 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
     // Түссіз тауарда (кітап, азық-түлік…) «N түс» бейджі мен боз нүктелер
     // мағынасыз — тек кем дегенде бір нұсқаның түсі болса көрсетеміз.
     final showColors = _variants.any((v) => v.color.trim().isNotEmpty);
-    final attrLine = cardAttributeLabel(
-        _product.effectiveCategoryKey, _product.attributes);
+    final attrLine =
+        cardAttributeLabel(_product.effectiveCategoryKey, _product.attributes);
     return GestureDetector(
       onTap: () => widget.onTap(_product, _variants),
       child: Container(
@@ -293,7 +291,7 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
                       width: 32,
                       height: 32,
                       decoration: BoxDecoration(
-                        color: cSurface.withValues(alpha: 0.94),
+                        color: Colors.white.withValues(alpha: 0.94),
                         shape: BoxShape.circle,
                         boxShadow: kShadowXs,
                       ),
@@ -316,7 +314,7 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
-                        color: cInkFill.withValues(alpha: 0.7),
+                        color: cInk.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(kRPill),
                       ),
                       child: Text(tr('$variantCount цв.', '$variantCount түс'),
@@ -332,45 +330,15 @@ class _ProductGroupCardState extends State<ProductGroupCard> {
                 style: manrope(13, FontWeight.w700, color: cInk),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis),
-            // Жергілікті дүкен — басты артықшылық, карточкада көрінуі керек.
-            if (_store != null && _store!.storeName.trim().isNotEmpty) ...[
-              const SizedBox(height: 3),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                StoreLogo(
-                  name: _store!.storeName,
-                  logoUrl: _store!.logoUrl,
-                  size: 16,
-                  ring: false,
-                ),
-                const SizedBox(width: 5),
-                Flexible(
-                  child: Text(_store!.storeName.trim(),
-                      style: manrope(11, FontWeight.w700, color: cGreen),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis),
-                ),
-              ]),
-            ],
-            // «Тірі қойма» (superadmin жалаушасы): аз қалғанда ғана көрінеді.
-            if (_lowStock != null) ...[
-              const SizedBox(height: 3),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration:
-                      BoxDecoration(color: cAmber, shape: BoxShape.circle),
-                ),
-                const SizedBox(width: 5),
-                Flexible(
-                  child: Text(
-                      tr('Осталось $_lowStock шт.', '$_lowStock дана қалды'),
-                      style: manrope(11, FontWeight.w700, color: cAmberInk),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis),
-                ),
-              ]),
-            ],
+            if (_lowStock != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(
+                    tr('Осталось $_lowStock шт.', '$_lowStock дана қалды'),
+                    style: manrope(11, FontWeight.w700, color: cAmberInk),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
+              ),
             // Айырмашылық белгісі — екі ұқсас карточканы ажырату үшін.
             if (_product.variantNote.trim().isNotEmpty)
               Text(_product.variantNote.trim(),
@@ -478,7 +446,7 @@ class _ColorDot extends StatelessWidget {
               : null,
           // Выбранный: белое кольцо 2px + зелёное кольцо 3.5px
           boxShadow: selected
-              ? [
+              ? const [
                   BoxShadow(color: cGreen, spreadRadius: 3),
                   BoxShadow(color: Colors.white, spreadRadius: 1.8),
                 ]
@@ -541,7 +509,7 @@ class _SizePickerSheetState extends State<_SizePickerSheet> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(tr('${widget.product.name} удалён из корзины',
           '${widget.product.name} себеттен өшірілді')),
-      backgroundColor: cInkFill,
+      backgroundColor: cInk2,
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
     ));
@@ -601,7 +569,7 @@ class _SizePickerSheetState extends State<_SizePickerSheet> {
     messenger.showSnackBar(SnackBar(
       content: Text(tr('${widget.product.name} ($size) добавлен в корзину',
           '${widget.product.name} ($size) себетке қосылды')),
-      backgroundColor: cGreenFill,
+      backgroundColor: cGreen,
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
     ));
@@ -610,7 +578,7 @@ class _SizePickerSheetState extends State<_SizePickerSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -644,7 +612,7 @@ class _SizePickerSheetState extends State<_SizePickerSheet> {
               height: 48,
               decoration: BoxDecoration(
                   color: cGreenTint, borderRadius: BorderRadius.circular(10)),
-              child: Icon(Icons.inventory_2_outlined,
+              child: const Icon(Icons.inventory_2_outlined,
                   color: cGreen, size: 22),
             ),
           const SizedBox(width: 12),
@@ -692,8 +660,8 @@ class _SizePickerSheetState extends State<_SizePickerSheet> {
                       child: Container(
                         width: 16,
                         height: 16,
-                        decoration: BoxDecoration(
-                            color: cPanel, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                            color: cGreenDeep, shape: BoxShape.circle),
                         child: const Icon(Icons.check_rounded,
                             color: Colors.white, size: 11),
                       ),
@@ -743,7 +711,7 @@ class ClientEmptyState extends StatelessWidget {
             Container(
               width: 92,
               height: 92,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,

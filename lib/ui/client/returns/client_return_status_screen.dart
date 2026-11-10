@@ -65,7 +65,7 @@ class _StatusBodyState extends State<_StatusBody> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(context.l10n.returnCancelRequest),
-          backgroundColor: cInkFill,
+          backgroundColor: cInk,
           behavior: SnackBarBehavior.floating,
         ));
         Navigator.pop(context);
@@ -93,7 +93,7 @@ class _StatusBodyState extends State<_StatusBody> {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -283,7 +283,7 @@ class _StatusBodyState extends State<_StatusBody> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.error_outline,
+                      const Icon(Icons.error_outline,
                           color: cRed, size: 16),
                       const SizedBox(width: 8),
                       Expanded(
@@ -332,12 +332,12 @@ class _StatusBodyState extends State<_StatusBody> {
                     onPressed: _cancelling ? null : _cancel,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cRed,
-                      side: BorderSide(color: cRed),
+                      side: const BorderSide(color: cRed),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),
                     child: _cancelling
-                        ? SizedBox(
+                        ? const SizedBox(
                             width: 18,
                             height: 18,
                             child: CircularProgressIndicator(
@@ -561,6 +561,6 @@ class _Thumb extends StatelessWidget {
         height: 44,
         decoration: BoxDecoration(
             color: cGreenTint, borderRadius: BorderRadius.circular(8)),
-        child: Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
+        child: const Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
       );
 }

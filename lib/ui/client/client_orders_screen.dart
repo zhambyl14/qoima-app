@@ -122,7 +122,7 @@ class _ClientOrdersScreenState extends State<ClientOrdersScreen> {
                       stream: _ordersStream,
                       builder: (context, snap) {
                         if (snap.connectionState == ConnectionState.waiting) {
-                          return Center(
+                          return const Center(
                               child: CircularProgressIndicator(color: cGreen));
                         }
                         // Желі жоқ болса ағын қатемен келеді — бұрын бұл
@@ -230,7 +230,7 @@ class _ClientOrdersScreenState extends State<ClientOrdersScreen> {
 
   Widget _empty() => Center(
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(Icons.receipt_long_outlined, size: 56, color: cInk3),
+        const Icon(Icons.receipt_long_outlined, size: 56, color: cInk3),
         const SizedBox(height: 12),
         Text(tr('Заказов нет', 'Тапсырыс жоқ'),
             style: manrope(16, FontWeight.w500, color: cInk2)),
@@ -565,7 +565,7 @@ class _OrderCardState extends State<_OrderCard> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
               tr('Чек отправлен на проверку ✓', 'Чек тексеруге жіберілді ✓')),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -654,7 +654,7 @@ class _OrderCardState extends State<_OrderCard> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.receipt_long_outlined, size: 13, color: cBlue),
+                const Icon(Icons.receipt_long_outlined, size: 13, color: cBlue),
                 const SizedBox(width: 4),
                 Text(
                   '${tr('Чек', 'Чек')} №${o.receiptNumber.replaceAll('#', '')}',
@@ -792,7 +792,7 @@ class _OrderCardState extends State<_OrderCard> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.error_outline, color: cRed, size: 16),
+                const Icon(Icons.error_outline, color: cRed, size: 16),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -841,7 +841,7 @@ class _OrderCardState extends State<_OrderCard> {
                     Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.tips_and_updates_outlined,
+                          const Icon(Icons.tips_and_updates_outlined,
                               color: cGreenDeep, size: 16),
                           const SizedBox(width: 8),
                           Expanded(
@@ -956,7 +956,7 @@ class _OrderCardState extends State<_OrderCard> {
                   child: QSoftButton(
                     label: '',
                     height: 44,
-                    icon: Icon(Icons.link_rounded,
+                    icon: const Icon(Icons.link_rounded,
                         color: cGreen, size: 20),
                     onPressed: () => copyGiftLink(context, o),
                   ),
@@ -989,7 +989,7 @@ class _OrderCardState extends State<_OrderCard> {
               child: ElevatedButton(
                 onPressed: _uploading ? null : _showPaymentSheet,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill,
+                  backgroundColor: cGreen,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(11)),
@@ -1022,7 +1022,7 @@ class _OrderCardState extends State<_OrderCard> {
               height: 40,
               onPressed: _cancelling ? null : _cancel,
               icon: _cancelling
-                  ? SizedBox(
+                  ? const SizedBox(
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(
@@ -1188,7 +1188,7 @@ class _HistoryOrderCardState extends State<_HistoryOrderCard> {
             style: manrope(12, FontWeight.w700, color: cInk2)),
         if (_ratingBusy) ...[
           const SizedBox(width: 8),
-          SizedBox(
+          const SizedBox(
               width: 12,
               height: 12,
               child: CircularProgressIndicator(strokeWidth: 2, color: cInk3)),
@@ -1341,7 +1341,7 @@ class _HistoryOrderCardState extends State<_HistoryOrderCard> {
             widget.returnStatus == ReturnStatus.refunded
                 ? QPill(tr('Возвращён', 'Қайтарылды'),
                     tone: 'green',
-                    icon: Icon(Icons.check_circle_outline_rounded,
+                    icon: const Icon(Icons.check_circle_outline_rounded,
                         size: 12, color: cGreenDeep))
                 : QPill(tr('Возврат в обработке', 'Қайтару өңдеуде'),
                     tone: 'amber',
@@ -1366,7 +1366,7 @@ class _HistoryOrderCardState extends State<_HistoryOrderCard> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(11)),
                     ),
-                    icon: Icon(Icons.add_shopping_cart_rounded,
+                    icon: const Icon(Icons.add_shopping_cart_rounded,
                         size: 15, color: cGreenDeep),
                     label: Text(tr('В корзину', 'Себетке'),
                         style: manrope(12, FontWeight.w700, color: cGreenDeep)),
@@ -1380,7 +1380,7 @@ class _HistoryOrderCardState extends State<_HistoryOrderCard> {
                   child: ElevatedButton.icon(
                     onPressed: _busy ? null : () => _reorder(goToCart: true),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreenFill,
+                      backgroundColor: cGreen,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       padding: EdgeInsets.zero,
@@ -1406,7 +1406,7 @@ class _HistoryOrderCardState extends State<_HistoryOrderCard> {
           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
             Text(tr('Подробнее', 'Толығырақ'),
                 style: manrope(12, FontWeight.w800, color: cGreenDeep)),
-            Icon(Icons.chevron_right_rounded,
+            const Icon(Icons.chevron_right_rounded,
                 size: 18, color: cGreenDeep),
           ]),
         ]),
@@ -1443,7 +1443,7 @@ class _CollapseToggle extends StatelessWidget {
                 width: 6,
                 height: 6,
                 decoration:
-                    BoxDecoration(color: cGreenFill, shape: BoxShape.circle),
+                    const BoxDecoration(color: cGreen, shape: BoxShape.circle),
               ),
               const SizedBox(width: 7),
               Flexible(
@@ -1503,7 +1503,7 @@ class _PickupRow extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
           decoration: BoxDecoration(
-            color: cGreenFill,
+            color: cGreen,
             borderRadius: BorderRadius.circular(9),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [

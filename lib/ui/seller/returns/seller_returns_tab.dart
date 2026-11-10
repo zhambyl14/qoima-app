@@ -49,7 +49,7 @@ class _SellerReturnsTabState extends State<SellerReturnsTab> {
       stream: _stream,
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(
+          return const Center(
               child: CircularProgressIndicator(color: cGreen));
         }
         final all = snap.data ?? [];
@@ -112,7 +112,7 @@ class _SellerReturnsTabState extends State<SellerReturnsTab> {
                     child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.assignment_return_outlined,
+                          const Icon(Icons.assignment_return_outlined,
                               size: 56, color: cInk3),
                           const SizedBox(height: 12),
                           Text(context.l10n.returnNoReturns,
@@ -200,7 +200,7 @@ class _ReturnCard extends StatelessWidget {
               if (ret.receiptNumber.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Row(children: [
-                  Icon(Icons.receipt_long_outlined,
+                  const Icon(Icons.receipt_long_outlined,
                       size: 14, color: cInk3),
                   const SizedBox(width: 4),
                   Text(
@@ -219,7 +219,7 @@ class _ReturnCard extends StatelessWidget {
               if (ret.clientName.isNotEmpty || ret.clientPhone.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Row(children: [
-                  Icon(Icons.person_outline, size: 14, color: cInk3),
+                  const Icon(Icons.person_outline, size: 14, color: cInk3),
                   const SizedBox(width: 4),
                   Text(
                     ret.clientName.isNotEmpty
@@ -265,7 +265,7 @@ class _ReturnCard extends StatelessWidget {
                 QPill(tr('Верните деньги — возврат не завершён',
                         'Ақшаны қайтарыңыз — возврат аяқталмаған'),
                     tone: 'red',
-                    icon: Icon(Icons.priority_high_rounded,
+                    icon: const Icon(Icons.priority_high_rounded,
                         size: 12, color: cRed)),
               ],
             ],

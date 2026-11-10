@@ -113,24 +113,24 @@ class _CategoryPickerState extends State<CategoryPicker> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         TextField(
           onChanged: (v) => setState(() => _query = v),
-          style: TextStyle(fontSize: 14, color: cInk),
+          style: const TextStyle(fontSize: 14, color: cInk),
           decoration: InputDecoration(
             isDense: true,
             filled: true,
-            fillColor: cSurface,
+            fillColor: Colors.white,
             hintText: tr('Найти категорию', 'Санатты іздеу'),
-            prefixIcon: Icon(Icons.search_rounded, size: 18, color: cInk3),
+            prefixIcon: const Icon(Icons.search_rounded, size: 18, color: cInk3),
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: cLine)),
+                borderSide: const BorderSide(color: cLine)),
             enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: cLine)),
+                borderSide: const BorderSide(color: cLine)),
             focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: cGreen, width: 1.5)),
+                borderSide: const BorderSide(color: cGreen, width: 1.5)),
           ),
         ),
         ...groups,

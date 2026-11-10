@@ -115,7 +115,7 @@ class _FiltersSheetState extends State<_FiltersSheet> {
 
     return Container(
       constraints: BoxConstraints(maxHeight: maxH),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -339,15 +339,15 @@ class _FiltersSheetState extends State<_FiltersSheet> {
               const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(13),
-            borderSide: BorderSide(color: cLine),
+            borderSide: const BorderSide(color: cLine),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(13),
-            borderSide: BorderSide(color: cLine),
+            borderSide: const BorderSide(color: cLine),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(13),
-            borderSide: BorderSide(color: cGreen, width: 1.5),
+            borderSide: const BorderSide(color: cGreen, width: 1.5),
           ),
         ),
       );

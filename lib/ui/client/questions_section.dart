@@ -110,7 +110,7 @@ class _QuestionsSectionState extends State<QuestionsSection> {
         content: Text(existing != null
             ? tr('Вопрос изменён', 'Сұрақ өзгертілді')
             : tr('Вопрос отправлен', 'Сұрақ жіберілді')),
-        backgroundColor: cGreenFill,
+        backgroundColor: cGreen,
         behavior: SnackBarBehavior.floating,
       ));
     }
@@ -169,7 +169,7 @@ class _QuestionsSectionState extends State<QuestionsSection> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
+              const Padding(
                 padding: EdgeInsets.only(top: 1),
                 child: Icon(Icons.lock_outline_rounded, size: 15, color: cInk3),
               ),
@@ -184,7 +184,7 @@ class _QuestionsSectionState extends State<QuestionsSection> {
           ),
         ],
         if (_loading)
-          Padding(
+          const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
             child: Center(
                 child: CircularProgressIndicator(
@@ -195,7 +195,7 @@ class _QuestionsSectionState extends State<QuestionsSection> {
             QCard(
               padding: const EdgeInsets.all(16),
               child: Row(children: [
-                Icon(Icons.help_outline_rounded,
+                const Icon(Icons.help_outline_rounded,
                     color: cInk3, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
@@ -270,7 +270,7 @@ class _QuestionsSectionState extends State<QuestionsSection> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.help_outline_rounded,
+                  const Icon(Icons.help_outline_rounded,
                       color: cGreenDeep, size: 17),
                   const SizedBox(width: 8),
                   Text(tr('Задать вопрос', 'Сұрақ қою'),
@@ -311,7 +311,7 @@ class _QuestionTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.person_outline_rounded, size: 16, color: cInk3),
+          const Icon(Icons.person_outline_rounded, size: 16, color: cInk3),
           const SizedBox(width: 6),
           Expanded(
             child: Column(
@@ -330,7 +330,7 @@ class _QuestionTile extends StatelessWidget {
             GestureDetector(
               onTap: onEdit,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: const Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(Icons.edit_outlined, size: 17, color: cInk3),
               ),
@@ -338,7 +338,7 @@ class _QuestionTile extends StatelessWidget {
             GestureDetector(
               onTap: onDelete,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: const Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(Icons.delete_outline_rounded, size: 17, color: cInk3),
               ),
@@ -347,7 +347,7 @@ class _QuestionTile extends StatelessWidget {
             GestureDetector(
               onTap: onReport,
               behavior: HitTestBehavior.opaque,
-              child: Padding(
+              child: const Padding(
                 padding: EdgeInsets.all(4),
                 child: Icon(Icons.flag_outlined, size: 17, color: cInk3),
               ),
@@ -366,7 +366,7 @@ class _QuestionTile extends StatelessWidget {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(Icons.storefront_rounded,
+                const Icon(Icons.storefront_rounded,
                     size: 14, color: cGreenDeep),
                 const SizedBox(width: 5),
                 Text(tr('Ответ магазина', 'Дүкен жауабы'),
@@ -468,7 +468,7 @@ class _AskQuestionSheetState extends State<_AskQuestionSheet> {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final isEdit = widget.existing != null;
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -510,22 +510,22 @@ class _AskQuestionSheetState extends State<_AskQuestionSheet> {
               counterStyle: manrope(11, FontWeight.w500, color: cInk3),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cLine),
+                borderSide: const BorderSide(color: cLine),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cLine),
+                borderSide: const BorderSide(color: cLine),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(13),
-                borderSide: BorderSide(color: cGreen, width: 1.5),
+                borderSide: const BorderSide(color: cGreen, width: 1.5),
               ),
             ),
           ),
           if (_error != null) ...[
             const SizedBox(height: 8),
             Row(children: [
-              Icon(Icons.error_outline_rounded, size: 15, color: cRed),
+              const Icon(Icons.error_outline_rounded, size: 15, color: cRed),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(_error!,

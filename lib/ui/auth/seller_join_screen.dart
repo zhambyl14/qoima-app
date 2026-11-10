@@ -132,7 +132,7 @@ class _SellerJoinScreenState extends State<SellerJoinScreen> {
                 color: cGreenTint,
                 borderRadius: BorderRadius.circular(24),
               ),
-              child: Icon(Icons.storefront_outlined,
+              child: const Icon(Icons.storefront_outlined,
                   color: cGreen, size: 40),
             ),
             const SizedBox(height: 16),
@@ -182,7 +182,7 @@ class _SellerJoinScreenState extends State<SellerJoinScreen> {
                   border: Border.all(color: cRed.withValues(alpha: 0.3)),
                 ),
                 child: Row(children: [
-                  Icon(Icons.error_outline, color: cRed, size: 18),
+                  const Icon(Icons.error_outline, color: cRed, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
                       child: Text(_error!,
@@ -233,9 +233,9 @@ class _SellerJoinScreenState extends State<SellerJoinScreen> {
                 Container(
                   width: 80,
                   height: 80,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       color: cAmberTint, shape: BoxShape.circle),
-                  child: Icon(Icons.access_time_rounded,
+                  child: const Icon(Icons.access_time_rounded,
                       color: cAmber, size: 46),
                 ),
                 const SizedBox(height: 20),
@@ -255,7 +255,7 @@ class _SellerJoinScreenState extends State<SellerJoinScreen> {
                   padding: const EdgeInsets.all(14),
                   child: Row(children: [
                     QIconTile(
-                      icon: Icon(Icons.storefront_outlined,
+                      icon: const Icon(Icons.storefront_outlined,
                           color: cBlue, size: 20),
                       tone: 'blue',
                       size: 40,
@@ -280,12 +280,12 @@ class _SellerJoinScreenState extends State<SellerJoinScreen> {
                     onPressed: _loading ? null : _cancelRequest,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cRed,
-                      side: BorderSide(color: cRed),
+                      side: const BorderSide(color: cRed),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15)),
                     ),
                     child: _loading
-                        ? SizedBox(
+                        ? const SizedBox(
                             width: 18,
                             height: 18,
                             child: CircularProgressIndicator(
@@ -343,13 +343,13 @@ class _DigitBox extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(13),
-              borderSide: BorderSide(color: cLine, width: 1.5)),
+              borderSide: const BorderSide(color: cLine, width: 1.5)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(13),
-              borderSide: BorderSide(color: cLine, width: 1.5)),
+              borderSide: const BorderSide(color: cLine, width: 1.5)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(13),
-              borderSide: BorderSide(color: cGreen, width: 1.5)),
+              borderSide: const BorderSide(color: cGreen, width: 1.5)),
         ),
         onChanged: (v) {
           if (v.isEmpty) {

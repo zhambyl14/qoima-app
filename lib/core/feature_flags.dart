@@ -28,9 +28,7 @@ class FeatureFlags extends ChangeNotifier {
   // 0084: дүкенге жазылу (+ жеңілдік/эфир push-ы) және 24 сағаттық сторис.
   static const storeFollow = 'store_follow';
   static const stories = 'stories';
-  // 0090: дизайн. classic_design кері мағынада — өшік/жоқ = жаңа дизайн.
-  static const classicDesign = 'classic_design';
-  static const nightMode = 'night_mode';
+  // 0090: тауар аз қалғанда карточкада «N дана қалды».
   static const liveStock = 'live_stock';
 
   /// Суперадмин бетіндегі реттілік.
@@ -48,8 +46,6 @@ class FeatureFlags extends ChangeNotifier {
     returnNotice,
     storeFollow,
     stories,
-    classicDesign,
-    nightMode,
     liveStock,
   ];
 

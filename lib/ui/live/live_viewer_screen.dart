@@ -558,7 +558,7 @@ class _LiveViewerScreenState extends State<LiveViewerScreen> {
                                   style: manrope(12, FontWeight.w700,
                                       color: cGreen))
                               : null,
-                          trailing: Icon(Icons.chevron_right_rounded,
+                          trailing: const Icon(Icons.chevron_right_rounded,
                               color: cInk3),
                           onTap: () {
                             Navigator.pop(ctx);
@@ -703,7 +703,7 @@ class _LiveViewerScreenState extends State<LiveViewerScreen> {
                       ? NetworkImage(store.logoUrl)
                       : null,
                   child: (store == null || store.logoUrl.isEmpty)
-                      ? Icon(Icons.storefront_rounded,
+                      ? const Icon(Icons.storefront_rounded,
                           size: 16, color: cGreen)
                       : null,
                 ),
@@ -855,7 +855,7 @@ class _LiveViewerScreenState extends State<LiveViewerScreen> {
                         style: manrope(13.5, FontWeight.w800, color: cInk)),
                     const SizedBox(height: 3),
                     if (_batchesLoading)
-                      SizedBox(
+                      const SizedBox(
                           width: 14,
                           height: 14,
                           child: CircularProgressIndicator(

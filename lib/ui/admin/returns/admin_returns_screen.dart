@@ -48,7 +48,7 @@ class _AdminReturnsScreenState extends State<AdminReturnsScreen>
       ),
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Column(
@@ -128,7 +128,7 @@ class _ReturnsListTab extends StatelessWidget {
       stream: stream,
       builder: (context, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator(color: cGreen));
+          return const Center(child: CircularProgressIndicator(color: cGreen));
         }
         final all = snap.data ?? [];
         final shown = filter == null
@@ -198,7 +198,7 @@ class _ReturnsListTab extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.assignment_return_outlined,
+                        const Icon(Icons.assignment_return_outlined,
                             size: 56, color: cInk3),
                         const SizedBox(height: 12),
                         Text(context.l10n.returnNoReturns,
@@ -266,7 +266,7 @@ class _ReturnCard extends StatelessWidget {
               if (ret.receiptNumber.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Row(children: [
-                  Icon(Icons.receipt_long_outlined,
+                  const Icon(Icons.receipt_long_outlined,
                       size: 14, color: cInk3),
                   const SizedBox(width: 4),
                   Text(
@@ -285,7 +285,7 @@ class _ReturnCard extends StatelessWidget {
               if (ret.clientName.isNotEmpty || ret.clientPhone.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Row(children: [
-                  Icon(Icons.person_outline, size: 14, color: cInk3),
+                  const Icon(Icons.person_outline, size: 14, color: cInk3),
                   const SizedBox(width: 4),
                   Text(
                     ret.clientName.isNotEmpty

@@ -116,7 +116,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       floatingActionButton: _error != null
           ? null
           : FloatingActionButton.extended(
-              backgroundColor: cGreenFill,
+              backgroundColor: cGreen,
               onPressed: _addExpense,
               icon: const Icon(Icons.add_rounded, color: Colors.white),
               label: Text(tr('Расход', 'Шығын'),

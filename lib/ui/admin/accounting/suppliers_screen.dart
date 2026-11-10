@@ -71,7 +71,7 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
       floatingActionButton: _loading || _error != null
           ? null
           : FloatingActionButton.extended(
-              backgroundColor: cGreenFill,
+              backgroundColor: cGreen,
               onPressed: _add,
               icon: const Icon(Icons.add_rounded, color: Colors.white),
               label: Text(tr('Поставщик', 'Жеткізуші'),

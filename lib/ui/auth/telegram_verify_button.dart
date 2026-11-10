@@ -545,7 +545,7 @@ class _CopyField extends StatelessWidget {
           visualDensity: VisualDensity.compact,
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-          icon: Icon(Icons.copy_rounded, size: 18, color: cInk3),
+          icon: const Icon(Icons.copy_rounded, size: 18, color: cInk3),
           tooltip: tr('Копировать', 'Көшіру'),
           onPressed: () {
             Clipboard.setData(ClipboardData(text: value));
@@ -578,7 +578,7 @@ class _VerifiedBox extends StatelessWidget {
         border: Border.all(color: cGreen.withValues(alpha: 0.4)),
       ),
       child: Row(children: [
-        Icon(Icons.verified_rounded, color: cGreen, size: 20),
+        const Icon(Icons.verified_rounded, color: cGreen, size: 20),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

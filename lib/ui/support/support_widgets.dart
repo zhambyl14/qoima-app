@@ -239,7 +239,7 @@ class _SupportConversationViewState extends State<SupportConversationView> {
 
   Widget _buildBody() {
     if (_loading) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_error != null && _messages.isEmpty) {
@@ -380,7 +380,7 @@ class SupportBubble extends StatelessWidget {
                           width: 220,
                           height: 120,
                           color: cLine2,
-                          child: Icon(Icons.broken_image_outlined,
+                          child: const Icon(Icons.broken_image_outlined,
                               color: cInk3),
                         ),
                         loadingBuilder: (_, child, p) => p == null
@@ -391,7 +391,7 @@ class SupportBubble extends StatelessWidget {
                                 color: mine
                                     ? Colors.white.withValues(alpha: 0.15)
                                     : cLine2,
-                                child: Center(
+                                child: const Center(
                                     child: CircularProgressIndicator(
                                         strokeWidth: 2, color: cGreen)),
                               ),
@@ -436,7 +436,7 @@ class _Composer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         border: Border(top: BorderSide(color: cLine)),
       ),
@@ -465,7 +465,7 @@ class _Composer extends StatelessWidget {
                           width: 22,
                           height: 22,
                           decoration: BoxDecoration(
-                            color: cInkFill,
+                            color: cInk,
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white, width: 1.5),
                           ),
@@ -481,7 +481,7 @@ class _Composer extends StatelessWidget {
               IconButton(
                 tooltip: tr('Прикрепить фото', 'Сурет тіркеу'),
                 onPressed: sending ? null : onPickPhoto,
-                icon: Icon(Icons.add_photo_alternate_outlined,
+                icon: const Icon(Icons.add_photo_alternate_outlined,
                     color: cInk2),
               ),
               Expanded(
@@ -503,15 +503,15 @@ class _Composer extends StatelessWidget {
                         horizontal: 14, vertical: 11),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
-                      borderSide: BorderSide(color: cLine),
+                      borderSide: const BorderSide(color: cLine),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
-                      borderSide: BorderSide(color: cLine),
+                      borderSide: const BorderSide(color: cLine),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
-                      borderSide: BorderSide(color: cGreen),
+                      borderSide: const BorderSide(color: cGreen),
                     ),
                   ),
                 ),
@@ -521,7 +521,7 @@ class _Composer extends StatelessWidget {
                 width: 44,
                 height: 44,
                 child: Material(
-                  color: cGreenFill,
+                  color: cGreen,
                   shape: const CircleBorder(),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(

@@ -82,12 +82,12 @@ class _OnlineSalesScreenState extends State<OnlineSalesScreen> {
             child: TextField(
               controller: _searchCtrl,
               onChanged: (v) => setState(() => _search = v),
-              style: TextStyle(fontSize: 14, color: cInk),
+              style: const TextStyle(fontSize: 14, color: cInk),
               decoration: InputDecoration(
                 hintText: tr('Магазин, клиент, № заказа…',
                     'Дүкен, клиент, тапсырыс №…'),
                 hintStyle: manrope(13.5, FontWeight.w500, color: cInk3),
-                prefixIcon: Icon(Icons.search_rounded,
+                prefixIcon: const Icon(Icons.search_rounded,
                     color: cInk3, size: 20),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
@@ -100,7 +100,7 @@ class _OnlineSalesScreenState extends State<OnlineSalesScreen> {
             stream: _stream,
             builder: (ctx, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return Center(
+                return const Center(
                     child: CircularProgressIndicator(color: cGreen));
               }
               final all = snap.data ?? [];
@@ -233,7 +233,7 @@ class _SaleCard extends StatelessWidget {
                 fit: BoxFit.contain,
                 loadingBuilder: (_, child, progress) => progress == null
                     ? child
-                    : Padding(
+                    : const Padding(
                         padding: EdgeInsets.all(60),
                         child: CircularProgressIndicator(
                             color: cGreen, strokeWidth: 2),
@@ -254,7 +254,7 @@ class _SaleCard extends StatelessWidget {
                     ElevatedButton.icon(
                       onPressed: openExternal,
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: cGreenFill,
+                          backgroundColor: cGreen,
                           foregroundColor: Colors.white),
                       icon: const Icon(Icons.open_in_new_rounded, size: 18),
                       label: Text(tr('Открыть в браузере', 'Браузерде ашу')),
@@ -306,7 +306,7 @@ class _SaleCard extends StatelessWidget {
                 const BorderRadius.vertical(top: Radius.circular(16)),
           ),
           child: Row(children: [
-            Icon(Icons.storefront_outlined, size: 15, color: cInk2),
+            const Icon(Icons.storefront_outlined, size: 15, color: cInk2),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
@@ -359,7 +359,7 @@ class _SaleCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 // Client
                 Row(children: [
-                  Icon(Icons.person_outline, size: 15, color: cInk3),
+                  const Icon(Icons.person_outline, size: 15, color: cInk3),
                   const SizedBox(width: 6),
                   Text(
                       o.clientName.isEmpty
@@ -367,7 +367,7 @@ class _SaleCard extends StatelessWidget {
                           : o.clientName,
                       style: manrope(13, FontWeight.w600, color: cInk)),
                   const SizedBox(width: 10),
-                  Icon(Icons.phone_outlined, size: 13, color: cInk3),
+                  const Icon(Icons.phone_outlined, size: 13, color: cInk3),
                   const SizedBox(width: 4),
                   Text(o.clientPhone,
                       style: manrope(12, FontWeight.w500, color: cInk2)),
@@ -480,7 +480,7 @@ class _SaleCard extends StatelessWidget {
                         border: Border.all(color: cGreen.withValues(alpha: 0.3)),
                       ),
                       child: Row(children: [
-                        Icon(Icons.receipt_long_rounded,
+                        const Icon(Icons.receipt_long_rounded,
                             color: cGreen, size: 18),
                         const SizedBox(width: 8),
                         Expanded(
@@ -489,7 +489,7 @@ class _SaleCard extends StatelessWidget {
                               style: manrope(12.5, FontWeight.w700,
                                   color: cGreenDeep)),
                         ),
-                        Icon(Icons.open_in_full_rounded,
+                        const Icon(Icons.open_in_full_rounded,
                             color: cGreen, size: 14),
                       ]),
                     ),

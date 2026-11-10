@@ -114,7 +114,7 @@ class _RetryButtonState extends State<_RetryButton> {
             : const Icon(Icons.refresh_rounded, size: 18),
         label: Text(tr('Повторить', 'Қайталау')),
         style: ElevatedButton.styleFrom(
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           foregroundColor: Colors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),

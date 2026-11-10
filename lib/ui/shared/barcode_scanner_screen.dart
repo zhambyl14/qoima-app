@@ -141,7 +141,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
               ),
               const SizedBox(width: 8),
               IconButton.filled(
-                style: IconButton.styleFrom(backgroundColor: cGreenFill),
+                style: IconButton.styleFrom(backgroundColor: cGreen),
                 icon: const Icon(Icons.check_rounded, color: Colors.white),
                 onPressed: () => _finish(_manualCtrl.text),
               ),

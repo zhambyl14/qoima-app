@@ -410,7 +410,7 @@ class AccStateView extends StatelessWidget {
 void showAccSnack(BuildContext context, String text, {bool error = false}) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Text(text),
-    backgroundColor: error ? cRed : cGreenFill,
+    backgroundColor: error ? cRed : cGreen,
     behavior: SnackBarBehavior.floating,
   ));
 }

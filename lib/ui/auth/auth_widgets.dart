@@ -438,7 +438,7 @@ class AuthErrorBox extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.error_outline_rounded, color: cRedInk, size: 18),
+            const Icon(Icons.error_outline_rounded, color: cRedInk, size: 18),
             const SizedBox(width: 8),
             // cRed ашық фонда бозғылт көрінетін — қоюлау cRedInk оқуға жеңіл.
             Expanded(

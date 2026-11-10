@@ -438,7 +438,7 @@ class _LiveHostScreenState extends State<LiveHostScreen>
           ),
           const SizedBox(width: 8),
           Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.favorite_rounded, color: cRed, size: 14),
+            const Icon(Icons.favorite_rounded, color: cRed, size: 14),
             const SizedBox(width: 3),
             Text('${_session.likeCount}',
                 style: manrope(11.5, FontWeight.w700, color: Colors.white)),
@@ -566,7 +566,7 @@ class _LiveHostScreenState extends State<LiveHostScreen>
                 cacheWidth: 200,
                 errorBuilder: (_, __, ___) => const SizedBox.shrink()),
           if (pinned)
-            Positioned(
+            const Positioned(
               left: 4,
               top: 4,
               child:
@@ -635,7 +635,7 @@ class _LiveHostScreenState extends State<LiveHostScreen>
               padding: const EdgeInsets.all(20),
               child: Column(children: [
                 const Spacer(),
-                Icon(Icons.check_circle_rounded, color: cGreen, size: 56),
+                const Icon(Icons.check_circle_rounded, color: cGreen, size: 56),
                 const SizedBox(height: 12),
                 Text(tr('Эфир завершён', 'Эфир аяқталды'),
                     style: manrope(22, FontWeight.w800, color: cInk)),
@@ -715,7 +715,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
                   child: Text(_error!,
                       style: manrope(13, FontWeight.w600, color: cRedInk)))
               : _items == null
-                  ? Center(
+                  ? const Center(
                       child: CircularProgressIndicator(color: cGreen))
                   : _items!.isEmpty
                       ? Center(
@@ -750,7 +750,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
                               subtitle: Text(money(it.price),
                                   style: manrope(12, FontWeight.w700,
                                       color: cGreen)),
-                              trailing: Icon(Icons.add_circle_rounded,
+                              trailing: const Icon(Icons.add_circle_rounded,
                                   color: cGreen),
                               onTap: () => Navigator.pop(context, [it]),
                             );

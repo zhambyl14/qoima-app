@@ -89,7 +89,7 @@ class _SellerReturnReceiveScreenState
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: cLine,
+                    color: Colors.grey.shade300,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -122,7 +122,7 @@ class _SellerReturnReceiveScreenState
                     child: Text(selected.label(context),
                         style: manrope(15, FontWeight.w700, color: cGreenDeep)),
                   ),
-                  Icon(Icons.lock_outline_rounded, color: cInk3, size: 18),
+                  const Icon(Icons.lock_outline_rounded, color: cInk3, size: 18),
                 ]),
               ),
               const SizedBox(height: 8),
@@ -137,7 +137,7 @@ class _SellerReturnReceiveScreenState
                           await _completeRefund(selected);
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: cGreenFill,
+                    backgroundColor: cGreen,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -170,12 +170,12 @@ class _SellerReturnReceiveScreenState
         if (mine) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(context.l10n.returnRefundSuccess),
-            backgroundColor: cGreenFill,
+            backgroundColor: cGreen,
             behavior: SnackBarBehavior.floating,
           ));
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(context.l10n.returnStockRestored),
-            backgroundColor: cGreenFill,
+            backgroundColor: cGreen,
             behavior: SnackBarBehavior.floating,
           ));
         } else {
@@ -213,7 +213,7 @@ class _SellerReturnReceiveScreenState
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -388,7 +388,7 @@ class _SellerReturnReceiveScreenState
                     border: Border.all(color: cGreen.withValues(alpha: 0.3)),
                   ),
                   child: Row(children: [
-                    Icon(Icons.inventory_2_outlined,
+                    const Icon(Icons.inventory_2_outlined,
                         color: cGreen, size: 16),
                     const SizedBox(width: 8),
                     Expanded(
@@ -410,7 +410,7 @@ class _SellerReturnReceiveScreenState
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(children: [
-                      Icon(Icons.hourglass_top_rounded,
+                      const Icon(Icons.hourglass_top_rounded,
                           color: cAmber, size: 16),
                       const SizedBox(width: 8),
                       Expanded(
@@ -440,7 +440,7 @@ class _SellerReturnReceiveScreenState
                         ? null
                         : _markReceived,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreenFill,
+                      backgroundColor: cGreen,
                       foregroundColor: Colors.white,
                       disabledBackgroundColor: cLine,
                       elevation: 0,
@@ -477,7 +477,7 @@ class _SellerReturnReceiveScreenState
                   child: ElevatedButton(
                     onPressed: _refunding ? null : _showRefundSheet,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreenFill,
+                      backgroundColor: cGreen,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -512,7 +512,7 @@ class _Thumb extends StatelessWidget {
           color: cGreenTint,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(Icons.inventory_2_outlined,
+        child: const Icon(Icons.inventory_2_outlined,
             color: cGreen, size: 22),
       );
 }

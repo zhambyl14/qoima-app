@@ -61,7 +61,7 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
           return CustomScrollView(slivers: [
             SliverToBoxAdapter(
                 child: Container(
-              decoration: BoxDecoration(gradient: kGrad),
+              decoration: const BoxDecoration(gradient: kGrad),
               child: SafeArea(
                   bottom: false,
                   child: Padding(
@@ -166,7 +166,7 @@ class _WarehousesScreenState extends State<WarehousesScreen> {
                       child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.add_rounded,
+                            const Icon(Icons.add_rounded,
                                 color: cGreen, size: 20),
                             const SizedBox(width: 8),
                             Text(tr('Добавить склад', 'Қойма қосу'),
@@ -253,7 +253,7 @@ class _WarehouseCard extends StatelessWidget {
                         style: manrope(12.5, FontWeight.w500, color: cInk3)),
                   if (wh.note != null && wh.note!.isNotEmpty)
                     Row(children: [
-                      Icon(Icons.place_outlined, size: 12, color: cGreen),
+                      const Icon(Icons.place_outlined, size: 12, color: cGreen),
                       const SizedBox(width: 3),
                       Expanded(
                         child: Text(wh.note!,
@@ -264,7 +264,7 @@ class _WarehouseCard extends StatelessWidget {
               )
             : null,
         trailing: PopupMenuButton<String>(
-          icon: Icon(Icons.more_vert, color: cInk3, size: 20),
+          icon: const Icon(Icons.more_vert, color: cInk3, size: 20),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           onSelected: (val) async {
@@ -344,7 +344,7 @@ class _WarehouseCard extends StatelessWidget {
             PopupMenuItem(
                 value: 'edit',
                 child: Row(children: [
-                  Icon(Icons.edit_outlined, size: 16, color: cInk2),
+                  const Icon(Icons.edit_outlined, size: 16, color: cInk2),
                   const SizedBox(width: 8),
                   Text(tr('Редактировать', 'Өңдеу')),
                 ])),
@@ -475,7 +475,7 @@ class _AddWarehouseSheetState extends State<_AddWarehouseSheet> {
                       width: 36,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: cLine,
+                          color: Colors.grey.shade300,
                           borderRadius: BorderRadius.circular(2)))),
               const SizedBox(height: 16),
               Text(
@@ -549,28 +549,28 @@ class _AddWarehouseSheetState extends State<_AddWarehouseSheet> {
               TextFormField(
                 controller: _addressCtrl,
                 style:
-                    TextStyle(fontSize: 14, color: cInk),
+                    const TextStyle(fontSize: 14, color: cInk),
                 decoration: InputDecoration(
                   labelText: tr('Адрес *', 'Мекен-жай *'),
                   hintText: tr('Алматы, ул. Абая 10', 'Алматы, Абай к-сі 10'),
-                  hintStyle: TextStyle(color: cInk3),
-                  prefixIcon: Icon(Icons.location_on_outlined,
+                  hintStyle: const TextStyle(color: cInk3),
+                  prefixIcon: const Icon(Icons.location_on_outlined,
                       color: cGreen, size: 20),
                   filled: true,
-                  fillColor: cSurface,
+                  fillColor: Colors.white,
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: cLine)),
+                      borderSide: const BorderSide(color: cLine)),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: cLine)),
+                      borderSide: const BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                           color: cGreen, width: 1.5)),
                   errorBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: cRed)),
+                      borderSide: const BorderSide(color: cRed)),
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) {
@@ -590,7 +590,7 @@ class _AddWarehouseSheetState extends State<_AddWarehouseSheet> {
                 const SizedBox(height: 10),
                 Text(_error!,
                     style:
-                        TextStyle(color: cRed, fontSize: 13)),
+                        const TextStyle(color: cRed, fontSize: 13)),
               ],
               const SizedBox(height: 16),
               SizedBox(
@@ -598,7 +598,7 @@ class _AddWarehouseSheetState extends State<_AddWarehouseSheet> {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreenFill,
+                        backgroundColor: cGreen,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
@@ -672,24 +672,24 @@ class _Field extends StatelessWidget {
   @override
   Widget build(BuildContext context) => TextField(
         controller: ctrl,
-        style: TextStyle(fontSize: 14, color: cInk),
+        style: const TextStyle(fontSize: 14, color: cInk),
         decoration: InputDecoration(
           labelText: label,
           hintText: hint,
-          hintStyle: TextStyle(color: cInk3),
+          hintStyle: const TextStyle(color: cInk3),
           prefixIcon: Icon(icon, color: cGreen, size: 20),
           filled: true,
-          fillColor: cSurface,
+          fillColor: Colors.white,
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: cLine)),
+              borderSide: const BorderSide(color: cLine)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: cLine)),
+              borderSide: const BorderSide(color: cLine)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide:
-                  BorderSide(color: cGreen, width: 1.5)),
+                  const BorderSide(color: cGreen, width: 1.5)),
         ),
       );
 }

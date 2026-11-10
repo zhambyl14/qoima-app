@@ -95,7 +95,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       body: Column(children: [
         // ── Header ───────────────────────────────────────────────────
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -158,7 +158,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               QIconTile(
-                                icon: Icon(
+                                icon: const Icon(
                                     Icons.account_balance_wallet_outlined,
                                     color: cGreen,
                                     size: 19),
@@ -191,7 +191,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               QIconTile(
-                                icon: Icon(Icons.inventory_2_outlined,
+                                icon: const Icon(Icons.inventory_2_outlined,
                                     color: cGreen, size: 19),
                                 tone: 'green',
                                 size: 38,
@@ -287,7 +287,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                         ),
                         child: Row(children: [
                           QIconTile(
-                            icon: Icon(Icons.language_outlined,
+                            icon: const Icon(Icons.language_outlined,
                                 color: cGreen, size: 20),
                             tone: 'green',
                           ),
@@ -327,7 +327,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                               ),
                             )
                           else
-                            Icon(Icons.chevron_right_rounded,
+                            const Icon(Icons.chevron_right_rounded,
                                 color: cInk3, size: 20),
                         ]),
                       ),
@@ -361,7 +361,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                         ),
                         child: Row(children: [
                           QIconTile(
-                            icon: Icon(Icons.assignment_return_outlined,
+                            icon: const Icon(Icons.assignment_return_outlined,
                                 color: cGreen, size: 20),
                             tone: 'green',
                           ),
@@ -401,7 +401,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                               ),
                             )
                           else
-                            Icon(Icons.chevron_right_rounded,
+                            const Icon(Icons.chevron_right_rounded,
                                 color: cInk3, size: 20),
                         ]),
                       ),
@@ -432,7 +432,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                         ),
                         child: Row(children: [
                           QIconTile(
-                            icon: Icon(Icons.rule_rounded,
+                            icon: const Icon(Icons.rule_rounded,
                                 color: cGreen, size: 20),
                             tone: 'green',
                           ),
@@ -472,7 +472,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                               ),
                             )
                           else
-                            Icon(Icons.chevron_right_rounded,
+                            const Icon(Icons.chevron_right_rounded,
                                 color: cInk3, size: 20),
                         ]),
                       ),
@@ -625,7 +625,7 @@ class _QMenuItem extends StatelessWidget {
               ),
               const SizedBox(width: 6),
             ],
-            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       );

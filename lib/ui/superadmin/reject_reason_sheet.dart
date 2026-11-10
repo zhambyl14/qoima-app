@@ -75,7 +75,7 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
 
     return Container(
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -95,7 +95,7 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
             ),
             Row(children: [
               QIconTile(
-                icon: Icon(Icons.cancel_outlined, color: cRed, size: 20),
+                icon: const Icon(Icons.cancel_outlined, color: cRed, size: 20),
                 tone: 'red',
               ),
               const SizedBox(width: 12),
@@ -145,7 +145,7 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
                                 child: Container(
                                   width: 10,
                                   height: 10,
-                                  decoration: BoxDecoration(
+                                  decoration: const BoxDecoration(
                                       color: cRed, shape: BoxShape.circle),
                                 ),
                               )
@@ -224,7 +224,7 @@ class _RejectReasonSheetState extends State<_RejectReasonSheet> {
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: cInk2,
-                  side: BorderSide(color: cLine),
+                  side: const BorderSide(color: cLine),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)),
                 ),

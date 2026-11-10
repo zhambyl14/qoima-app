@@ -189,7 +189,7 @@ class _RestockScreenState extends State<RestockScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(tr('Завоз оформлен: +$_total шт. к «${p.name}»',
             'Завоз рәсімделді: «${p.name}» тауарына +$_total дана')),
-        backgroundColor: cGreenFill,
+        backgroundColor: cGreen,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
       ));
@@ -231,7 +231,7 @@ class _RestockScreenState extends State<RestockScreen> {
   // ── 1-қадам: тауарды тізімнен таңдау ───────────────────────────────────────
   Widget _buildPicker() {
     if (_loadingList) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     final list = _filtered;
@@ -247,7 +247,7 @@ class _RestockScreenState extends State<RestockScreen> {
           ),
           child: Row(children: [
             const SizedBox(width: 12),
-            Icon(Icons.search_rounded, color: cInk3, size: 19),
+            const Icon(Icons.search_rounded, color: cInk3, size: 19),
             const SizedBox(width: 8),
             Expanded(
               child: TextField(
@@ -265,7 +265,7 @@ class _RestockScreenState extends State<RestockScreen> {
             ),
             if (_query.isNotEmpty)
               IconButton(
-                icon: Icon(Icons.close_rounded, size: 18, color: cInk3),
+                icon: const Icon(Icons.close_rounded, size: 18, color: cInk3),
                 onPressed: () => setState(() {
                   _searchCtrl.clear();
                   _query = '';
@@ -306,7 +306,7 @@ class _RestockScreenState extends State<RestockScreen> {
   // ── 2-қадам: партияны толтыру (алдыңғысынан көшірілген) ───────────────────
   Widget _buildForm(ProductModel p) {
     if (_loadingBatch) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     final last = _lastBatch;
@@ -321,7 +321,7 @@ class _RestockScreenState extends State<RestockScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
                   onPressed: () => setState(() => _selected = null),
-                  icon: Icon(Icons.swap_horiz_rounded,
+                  icon: const Icon(Icons.swap_horiz_rounded,
                       size: 17, color: cInk3),
                   label: Text(tr('Другой товар', 'Басқа тауар'),
                       style: manrope(13, FontWeight.w700, color: cInk3)),
@@ -428,7 +428,7 @@ class _RestockScreenState extends State<RestockScreen> {
                   border: Border.all(color: cLine, style: BorderStyle.solid),
                 ),
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(Icons.add_rounded, size: 18, color: cGreen),
+                  const Icon(Icons.add_rounded, size: 18, color: cGreen),
                   const SizedBox(width: 6),
                   Text(tr('Добавить размер', 'Өлшем қосу'),
                       style: manrope(13.5, FontWeight.w800, color: cGreen)),
@@ -479,7 +479,7 @@ class _RestockScreenState extends State<RestockScreen> {
                   border: Border.all(color: cLine),
                 ),
                 child: Row(children: [
-                  Icon(Icons.calendar_today_outlined,
+                  const Icon(Icons.calendar_today_outlined,
                       size: 17, color: cInk3),
                   const SizedBox(width: 10),
                   Text(_fmtDate(_dateArrived),
@@ -494,7 +494,7 @@ class _RestockScreenState extends State<RestockScreen> {
       SafeArea(
         child: Container(
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: cSurface,
             border: Border(top: BorderSide(color: cLine)),
           ),
@@ -552,7 +552,7 @@ class _RestockScreenState extends State<RestockScreen> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                  backgroundColor: cGreen, foregroundColor: Colors.white),
               child: Text(tr('Добавить', 'Қосу'))),
         ],
       ),
@@ -567,7 +567,7 @@ class _RestockScreenState extends State<RestockScreen> {
         decoration:
             BoxDecoration(color: cBg, borderRadius: BorderRadius.circular(13)),
         child: Row(children: [
-          Icon(Icons.info_outline_rounded, size: 16, color: cInk3),
+          const Icon(Icons.info_outline_rounded, size: 16, color: cInk3),
           const SizedBox(width: 9),
           Expanded(
             child: Text(text,
@@ -648,9 +648,9 @@ class _ProductRow extends StatelessWidget {
                 ]),
           ),
           if (onTap != null)
-            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           if (selected)
-            Icon(Icons.check_circle_rounded, color: cGreen, size: 20),
+            const Icon(Icons.check_circle_rounded, color: cGreen, size: 20),
         ]),
       ),
     );

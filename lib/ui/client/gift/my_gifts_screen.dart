@@ -98,7 +98,7 @@ class _MyGiftsScreenState extends State<MyGiftsScreen> {
               ? AppErrorView(
                   error: _error, onRetry: () async => setState(_subscribe))
               : !loaded
-                  ? Center(
+                  ? const Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -296,7 +296,7 @@ class _SentCard extends StatelessWidget {
               child: QSoftButton(
                 label: '',
                 height: 46,
-                icon: Icon(Icons.link_rounded, color: cGreen, size: 20),
+                icon: const Icon(Icons.link_rounded, color: cGreen, size: 20),
                 onPressed: () => copyGiftLink(context, o),
               ),
             ),
@@ -306,7 +306,7 @@ class _SentCard extends StatelessWidget {
             label:
                 tr('Запросить возврат у магазина', 'Дүкеннен қайтаруды сұрау'),
             tone: 'amber',
-            icon: Icon(Icons.support_agent_rounded,
+            icon: const Icon(Icons.support_agent_rounded,
                 color: cAmberInk, size: 20),
             onPressed: () => _contactStore(context),
           )

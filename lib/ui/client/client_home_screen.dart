@@ -517,8 +517,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         child: Column(children: [
           // ── Gradient header: greeting + bell + search ───────────────────
           Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: kGrad,
               borderRadius:
                   BorderRadius.vertical(bottom: Radius.circular(kR24)),
@@ -529,9 +528,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                     offset: Offset(0, 8)),
               ],
             ),
-            child: Stack(children: [
-              const QOrnament(),
-              SafeArea(
+            child: SafeArea(
               bottom: false,
               child: Column(children: [
                 Padding(
@@ -565,7 +562,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                       child: Container(
                         height: 46,
                         decoration: BoxDecoration(
-                          color: cSurface,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(kR14),
                           boxShadow: const [
                             BoxShadow(
@@ -576,7 +573,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                         ),
                         child: Row(children: [
                           const SizedBox(width: 12),
-                          Icon(Icons.search_rounded,
+                          const Icon(Icons.search_rounded,
                               color: cInk3, size: 19),
                           const SizedBox(width: 8),
                           Expanded(
@@ -607,7 +604,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                                           _searchCtrl.clear();
                                           setState(() => _searchQuery = '');
                                         },
-                                        child: Icon(Icons.close_rounded,
+                                        child: const Icon(Icons.close_rounded,
                                             color: cInk3, size: 18))
                                     : null,
                               ),
@@ -624,7 +621,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                         width: 46,
                         height: 46,
                         decoration: BoxDecoration(
-                          color: cSurface,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(kR14),
                           boxShadow: const [
                             BoxShadow(
@@ -634,7 +631,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                           ],
                         ),
                         child: Stack(clipBehavior: Clip.none, children: [
-                          Center(
+                          const Center(
                               child: Icon(Icons.tune_rounded,
                                   color: cInk, size: 20)),
                           if (_filters.activeCount > 0)
@@ -644,8 +641,8 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                               child: Container(
                                 width: 16,
                                 height: 16,
-                                decoration: BoxDecoration(
-                                    color: cGreenFill, shape: BoxShape.circle),
+                                decoration: const BoxDecoration(
+                                    color: cGreen, shape: BoxShape.circle),
                                 child: Center(
                                   child: Text('${_filters.activeCount}',
                                       style: manrope(9.5, FontWeight.w800,
@@ -845,7 +842,6 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                 ),
               ]),
             ),
-            ]),
           ),
 
           // ── Body: banner carousel + recommendations grid ────────────────
@@ -965,7 +961,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                                     ),
                                   ],
                                   if (_hasMore)
-                                    SliverToBoxAdapter(
+                                    const SliverToBoxAdapter(
                                       child: Center(
                                         child: Padding(
                                           padding: EdgeInsets.all(16),
@@ -1039,12 +1035,12 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
               children: [
                 ListTile(
-                  leading: Icon(Icons.public_rounded, color: cGreen),
+                  leading: const Icon(Icons.public_rounded, color: cGreen),
                   title: Text(
                       tr('Все города Казахстана', 'Қазақстанның барлық қаласы'),
                       style: manrope(14.5, FontWeight.w600, color: cInk)),
                   trailing: _cityFilter == null
-                      ? Icon(Icons.check_rounded, color: cGreen)
+                      ? const Icon(Icons.check_rounded, color: cGreen)
                       : null,
                   onTap: () => Navigator.pop(ctx, ''),
                 ),
@@ -1064,7 +1060,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
                           tr('${e.value} магазинов', '${e.value} дүкен'),
                           style: manrope(12, FontWeight.w500, color: cInk3)),
                       trailing: _cityFilter == e.key
-                          ? Icon(Icons.check_rounded, color: cGreen)
+                          ? const Icon(Icons.check_rounded, color: cGreen)
                           : null,
                       onTap: () => Navigator.pop(ctx, e.key),
                     )),
@@ -1196,7 +1192,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
@@ -1219,7 +1215,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                 for (var i = 0; i < b.storeAdminUids.length; i++)
                   ListTile(
                     leading:
-                        Icon(Icons.storefront_rounded, color: cGreen),
+                        const Icon(Icons.storefront_rounded, color: cGreen),
                     title: Text(i < b.storeNames.length ? b.storeNames[i] : '',
                         style: manrope(14.5, FontWeight.w600, color: cInk)),
                     onTap: () => Navigator.pop(ctx, b.storeAdminUids[i]),
@@ -1282,14 +1278,12 @@ class _BannerCarouselState extends State<BannerCarousel> {
                 child: Container(
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    // Бренд палитрасы: баннер түсі жасылмен араласпасын деп
-                    // админ таңдаған түстің орнына изумруд градиент.
                     gradient: b.hasImage
                         ? null
-                        : const LinearGradient(
+                        : LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [Color(0xFF0B4A36), Color(0xFF12895D)],
+                            colors: [b.startColor, b.endColor],
                           ),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: kShadowSm,

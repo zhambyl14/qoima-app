@@ -349,13 +349,13 @@ class _RegistryEditScreenState extends State<RegistryEditScreen> {
             const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cGreen, width: 1.5)),
+            borderSide: const BorderSide(color: cGreen, width: 1.5)),
       );
 
   Widget _form() {
@@ -393,7 +393,7 @@ class _RegistryEditScreenState extends State<RegistryEditScreen> {
           child: InputDecorator(
             decoration: _dec(tr('Дата праздника', 'Мереке күні')),
             child: Row(children: [
-              Icon(Icons.event_rounded, size: 18, color: cGreen),
+              const Icon(Icons.event_rounded, size: 18, color: cGreen),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -407,7 +407,7 @@ class _RegistryEditScreenState extends State<RegistryEditScreen> {
                 GestureDetector(
                   onTap: () => setState(() => _date = null),
                   child:
-                      Icon(Icons.close_rounded, size: 18, color: cInk3),
+                      const Icon(Icons.close_rounded, size: 18, color: cInk3),
                 ),
             ]),
           ),
@@ -439,7 +439,7 @@ class _RegistryEditScreenState extends State<RegistryEditScreen> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       QSecLabel(tr('Товары в списке', 'Тізімдегі тауарлар')),
       if (_pubLoading && pub == null)
-        Padding(
+        const Padding(
           padding: EdgeInsets.all(24),
           child: Center(
               child: CircularProgressIndicator(color: cGreen, strokeWidth: 2)),
@@ -464,7 +464,7 @@ class _RegistryEditScreenState extends State<RegistryEditScreen> {
       Builder(
         builder: (ctx) => QSoftButton(
           label: tr('Поделиться ссылкой', 'Сілтемені бөлісу'),
-          icon: Icon(Icons.ios_share_rounded, color: cGreen, size: 18),
+          icon: const Icon(Icons.ios_share_rounded, color: cGreen, size: 18),
           onPressed: () => shareRegistryLink(ctx,
               title: r.title, occasion: r.occasion, token: r.shareToken),
         ),
@@ -501,7 +501,7 @@ class _AddHint extends StatelessWidget {
         borderRadius: BorderRadius.circular(kR16),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(Icons.lightbulb_outline_rounded, color: cGreen, size: 20),
+        const Icon(Icons.lightbulb_outline_rounded, color: cGreen, size: 20),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
@@ -572,7 +572,7 @@ class _ItemRow extends StatelessWidget {
         ),
         IconButton(
           onPressed: onRemove,
-          icon: Icon(Icons.close_rounded, color: cInk3, size: 20),
+          icon: const Icon(Icons.close_rounded, color: cInk3, size: 20),
           tooltip: tr('Убрать', 'Алып тастау'),
         ),
       ]),

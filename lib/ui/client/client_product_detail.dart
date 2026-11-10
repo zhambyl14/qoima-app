@@ -1,4 +1,3 @@
-import '../shared/store_logo.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -328,7 +327,7 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(tr('${_currentProduct.name} добавлен в корзину',
           '${_currentProduct.name} себетке қосылды')),
-      backgroundColor: cGreenFill,
+      backgroundColor: cGreen,
       behavior: SnackBarBehavior.floating,
     ));
     Navigator.pop(context);
@@ -380,7 +379,7 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
     return Scaffold(
       backgroundColor: cBg,
       body: _loading
-          ? Center(child: CircularProgressIndicator(color: cGreen))
+          ? const Center(child: CircularProgressIndicator(color: cGreen))
           : Stack(children: [
               // ── Бәрі бірге скролл болады (сурет + сипаттама) ──────────
               SingleChildScrollView(
@@ -428,12 +427,12 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
                                       width: 32,
                                       height: 32,
                                       decoration: BoxDecoration(
-                                        color: cSurface
+                                        color: Colors.white
                                             .withValues(alpha: 0.92),
                                         shape: BoxShape.circle,
                                         boxShadow: kShadowXs,
                                       ),
-                                      child: Icon(
+                                      child: const Icon(
                                           Icons.zoom_out_map_rounded,
                                           size: 17,
                                           color: cInk2),
@@ -549,11 +548,11 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
 
                           // ── Нұсқалар (түс + айырмашылық белгісі) ─────────
                           if (_variants.length > 1) ...[
-                            QSecLabel(
-                                _variants.any((v) => v.variantNote.isNotEmpty) ||
-                                        _variants.every((v) => v.color.isEmpty)
-                                    ? tr('Варианты', 'Нұсқалары')
-                                    : tr('Цвет', 'Түсі')),
+                            QSecLabel(_variants
+                                        .any((v) => v.variantNote.isNotEmpty) ||
+                                    _variants.every((v) => v.color.isEmpty)
+                                ? tr('Варианты', 'Нұсқалары')
+                                : tr('Цвет', 'Түсі')),
                             Wrap(
                               spacing: 8,
                               runSpacing: 8,
@@ -675,8 +674,7 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
                             // Өлшем кестесі + «сізге 42 сәйкес келеді» (өлшем
                             // сәйкес келмеуінен болатын қайтаруды азайтады).
                             SizeGuideHint(
-                              categoryKey:
-                                  _currentProduct.effectiveCategoryKey,
+                              categoryKey: _currentProduct.effectiveCategoryKey,
                               sizes: allSizes,
                               onPick: (size) =>
                                   setState(() => _selectedSize = size),
@@ -718,15 +716,9 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
                                 color: cGreenTint,
                                 borderRadius: BorderRadius.circular(18),
                               ),
-                              // Логотип + атауы + мекенжайы, оң жақта ӘРҚАШАН
-                              // «Дүкенге» түймесі (бұрын мекенжай болса бұл
-                              // жазу мекенжаймен ауыстырылып, жоғалатын).
                               child: Row(children: [
-                                StoreLogo(
-                                  name: widget.store.storeName,
-                                  logoUrl: widget.store.logoUrl,
-                                  size: 40,
-                                ),
+                                const Icon(Icons.storefront_outlined,
+                                    color: cGreenDeep, size: 22),
                                 const SizedBox(width: 11),
                                 Expanded(
                                   child: Column(
@@ -739,27 +731,24 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
                                             style: manrope(
                                                 13.5, FontWeight.w700,
                                                 color: cGreenDeep)),
+                                        // Мекенжай — қосымша жол; «Дүкенге»
+                                        // жазуын енді ауыстырмайды.
                                         if (widget.store.address.isNotEmpty)
                                           Text(widget.store.address,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: manrope(
                                                   12, FontWeight.w500,
-                                                  color: cInk2)),
+                                                  color: cGreenDeep.withValues(
+                                                      alpha: 0.8))),
                                       ]),
                                 ),
                                 const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 12, vertical: 8),
-                                  decoration: BoxDecoration(
-                                    color: cCta,
-                                    borderRadius: BorderRadius.circular(kR12),
-                                  ),
-                                  child: Text(tr('В магазин', 'Дүкенге'),
-                                      style: manrope(12.5, FontWeight.w700,
-                                          color: Colors.white)),
-                                ),
+                                Text(tr('В магазин', 'Дүкенге'),
+                                    style: manrope(12.5, FontWeight.w700,
+                                        color: cGreenDeep)),
+                                const Icon(Icons.chevron_right_rounded,
+                                    color: cGreenDeep, size: 18),
                               ]),
                             ),
                           ),
@@ -861,93 +850,82 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
       bottomNavigationBar: (avail.isEmpty || widget.previewMode)
           ? null
           // Түс SafeArea-ның СЫРТЫНДА: жүйелік навбардың астына дейін жетеді
-          // (бұрын төменгі шетте ескі фон жолағы көрінетін). Бұрыштары тік —
-          // дөңгелек бұрыштың артынан экран фоны көрінбеуі үшін.
+          // (бұрын төменгі шетте экран фоны жолақ болып көрінетін).
           : Container(
-              decoration: BoxDecoration(
-                color: QTheme.isV2 ? cPanel : cSurface,
-                border: QTheme.isV2
-                    ? null
-                    : Border(top: BorderSide(color: cLine)),
+              decoration: const BoxDecoration(
+                color: cSurface,
+                border: Border(top: BorderSide(color: cLine)),
+                // Тауар суреті жолақтың астынан «жүзіп» өтпей, жолақ
+                // мазмұннан айқын бөлінуі үшін жеңіл жоғарғы көлеңке.
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.06),
+                      color: Color(0x0F0B1512),
                       blurRadius: 18,
-                      offset: const Offset(0, -6)),
+                      offset: Offset(0, -6)),
                 ],
               ),
               child: SafeArea(
                 top: false,
                 child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-                child: Row(children: [
-                  // Cart icon button
-                  GestureDetector(
-                    onTap: _addToCart,
-                    child: Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        color: QTheme.isV2
-                            ? Colors.white.withValues(alpha: 0.12)
-                            : cGreenTint,
-                        borderRadius: BorderRadius.circular(kR16),
-                        border: Border.all(
-                            color: QTheme.isV2
-                                ? Colors.white.withValues(alpha: 0.2)
-                                : cGreenTint2),
+                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                  child: Row(children: [
+                    // Cart icon button
+                    GestureDetector(
+                      onTap: _addToCart,
+                      child: Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: cGreenTint,
+                          borderRadius: BorderRadius.circular(kR16),
+                          border: Border.all(color: cGreenTint2),
+                        ),
+                        child: const Icon(Icons.shopping_cart_outlined,
+                            color: cGreenDeep, size: 22),
                       ),
-                      child: Icon(Icons.shopping_cart_outlined,
-                          color: QTheme.isV2
-                              ? const Color(0xFF7FE0B0)
-                              : cGreenDeep,
-                          size: 22),
                     ),
-                  ),
-                  // Сыйлау — өлшем таңдалмаса да жұмыс істейді (алушы өзі
-                  // таңдайды); суперадмин өшірсе жасырылады.
-                  ListenableBuilder(
-                    listenable: FeatureFlags.instance,
-                    builder: (_, __) =>
-                        FeatureFlags.instance.isOn(FeatureFlags.giftLinks)
-                            ? Padding(
-                                padding: const EdgeInsets.only(left: 9),
-                                child: GestureDetector(
-                                  onTap: () => showGiftSheet(context,
-                                      product: _currentProduct,
-                                      store: widget.store),
-                                  child: Container(
-                                    width: 52,
-                                    height: 52,
-                                    decoration: BoxDecoration(
-                                      color: cAmberTint,
-                                      borderRadius: BorderRadius.circular(kR16),
-                                      border: Border.all(
-                                          color: const Color(0xFFF8E3B8)),
-                                    ),
-                                    child: Icon(
-                                        Icons.card_giftcard_rounded,
-                                        color: cAmberInk,
-                                        size: 22),
+                    // Сыйлау — өлшем таңдалмаса да жұмыс істейді (алушы өзі
+                    // таңдайды); суперадмин өшірсе жасырылады.
+                    ListenableBuilder(
+                      listenable: FeatureFlags.instance,
+                      builder: (_, __) => FeatureFlags.instance
+                              .isOn(FeatureFlags.giftLinks)
+                          ? Padding(
+                              padding: const EdgeInsets.only(left: 9),
+                              child: GestureDetector(
+                                onTap: () => showGiftSheet(context,
+                                    product: _currentProduct,
+                                    store: widget.store),
+                                child: Container(
+                                  width: 52,
+                                  height: 52,
+                                  decoration: BoxDecoration(
+                                    color: cAmberTint,
+                                    borderRadius: BorderRadius.circular(kR16),
+                                    border: Border.all(
+                                        color: const Color(0xFFF8E3B8)),
                                   ),
+                                  child: const Icon(Icons.card_giftcard_rounded,
+                                      color: cAmberInk, size: 22),
                                 ),
-                              )
-                            : const SizedBox.shrink(),
-                  ),
-                  const SizedBox(width: 11),
-                  // Buy button
-                  Expanded(
-                    child: QPrimaryButton(
-                      label: _price > 0
-                          ? tr('Купить · ${money(_price)}',
-                              'Сатып алу · ${money(_price)}')
-                          : tr('В корзину', 'Себетке'),
-                      onPressed: _buyNow,
-                      height: 52,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
                     ),
-                  ),
-                ]),
-              ),
+                    const SizedBox(width: 11),
+                    // Buy button
+                    Expanded(
+                      child: QPrimaryButton(
+                        label: _price > 0
+                            ? tr('Купить · ${money(_price)}',
+                                'Сатып алу · ${money(_price)}')
+                            : tr('В корзину', 'Себетке'),
+                        onPressed: _buyNow,
+                        height: 52,
+                      ),
+                    ),
+                  ]),
+                ),
               ),
             ),
     );
@@ -957,7 +935,7 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
         height: 180,
         margin: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: [cGreenTint, Color(0xFFCCF0DF)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -973,12 +951,12 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
 
 class _RoundBtn extends StatelessWidget {
   final IconData icon;
-  final Color? iconColor;
+  final Color iconColor;
   final VoidCallback onTap;
   const _RoundBtn(
       {super.key,
       required this.icon,
-      this.iconColor,
+      this.iconColor = cInk,
       required this.onTap});
 
   @override
@@ -988,11 +966,11 @@ class _RoundBtn extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: cSurface.withValues(alpha: 0.92),
+            color: Colors.white.withValues(alpha: 0.92),
             shape: BoxShape.circle,
             boxShadow: kShadowXs,
           ),
-          child: Icon(icon, color: iconColor ?? cInk, size: 20),
+          child: Icon(icon, color: iconColor, size: 20),
         ),
       );
 }
@@ -1129,36 +1107,42 @@ class ProductSpecSection extends StatelessWidget {
               for (int i = 0; i < rows.length; i++) ...[
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 11),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    SizedBox(
-                      width: 96,
-                      child: Text(rows[i].label,
-                          style: manrope(13, FontWeight.w500, color: cInk3)),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(rows[i].value,
-                          style: manrope(13.5, FontWeight.w700, color: cInk)),
-                    ),
-                    if (rows[i].copyable)
-                      GestureDetector(
-                        onTap: () {
-                          Clipboard.setData(ClipboardData(text: rows[i].value));
-                          HapticFeedback.selectionClick();
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text(
-                                tr('Артикул скопирован', 'Артикул көшірілді')),
-                            behavior: SnackBarBehavior.floating,
-                            backgroundColor: cGreenFill,
-                          ));
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.only(left: 6),
-                          child:
-                              Icon(Icons.copy_rounded, size: 16, color: cInk3),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 96,
+                          child: Text(rows[i].label,
+                              style:
+                                  manrope(13, FontWeight.w500, color: cInk3)),
                         ),
-                      ),
-                  ]),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(rows[i].value,
+                              style:
+                                  manrope(13.5, FontWeight.w700, color: cInk)),
+                        ),
+                        if (rows[i].copyable)
+                          GestureDetector(
+                            onTap: () {
+                              Clipboard.setData(
+                                  ClipboardData(text: rows[i].value));
+                              HapticFeedback.selectionClick();
+                              ScaffoldMessenger.of(context)
+                                  .showSnackBar(SnackBar(
+                                content: Text(tr(
+                                    'Артикул скопирован', 'Артикул көшірілді')),
+                                behavior: SnackBarBehavior.floating,
+                                backgroundColor: cGreen,
+                              ));
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.only(left: 6),
+                              child: Icon(Icons.copy_rounded,
+                                  size: 16, color: cInk3),
+                            ),
+                          ),
+                      ]),
                 ),
                 if (i < rows.length - 1) Container(height: 1, color: cLine),
               ],

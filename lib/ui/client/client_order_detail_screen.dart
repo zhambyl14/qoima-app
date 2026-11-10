@@ -433,7 +433,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
           if (o.receiptNumber.isNotEmpty) ...[
             const SizedBox(height: 10),
             Row(children: [
-              Icon(Icons.receipt_long_outlined, size: 15, color: cBlue),
+              const Icon(Icons.receipt_long_outlined, size: 15, color: cBlue),
               const SizedBox(width: 6),
               Text(
                   '${tr('Чек', 'Чек')} №${o.receiptNumber.replaceAll('#', '')}',
@@ -552,7 +552,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.card_giftcard_rounded, color: cAmberInk, size: 20),
+            const Icon(Icons.card_giftcard_rounded, color: cAmberInk, size: 20),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -608,7 +608,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
                 child: QSoftButton(
                   label: '',
                   height: 44,
-                  icon: Icon(Icons.link_rounded, color: cGreen, size: 20),
+                  icon: const Icon(Icons.link_rounded, color: cGreen, size: 20),
                   onPressed: () => copyGiftLink(context, o),
                 ),
               ),
@@ -777,7 +777,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
               if (_warehouseNote != null && _warehouseNote!.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(Icons.tips_and_updates_outlined,
+                  const Icon(Icons.tips_and_updates_outlined,
                       color: cGreenDeep, size: 16),
                   const SizedBox(width: 8),
                   Expanded(
@@ -806,7 +806,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
         padding: const EdgeInsets.only(bottom: 12),
         child: _card(
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.local_shipping_outlined, size: 18, color: cInk2),
+            const Icon(Icons.local_shipping_outlined, size: 18, color: cInk2),
             const SizedBox(width: 9),
             Expanded(
               child: Column(
@@ -838,7 +838,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
             border: Border.all(color: cRed.withValues(alpha: 0.2)),
           ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.error_outline, color: cRed, size: 16),
+            const Icon(Icons.error_outline, color: cRed, size: 16),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -897,7 +897,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
           child: ElevatedButton.icon(
             onPressed: _reordering ? null : () => _reorder(goToCart: true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreenFill,
+              backgroundColor: cGreen,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
@@ -918,7 +918,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
         QSoftButton(
           label: tr('В корзину', 'Себетке салу'),
           height: 46,
-          icon: Icon(Icons.add_shopping_cart_rounded,
+          icon: const Icon(Icons.add_shopping_cart_rounded,
               size: 18, color: cGreenDeep),
           onPressed: _reordering ? null : () => _reorder(goToCart: false),
         ),
@@ -953,7 +953,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
           child: _returnStatus == ReturnStatus.refunded
               ? QPill(tr('Возвращён', 'Қайтарылды'),
                   tone: 'green',
-                  icon: Icon(Icons.check_circle_outline_rounded,
+                  icon: const Icon(Icons.check_circle_outline_rounded,
                       size: 12, color: cGreenDeep))
               : QPill(tr('Возврат в обработке', 'Қайтару өңдеуде'),
                   tone: 'amber',
@@ -983,7 +983,7 @@ class _ClientOrderDetailScreenState extends State<ClientOrderDetailScreen> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(13)),
               ),
-              icon: Icon(Icons.assignment_return_outlined,
+              icon: const Icon(Icons.assignment_return_outlined,
                   size: 17, color: cGreen),
               label: Text(tr('Оформить возврат', 'Қайтару жасау'),
                   style: manrope(13.5, FontWeight.w700, color: cGreen)),
@@ -1053,7 +1053,7 @@ class _PickupRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
             decoration: BoxDecoration(
-              color: cGreenFill,
+              color: cGreen,
               borderRadius: BorderRadius.circular(9),
             ),
             child: Row(mainAxisSize: MainAxisSize.min, children: [

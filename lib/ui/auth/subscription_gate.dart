@@ -125,9 +125,9 @@ class _SubscriptionExpiryNoticeState extends State<SubscriptionExpiryNotice> {
                 child: Container(
                   width: 30,
                   height: 30,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       color: cLine2, shape: BoxShape.circle),
-                  child: Icon(Icons.close_rounded,
+                  child: const Icon(Icons.close_rounded,
                       size: 17, color: cInk2),
                 ),
               ),
@@ -139,7 +139,7 @@ class _SubscriptionExpiryNoticeState extends State<SubscriptionExpiryNotice> {
                 color: cAmber.withValues(alpha: 0.14),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.hourglass_bottom_rounded,
+              child: const Icon(Icons.hourglass_bottom_rounded,
                   color: cAmber, size: 32),
             ),
             const SizedBox(height: 14),

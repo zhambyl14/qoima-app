@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../data/models/warehouse_model.dart';
 import '../../../data/services/firestore_service.dart';
 import '../../../theme/qoima_design.dart';
@@ -34,7 +34,7 @@ class _SellersScreenState extends State<SellersScreen>
         // ── Header ──────────────────────────────────────────────────────
         SliverToBoxAdapter(
             child: Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
               bottom: false,
               child: Padding(
@@ -148,7 +148,7 @@ class _ActiveTab extends StatelessWidget {
       stream: service.watchActiveSellers(),
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(
+          return const Center(
               child: CircularProgressIndicator(color: cGreen));
         }
         final sellers = snap.data ?? [];
@@ -233,23 +233,23 @@ class _ActiveSellerCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-                color: cGreenFill.withValues(alpha: 0.1),
+                color: cGreen.withValues(alpha: 0.1),
                 shape: BoxShape.circle),
             child: Center(
                 child: Text(initials.isEmpty ? '?' : initials,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
                         color: cGreen)))),
         title: Text(name,
-            style: TextStyle(
+            style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: cInk)),
         subtitle:
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(email,
-              style: TextStyle(color: cInk3, fontSize: 12)),
+              style: const TextStyle(color: cInk3, fontSize: 12)),
           StreamBuilder<List<WarehouseModel>>(
             stream: service.watchWarehouses(),
             builder: (_, snap) {
@@ -261,18 +261,18 @@ class _ActiveSellerCard extends StatelessWidget {
                   hint: Text(tr('Выберите склад', 'Қойма таңдаңыз'),
                       style: TextStyle(fontSize: 12, color: cInk3)),
                   isDense: true,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 12,
                       color: cInk,
                       fontWeight: FontWeight.w500),
-                  icon: Icon(Icons.arrow_drop_down,
+                  icon: const Icon(Icons.arrow_drop_down,
                       size: 18, color: cInk3),
                   items: warehouses
                       .map((wh) => DropdownMenuItem(
                             value: wh.id,
                             child:
                                 Row(mainAxisSize: MainAxisSize.min, children: [
-                              Icon(Icons.warehouse_outlined,
+                              const Icon(Icons.warehouse_outlined,
                                   size: 12, color: cGreen),
                               const SizedBox(width: 4),
                               Text(wh.name,
@@ -290,7 +290,7 @@ class _ActiveSellerCard extends StatelessWidget {
           ),
         ]),
         trailing: PopupMenuButton<String>(
-          icon: Icon(Icons.more_vert, color: cInk3, size: 20),
+          icon: const Icon(Icons.more_vert, color: cInk3, size: 20),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           onSelected: (val) async {
@@ -370,7 +370,7 @@ class _LeaveRequestBanner extends StatelessWidget {
                 ElevatedButton(
                     onPressed: () => Navigator.pop(context, true),
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                        backgroundColor: cGreen, foregroundColor: Colors.white),
                     child: Text(tr('Одобрить', 'Мақұлдау'))),
               ],
             ));
@@ -410,7 +410,7 @@ class _LeaveRequestBanner extends StatelessWidget {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
-                    color: cGreenFill, borderRadius: BorderRadius.circular(8)),
+                    color: cGreen, borderRadius: BorderRadius.circular(8)),
                 child: Text(tr('Одобрить', 'Мақұлдау'),
                     style: const TextStyle(
                         color: Colors.white,
@@ -427,11 +427,11 @@ class _LeaveRequestBanner extends StatelessWidget {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: BoxDecoration(
-                    color: cSurface,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: cLine)),
                 child: Text(tr('Отклонить', 'Бас тарту'),
-                    style: TextStyle(
+                    style: const TextStyle(
                         color: cInk2,
                         fontSize: 12,
                         fontWeight: FontWeight.w700)),
@@ -463,7 +463,7 @@ class _WarehousePicker extends StatelessWidget {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                    color: cLine,
+                    color: Colors.grey.shade300,
                     borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 16),
         Text(tr('Назначить склад', 'Қойма тағайындау'),
@@ -479,7 +479,7 @@ class _WarehousePicker extends StatelessWidget {
                       : cInk3),
               title: Text(wh.name),
               trailing: wh.id == currentId
-                  ? Icon(Icons.check_rounded, color: cGreen)
+                  ? const Icon(Icons.check_rounded, color: cGreen)
                   : null,
               onTap: () => onSelect(wh),
             )),
@@ -499,7 +499,7 @@ class _PendingTab extends StatelessWidget {
       stream: service.watchPendingRequests(),
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(
+          return const Center(
               child: CircularProgressIndicator(color: cGreen));
         }
         final requests = snap.data ?? [];
@@ -593,12 +593,12 @@ class _PendingCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                 Text(name,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                         color: cInk)),
                 Text(email,
-                    style: TextStyle(
+                    style: const TextStyle(
                         color: cInk3, fontSize: 12)),
               ])),
           const SizedBox(width: 8),
@@ -634,7 +634,7 @@ class _PendingCard extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                    color: cGreenFill,
+                    color: cGreen,
                     borderRadius: BorderRadius.circular(8)),
                 child: Text(tr('Принять', 'Қабылдау'),
                     style: TextStyle(

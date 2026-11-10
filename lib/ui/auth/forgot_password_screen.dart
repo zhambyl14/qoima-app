@@ -93,7 +93,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     color: cGreenTint,
                     borderRadius: BorderRadius.circular(24),
                   ),
-                  child: Icon(Icons.lock_reset_rounded,
+                  child: const Icon(Icons.lock_reset_rounded,
                       color: cGreen, size: 38),
                 ),
                 const SizedBox(height: 20),
@@ -150,7 +150,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       border: Border.all(color: cRed.withValues(alpha: 0.3)),
                     ),
                     child: Row(children: [
-                      Icon(Icons.error_outline, color: cRed, size: 18),
+                      const Icon(Icons.error_outline, color: cRed, size: 18),
                       const SizedBox(width: 8),
                       Expanded(
                           child: Text(_error!,
@@ -190,7 +190,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
       child: Row(children: [
         const SizedBox(width: 14),
-        Icon(Icons.lock_outline_rounded, color: cInk3, size: 19),
+        const Icon(Icons.lock_outline_rounded, color: cInk3, size: 19),
         const SizedBox(width: 10),
         Expanded(
           child: TextField(

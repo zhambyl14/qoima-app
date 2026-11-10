@@ -175,7 +175,7 @@ class _CourierProfileScreenState extends State<CourierProfileScreen> {
         ),
         Expanded(
           child: _loading
-              ? Center(
+              ? const Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _error != null
@@ -247,7 +247,7 @@ class _CourierProfileScreenState extends State<CourierProfileScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           QIconTile(
-            icon: Icon(Icons.delivery_dining_rounded,
+            icon: const Icon(Icons.delivery_dining_rounded,
                 color: cGreen, size: 22),
             tone: 'green',
             size: 46,
@@ -319,7 +319,7 @@ class _PendingCard extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.hourglass_top_rounded, color: cAmber, size: 18),
+            const Icon(Icons.hourglass_top_rounded, color: cAmber, size: 18),
             const SizedBox(width: 8),
             Expanded(
               child: Text(tr('Запрос на рассмотрении', 'Сұраныс қаралуда'),

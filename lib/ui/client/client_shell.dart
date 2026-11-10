@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/lang.dart';
 import '../../theme/qoima_design.dart';
-import '../../theme/qoima_icons.dart';
 import '../../data/models/cart_item_model.dart';
 import '../../data/services/local_notification_service.dart';
 import '../../data/services/registry_service.dart';
@@ -245,14 +244,10 @@ class ClientShellState extends State<ClientShell> {
       });
 
   static const List<_TabDef> _tabs = [
-    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Басты',
-        kind: QIconKind.yurt),
-    _TabDef(Icons.grid_view_outlined, Icons.grid_view_rounded, 'Каталог',
-        kind: QIconKind.shanyrak),
-    _TabDef(Icons.shopping_bag_outlined, Icons.shopping_bag_rounded, 'Себет',
-        kind: QIconKind.qorzhyn),
-    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль',
-        kind: QIconKind.tumar),
+    _TabDef(Icons.home_outlined, Icons.home_rounded, 'Басты'),
+    _TabDef(Icons.grid_view_outlined, Icons.grid_view_rounded, 'Каталог'),
+    _TabDef(Icons.shopping_bag_outlined, Icons.shopping_bag_rounded, 'Себет'),
+    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль'),
   ];
 
   // Себет белгісі (badge) тұратын таб индексі.
@@ -285,8 +280,8 @@ class ClientShellState extends State<ClientShell> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: cSurface.withValues(alpha: 0.92),
-              border: Border(top: BorderSide(color: cLine, width: 1)),
+              color: Colors.white.withValues(alpha: 0.92),
+              border: const Border(top: BorderSide(color: cLine, width: 1)),
             ),
             // Edge-to-edge (Android 15+) режимде bottomPad жүйелік навбардың
             // өз биіктігін береді — оған тұрақты 26 қоспаймыз, әйтпесе екі
@@ -312,14 +307,11 @@ class ClientShellState extends State<ClientShell> {
                             child: Stack(
                               clipBehavior: Clip.none,
                               children: [
-                                QNavIcon(
+                                Icon(
                                   // Профиль табы: таңдаулыға қосу анимациясы
                                   // осы иконканың орнына қарай ұшады.
                                   key: i == 3 ? FavoriteFlyTarget.key : null,
-                                  kind: _tabs[i].kind,
-                                  fallback: _tabs[i].icon,
-                                  fallbackActive: _tabs[i].activeIcon,
-                                  active: active,
+                                  active ? _tabs[i].activeIcon : _tabs[i].icon,
                                   color: active ? cGreen : cInk3,
                                   size: 24,
                                 ),
@@ -330,7 +322,7 @@ class ClientShellState extends State<ClientShell> {
                                     child: Container(
                                       width: 14,
                                       height: 14,
-                                      decoration: BoxDecoration(
+                                      decoration: const BoxDecoration(
                                           color: cRed, shape: BoxShape.circle),
                                       child: Center(
                                         child: Text(
@@ -373,7 +365,6 @@ class ClientShellState extends State<ClientShell> {
 
 class _TabDef {
   final IconData icon, activeIcon;
-  final QIconKind kind;
   final String label;
-  const _TabDef(this.icon, this.activeIcon, this.label, {required this.kind});
+  const _TabDef(this.icon, this.activeIcon, this.label);
 }

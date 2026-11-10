@@ -9,313 +9,38 @@ import 'package:google_fonts/google_fonts.dart';
 // Мұндағы бір токенді өзгерту — барлық экранға бірдей әсер етеді.
 // ═════════════════════════════════════════════════════════════════════════════
 
-// ── Палитра ───────────────────────────────────────────────────────────────────
-// Түстер ЕНДІ const ЕМЕС: дизайн нұсқасы (ескі/жаңа) мен түнгі режим қосымша
-// жұмыс істеп тұрғанда ауысады. Токен атаулары бұрынғыдай (cGreen, cInk, ...),
-// бірақ олар ағымдағы [QTheme.p] палитрасынан оқитын геттерлер. Ауысқанда
-// QoimaApp бүкіл ағашты қайта құрады (MaterialApp key), сондықтан әр виджет
-// жаңа түсті алады.
-//
-// МАҢЫЗДЫ: жаңа экран жазғанда фонға `Colors.white` емес `cSurface`,
-// мәтінге `Colors.black` емес `cInk` қолданыңыз — әйтпесе түнгі режимде
-// ақ карточка/көрінбейтін мәтін шығады. test/palette_contrast_test.dart әр
-// палитрадағы мәтін/фон жұбының контрастын тексереді.
+// ── Color palette ─────────────────────────────────────────────────────────────
+// Брендтік жасыл (лого/иконка #156945 отбасы) — зәйтүн емес, таза изумруд.
+const cGreen = Color(0xFF00A862); // негізгі бренд түсі (мәтін/иконка/акцент)
+const cGreenDeep = Color(0xFF00713F); // қанық — жасыл фондағы мәтін үшін
+const cGreenBright =
+    Color(0xFF16D888); // жарқын акцент (нүкте, glow, highlight)
+const cGreenTint = Color(0xFFE9FBF2); // ашық төсеніш (бұрын E4F7EE — жарқыраты)
+const cGreenTint2 = Color(0xFFD3F4E3); // тереңірек төсеніш / жиек
 
-/// Дизайн нұсқасы — superadmin таңдайды (app_features.design_v2).
-enum QDesign { classic, emerald }
+// Нейтралдар. cInk2/cInk3 әдейі қоюлатылды — 12-13px қосалқы мәтін
+// ақ фонда оқылатын болуы үшін (ескі cInk3 контрасты 2.6:1 ғана еді).
+const cInk = Color(0xFF0B1512); // басты мәтін
+const cInk2 = Color(0xFF4A5F57); // қосалқы мәтін (≈6.8:1 — AA)
+const cInk3 = Color(0xFF7C8F87); // үшінші дәреже: белгі, иконка, hint (≈3.4:1)
+const cLine = Color(0xFFE9EFEC); // жиек
+const cLine2 = Color(0xFFF3F7F5); // ең жеңіл төсеніш
+const cBg = Color(0xFFF4F7F6); // экран фоны (бұрынғыдан жарық әрі тазарақ)
+const cSurface = Color(0xFFFFFFFF);
 
-class QPalette {
-  final bool isDark;
-
-  /// Жаңа бағыттың белгілері (алтын өрнек, қою төменгі панель т.б.).
-  final bool v2;
-  final Color green, greenDeep, greenBright, greenTint, greenTint2, gold;
-
-  /// Қою панель (хедер, төменгі әрекет жолағы) — екі режимде де қою,
-  /// үстіндегі мәтін [onPanel] (ақ).
-  final Color panel, onPanel;
-
-  /// Басты әрекет түймесінің негізгі түсі (үстінде ақ мәтін).
-  final Color cta;
-
-  /// Үстінде АҚ мәтін тұратын жасыл/қою толтыру — түнгі режимде де қою
-  /// болып қалады (cGreen/cInk түнде ашық түске айналады).
-  final Color greenFill, inkFill;
-  final Color ink, ink2, ink3, line, line2, bg, surface;
-  final Color amber, amberTint, amberInk;
-  final Color red, redTint, redInk;
-  final Color blue, blueTint, blueInk;
-  final Color purple, purpleTint, purpleInk;
-  final List<Color> grad;
-  final List<double> gradStops;
-  final List<Color> gradBtn, gradCta;
-
-  /// Көлеңке реңі (түнгі режимде қарарақ).
-  final Color shadow;
-
-  const QPalette({
-    required this.isDark,
-    required this.v2,
-    required this.green,
-    required this.greenDeep,
-    required this.greenBright,
-    required this.greenTint,
-    required this.greenTint2,
-    required this.gold,
-    required this.panel,
-    required this.onPanel,
-    required this.cta,
-    required this.greenFill,
-    required this.inkFill,
-    required this.ink,
-    required this.ink2,
-    required this.ink3,
-    required this.line,
-    required this.line2,
-    required this.bg,
-    required this.surface,
-    required this.amber,
-    required this.amberTint,
-    required this.amberInk,
-    required this.red,
-    required this.redTint,
-    required this.redInk,
-    required this.blue,
-    required this.blueTint,
-    required this.blueInk,
-    required this.purple,
-    required this.purpleTint,
-    required this.purpleInk,
-    required this.grad,
-    required this.gradStops,
-    required this.gradBtn,
-    required this.gradCta,
-    required this.shadow,
-  });
-
-  // ── Ескі дизайн (1.0) — өзгеріссіз, кері қайту үшін ──────────────────────
-  static const classic = QPalette(
-    isDark: false,
-    v2: false,
-    green: Color(0xFF00A862),
-    greenDeep: Color(0xFF00713F),
-    greenBright: Color(0xFF16D888),
-    greenTint: Color(0xFFE9FBF2),
-    greenTint2: Color(0xFFD3F4E3),
-    gold: Color(0xFFE7B66B),
-    panel: Color(0xFF00713F),
-    onPanel: Color(0xFFFFFFFF),
-    cta: Color(0xFF00814B),
-    greenFill: Color(0xFF00A862),
-    inkFill: Color(0xFF0B1512),
-    ink: Color(0xFF0B1512),
-    ink2: Color(0xFF4A5F57),
-    ink3: Color(0xFF7C8F87),
-    line: Color(0xFFE9EFEC),
-    line2: Color(0xFFF3F7F5),
-    bg: Color(0xFFF4F7F6),
-    surface: Color(0xFFFFFFFF),
-    amber: Color(0xFFFFA51F),
-    amberTint: Color(0xFFFFF4DE),
-    amberInk: Color(0xFF8F6103),
-    red: Color(0xFFF23B4F),
-    redTint: Color(0xFFFFEBEE),
-    redInk: Color(0xFFC01B31),
-    blue: Color(0xFF2F7DF6),
-    blueTint: Color(0xFFE8F1FF),
-    blueInk: Color(0xFF1558CE),
-    purple: Color(0xFF7C5CFC),
-    purpleTint: Color(0xFFEFEAFF),
-    purpleInk: Color(0xFF5638D6),
-    // Оң жақ шеті #16CC80 еді — ақ мәтін контрасты 2.0 (оқылмайтын).
-    grad: [Color(0xFF00693C), Color(0xFF00A862), Color(0xFF0FA868)],
-    gradStops: [0.0, 0.52, 1.0],
-    gradBtn: [Color(0xFF00B96A), Color(0xFF00814B)],
-    gradCta: [Color(0xFF00B96A), Color(0xFF00814B)],
-    shadow: Color(0xFF0B1512),
-  );
-
-  // ── Жаңа дизайн (2.0): изумруд + алтын өрнек ─────────────────────────────
-  static const emerald = QPalette(
-    isDark: false,
-    v2: true,
-    green: Color(0xFF0F7A52),
-    greenDeep: Color(0xFF08382A),
-    greenBright: Color(0xFF1FA672),
-    greenTint: Color(0xFFE3F3E9),
-    greenTint2: Color(0xFFCBE8D6),
-    gold: Color(0xFFE7B66B),
-    panel: Color(0xFF08382A),
-    onPanel: Color(0xFFFFFFFF),
-    cta: Color(0xFF128357),
-    greenFill: Color(0xFF0F7A52),
-    inkFill: Color(0xFF0B1512),
-    ink: Color(0xFF0B1512),
-    ink2: Color(0xFF45594F),
-    ink3: Color(0xFF6E8279),
-    line: Color(0xFFD5E8DC),
-    line2: Color(0xFFEAF4EE),
-    bg: Color(0xFFEDF6F0),
-    surface: Color(0xFFFFFFFF),
-    amber: Color(0xFFFFA51F),
-    amberTint: Color(0xFFFFF4DE),
-    amberInk: Color(0xFF8A5C00),
-    red: Color(0xFFF23B4F),
-    redTint: Color(0xFFFFEBEE),
-    redInk: Color(0xFFBA1830),
-    blue: Color(0xFF2F7DF6),
-    blueTint: Color(0xFFE8F1FF),
-    blueInk: Color(0xFF1553C4),
-    purple: Color(0xFF7C5CFC),
-    purpleTint: Color(0xFFEFEAFF),
-    purpleInk: Color(0xFF5435D0),
-    grad: [Color(0xFF062B20), Color(0xFF0A4631), Color(0xFF0F6A49)],
-    gradStops: [0.0, 0.55, 1.0],
-    gradBtn: [Color(0xFF12895D), Color(0xFF08382A)],
-    gradCta: [Color(0xFF1FA672), Color(0xFF0F7A50)],
-    shadow: Color(0xFF08382A),
-  );
-
-  // ── Түнгі режим (жаңа дизайн негізінде) ─────────────────────────────────
-  static const emeraldNight = QPalette(
-    isDark: true,
-    v2: true,
-    green: Color(0xFF3CCB93),
-    greenDeep: Color(0xFFA6EBC8),
-    greenBright: Color(0xFF3CCB93),
-    greenTint: Color(0xFF15362A),
-    greenTint2: Color(0xFF1E4636),
-    gold: Color(0xFFE7B66B),
-    panel: Color(0xFF0E3326),
-    onPanel: Color(0xFFFFFFFF),
-    cta: Color(0xFF128357),
-    greenFill: Color(0xFF128357),
-    inkFill: Color(0xFF2A3F37),
-    ink: Color(0xFFE8F2EC),
-    ink2: Color(0xFFB1C6BB),
-    ink3: Color(0xFF8AA196),
-    line: Color(0xFF243A32),
-    line2: Color(0xFF182B24),
-    bg: Color(0xFF0A1613),
-    surface: Color(0xFF13231E),
-    amber: Color(0xFFFFB13D),
-    amberTint: Color(0xFF3A2C10),
-    amberInk: Color(0xFFF5C979),
-    red: Color(0xFFFF5A6B),
-    redTint: Color(0xFF3D161B),
-    redInk: Color(0xFFFF9AA5),
-    blue: Color(0xFF5B9BFF),
-    blueTint: Color(0xFF14284A),
-    blueInk: Color(0xFF9CC0FF),
-    purple: Color(0xFF9B82FF),
-    purpleTint: Color(0xFF2A2150),
-    purpleInk: Color(0xFFC3B3FF),
-    grad: [Color(0xFF05211A), Color(0xFF0A3A2A), Color(0xFF0E5A3F)],
-    gradStops: [0.0, 0.55, 1.0],
-    gradBtn: [Color(0xFF12895D), Color(0xFF0B4A36)],
-    gradCta: [Color(0xFF1FA672), Color(0xFF0F7A50)],
-    shadow: Color(0xFF000000),
-  );
-
-  // ── Түнгі режим (ескі дизайн негізінде) ─────────────────────────────────
-  static const classicNight = QPalette(
-    isDark: true,
-    v2: false,
-    green: Color(0xFF2ED18A),
-    greenDeep: Color(0xFF9DEBC4),
-    greenBright: Color(0xFF16D888),
-    greenTint: Color(0xFF123A28),
-    greenTint2: Color(0xFF1A4A34),
-    gold: Color(0xFFE7B66B),
-    panel: Color(0xFF00512D),
-    onPanel: Color(0xFFFFFFFF),
-    cta: Color(0xFF00814B),
-    greenFill: Color(0xFF00814B),
-    inkFill: Color(0xFF2A3F37),
-    ink: Color(0xFFE9F1ED),
-    ink2: Color(0xFFB2C4BB),
-    ink3: Color(0xFF8C9F96),
-    line: Color(0xFF26372F),
-    line2: Color(0xFF1A2822),
-    bg: Color(0xFF0C1411),
-    surface: Color(0xFF15211C),
-    amber: Color(0xFFFFB13D),
-    amberTint: Color(0xFF3A2C10),
-    amberInk: Color(0xFFF5C979),
-    red: Color(0xFFFF5A6B),
-    redTint: Color(0xFF3D161B),
-    redInk: Color(0xFFFF9AA5),
-    blue: Color(0xFF5B9BFF),
-    blueTint: Color(0xFF14284A),
-    blueInk: Color(0xFF9CC0FF),
-    purple: Color(0xFF9B82FF),
-    purpleTint: Color(0xFF2A2150),
-    purpleInk: Color(0xFFC3B3FF),
-    grad: [Color(0xFF004A2B), Color(0xFF00703F), Color(0xFF0E9A60)],
-    gradStops: [0.0, 0.52, 1.0],
-    gradBtn: [Color(0xFF00A862), Color(0xFF00713F)],
-    gradCta: [Color(0xFF00B96A), Color(0xFF00814B)],
-    shadow: Color(0xFF000000),
-  );
-
-  static QPalette of(QDesign design, {required bool night}) {
-    if (design == QDesign.classic) return night ? classicNight : classic;
-    return night ? emeraldNight : emerald;
-  }
-}
-
-/// Ағымдағы дизайн күйі. [apply] шақырылған соң QoimaApp қайта құрылуы керек
-/// (ол [QTheme.revision]-ді MaterialApp key-іне қосады).
-class QTheme {
-  QTheme._();
-  static QDesign design = QDesign.classic;
-  static bool night = false;
-  static QPalette p = QPalette.emerald;
-  static int revision = 0;
-
-  static bool get isV2 => p.v2;
-  static bool get isDark => p.isDark;
-
-  static void apply({required QDesign design, required bool night}) {
-    QTheme.design = design;
-    QTheme.night = night;
-    p = QPalette.of(design, night: night);
-    revision++;
-  }
-}
-
-Color get cGreen => QTheme.p.green; // бренд түсі (иконка/акцент/мәтін)
-Color get cGreenDeep => QTheme.p.greenDeep; // жасыл төсеніштегі мәтін
-Color get cGreenBright => QTheme.p.greenBright; // жарқын акцент
-Color get cGreenTint => QTheme.p.greenTint; // ашық жасыл төсеніш
-Color get cGreenTint2 => QTheme.p.greenTint2; // тереңірек төсеніш/жиек
-Color get cGold => QTheme.p.gold; // ою-өрнек
-Color get cPanel => QTheme.p.panel; // қою панель (екі режимде де қою)
-Color get cOnPanel => QTheme.p.onPanel; // қою панельдегі мәтін
-Color get cCta => QTheme.p.cta; // басты түйме
-Color get cGreenFill => QTheme.p.greenFill; // ақ мәтін астындағы жасыл фон
-Color get cInkFill => QTheme.p.inkFill; // ақ мәтін астындағы қою фон
-
-Color get cInk => QTheme.p.ink; // басты мәтін
-Color get cInk2 => QTheme.p.ink2; // қосалқы мәтін (AA)
-Color get cInk3 => QTheme.p.ink3; // белгі, иконка, hint
-Color get cLine => QTheme.p.line; // жиек
-Color get cLine2 => QTheme.p.line2; // ең жеңіл төсеніш
-Color get cBg => QTheme.p.bg; // экран фоны
-Color get cSurface => QTheme.p.surface; // карточка/парақ фоны
-
-Color get cAmber => QTheme.p.amber;
-Color get cAmberTint => QTheme.p.amberTint;
-Color get cAmberInk => QTheme.p.amberInk;
-Color get cRed => QTheme.p.red;
-Color get cRedTint => QTheme.p.redTint;
-Color get cRedInk => QTheme.p.redInk;
-Color get cBlue => QTheme.p.blue;
-Color get cBlueTint => QTheme.p.blueTint;
-Color get cBlueInk => QTheme.p.blueInk;
-Color get cPurple => QTheme.p.purple;
-Color get cPurpleTint => QTheme.p.purpleTint;
-Color get cPurpleInk => QTheme.p.purpleInk;
+// Семантикалық реңдер — қаныққан «негіз» + жарқын «төсеніш» + оқылатын «мәтін».
+const cAmber = Color(0xFFFFA51F);
+const cAmberTint = Color(0xFFFFF4DE);
+const cAmberInk = Color(0xFF8F6103);
+const cRed = Color(0xFFF23B4F);
+const cRedTint = Color(0xFFFFEBEE);
+const cRedInk = Color(0xFFC01B31);
+const cBlue = Color(0xFF2F7DF6);
+const cBlueTint = Color(0xFFE8F1FF);
+const cBlueInk = Color(0xFF1558CE);
+const cPurple = Color(0xFF7C5CFC);
+const cPurpleTint = Color(0xFFEFEAFF);
+const cPurpleInk = Color(0xFF5638D6);
 
 // ── Radius scale ──────────────────────────────────────────────────────────────
 const double kR8 = 8;
@@ -327,27 +52,21 @@ const double kR24 = 24;
 const double kRPill = 999;
 
 // ── Gradients ─────────────────────────────────────────────────────────────────
-/// Хедер градиенті.
-LinearGradient get kGrad => LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: QTheme.p.grad,
-      stops: QTheme.p.gradStops,
-    );
+/// Хедер градиенті — қоюдан жарыққа қарай диагональ.
+const kGrad = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [Color(0xFF00693C), Color(0xFF00A862), Color(0xFF16CC80)],
+  stops: [0.0, 0.52, 1.0],
+);
 
-/// Жасыл түйме/чип (ақ мәтінмен).
-LinearGradient get kGradBtn => LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: QTheme.p.gradBtn,
-    );
-
-/// Басты әрекет түймесі (ақ мәтінмен).
-LinearGradient get kGradCta => LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: QTheme.p.gradCta,
-    );
+/// Басты батырма — жарық жоғарыдан түсетіндей (жарық → қанық).
+/// Ақ мәтіннің контрасты орта есеппен ~3.6:1 (жалғыз cGreen-де 3.1 еді).
+const kGradBtn = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [Color(0xFF00B96A), Color(0xFF00814B)],
+);
 
 /// Қауіпті әрекет батырмасы (өшіру/бас тарту).
 const kGradDanger = LinearGradient(
@@ -358,37 +77,32 @@ const kGradDanger = LinearGradient(
 
 // ── Shadows ───────────────────────────────────────────────────────────────────
 // Екі қабатты: жақын «контакт» көлеңкесі + алыс жұмсақ «ортаң» көлеңкесі.
-Color _sh(double a) => QTheme.p.shadow.withValues(alpha: QTheme.isDark ? a * 3 : a);
-
-List<BoxShadow> get kShadowXs => [
-      BoxShadow(color: _sh(0.04), blurRadius: 2, offset: const Offset(0, 1)),
-    ];
-List<BoxShadow> get kShadowSm => [
-      BoxShadow(color: _sh(0.04), blurRadius: 3, offset: const Offset(0, 1)),
-      BoxShadow(color: _sh(0.05), blurRadius: 12, offset: const Offset(0, 4)),
-    ];
-List<BoxShadow> get kShadowMd => [
-      BoxShadow(color: _sh(0.05), blurRadius: 4, offset: const Offset(0, 2)),
-      BoxShadow(color: _sh(0.08), blurRadius: 24, offset: const Offset(0, 10)),
-    ];
-List<BoxShadow> get kShadowLg => [
-      BoxShadow(color: _sh(0.06), blurRadius: 8, offset: const Offset(0, 4)),
-      BoxShadow(color: _sh(0.10), blurRadius: 40, offset: const Offset(0, 20)),
-    ];
+// Бір қабатты көлеңкеге қарағанда әлдеқайда табиғи әрі жұмсақ көрінеді.
+const kShadowXs = [
+  BoxShadow(color: Color(0x0A0B1512), blurRadius: 2, offset: Offset(0, 1)),
+];
+const kShadowSm = [
+  BoxShadow(color: Color(0x0A0B1512), blurRadius: 3, offset: Offset(0, 1)),
+  BoxShadow(color: Color(0x0D0B1512), blurRadius: 12, offset: Offset(0, 4)),
+];
+const kShadowMd = [
+  BoxShadow(color: Color(0x0D0B1512), blurRadius: 4, offset: Offset(0, 2)),
+  BoxShadow(color: Color(0x140B1512), blurRadius: 24, offset: Offset(0, 10)),
+];
+const kShadowLg = [
+  BoxShadow(color: Color(0x100B1512), blurRadius: 8, offset: Offset(0, 4)),
+  BoxShadow(color: Color(0x1A0B1512), blurRadius: 40, offset: Offset(0, 20)),
+];
 
 /// Түрлі-түсті «шуақ» — басты батырма мен жасыл беттердің астында.
-List<BoxShadow> get kShadowGreen => [
-      BoxShadow(
-          color: QTheme.p.cta.withValues(alpha: 0.28),
-          blurRadius: 22,
-          offset: const Offset(0, 9)),
-      BoxShadow(color: _sh(0.08), blurRadius: 3, offset: const Offset(0, 1)),
-    ];
-List<BoxShadow> get kShadowRed => [
-      const BoxShadow(
-          color: Color(0x40F23B4F), blurRadius: 22, offset: Offset(0, 9)),
-      BoxShadow(color: _sh(0.08), blurRadius: 3, offset: const Offset(0, 1)),
-    ];
+const kShadowGreen = [
+  BoxShadow(color: Color(0x4700A862), blurRadius: 22, offset: Offset(0, 9)),
+  BoxShadow(color: Color(0x140B1512), blurRadius: 3, offset: Offset(0, 1)),
+];
+const kShadowRed = [
+  BoxShadow(color: Color(0x40F23B4F), blurRadius: 22, offset: Offset(0, 9)),
+  BoxShadow(color: Color(0x140B1512), blurRadius: 3, offset: Offset(0, 1)),
+];
 
 // ── Typography ────────────────────────────────────────────────────────────────
 // Атауы тарихи «manrope» болып қалды (мыңдаған шақыру орны бар), бірақ
@@ -402,11 +116,11 @@ List<BoxShadow> get kShadowRed => [
 // жолдар арасы ауқымды. Осының арқасында 1600+ шақыру орнының бәрі
 // бірден типографиялық ырғаққа түседі.
 TextStyle manrope(double size, FontWeight weight,
-        {Color? color, double? letterSpacing, double? height}) =>
+        {Color color = cInk, double? letterSpacing, double? height}) =>
     GoogleFonts.inter(
       fontSize: size,
       fontWeight: weight,
-      color: color ?? cInk,
+      color: color,
       letterSpacing: letterSpacing ?? _tracking(size),
       height: height ?? _leading(size),
     );
@@ -454,17 +168,17 @@ class QPill extends StatelessWidget {
   static _ToneColors _colors(String t) {
     switch (t) {
       case 'amber':
-        return _ToneColors(cAmberTint, cAmberInk);
+        return const _ToneColors(cAmberTint, cAmberInk);
       case 'red':
-        return _ToneColors(cRedTint, cRedInk);
+        return const _ToneColors(cRedTint, cRedInk);
       case 'blue':
-        return _ToneColors(cBlueTint, cBlueInk);
+        return const _ToneColors(cBlueTint, cBlueInk);
       case 'purple':
-        return _ToneColors(cPurpleTint, cPurpleInk);
+        return const _ToneColors(cPurpleTint, cPurpleInk);
       case 'gray':
-        return _ToneColors(cLine2, cInk2);
+        return const _ToneColors(cLine2, cInk2);
       default:
-        return _ToneColors(cGreenTint, cGreenDeep);
+        return const _ToneColors(cGreenTint, cGreenDeep);
     }
   }
 
@@ -643,9 +357,7 @@ class QCard extends StatelessWidget {
         border: border ?? Border.all(color: cLine),
         boxShadow: kShadowSm,
       ),
-      // Мөлдір Material — карточка ішіндегі ListTile/InkWell басу толқынын
-      // фонның ҮСТІНЕ салады. Онсыз толқын фонның астында қалып көрінбейді
-      // (Flutter: «ListTile ... ink splashes may be invisible»).
+      // Мөлдір Material: ішіндегі ListTile/InkWell басу толқыны көрінсін.
       child: Material(type: MaterialType.transparency, child: child),
     );
   }
@@ -787,7 +499,7 @@ class _QPrimaryButtonState extends State<QPrimaryButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
           decoration: BoxDecoration(
-            gradient: lit ? (widget.danger ? kGradDanger : kGradCta) : null,
+            gradient: lit ? (widget.danger ? kGradDanger : kGradBtn) : null,
             color: lit ? null : cLine,
             borderRadius: radius,
             // Басқан сәтте шуақ басылады — батырма «батып» кеткендей әсер.
@@ -813,11 +525,11 @@ class _QPrimaryButtonState extends State<QPrimaryButton> {
               highlightColor: Colors.white.withValues(alpha: 0.07),
               child: Center(
                 child: widget.isLoading
-                    ? SizedBox(
+                    ? const SizedBox(
                         width: 22,
                         height: 22,
                         child: CircularProgressIndicator(
-                            color: fg, strokeWidth: 2.2))
+                            color: Colors.white, strokeWidth: 2.2))
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         mainAxisSize: MainAxisSize.min,
@@ -959,51 +671,6 @@ class _QSoftButtonState extends State<QSoftButton> {
 /// Экран басындағы жасыл хедер. Жаңарту: төменгі бұрыштары дөңгеленген,
 /// астында жұмсақ көлеңке, оң жақ жоғарыда жарық «бликі» бар —
 /// жалпақ тіктөртбұрышқа қарағанда әлдеқайда терең әрі жинақы көрінеді.
-/// Алтын ромб өрнегі — қою жасыл беттердің үстіне жұқа төсеніш ретінде.
-/// Мәтінге кедергі келтірмеу үшін әдейі әлсіз (alpha ≈ 0.2).
-class QOrnament extends StatelessWidget {
-  const QOrnament({super.key});
-
-  @override
-  Widget build(BuildContext context) => Positioned.fill(
-        child: QTheme.isV2
-            ? const IgnorePointer(
-                child: CustomPaint(painter: _OrnamentPainter()))
-            : const SizedBox.shrink(),
-      );
-}
-
-class _OrnamentPainter extends CustomPainter {
-  const _OrnamentPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const step = 28.0;
-    final line = Paint()
-      ..color = cGold.withValues(alpha: 0.24)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    final fill = Paint()..color = cGold.withValues(alpha: 0.18);
-    for (double y = 0; y < size.height + step; y += step) {
-      for (double x = 0; x < size.width + step; x += step) {
-        final c = Offset(x + step / 2, y + step / 2);
-        canvas.drawPath(_diamond(c, 12), line);
-        canvas.drawPath(_diamond(c, 5), fill);
-      }
-    }
-  }
-
-  Path _diamond(Offset c, double r) => Path()
-    ..moveTo(c.dx, c.dy - r)
-    ..lineTo(c.dx + r, c.dy)
-    ..lineTo(c.dx, c.dy + r)
-    ..lineTo(c.dx - r, c.dy)
-    ..close();
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 class QGradientHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -1041,7 +708,7 @@ class QGradientHeader extends StatelessWidget {
         // clipBehavior — жарық блигі дөңгеленген төменгі бұрыштардан
         // сыртқа шықпауы үшін.
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: kGrad,
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(kR24)),
           boxShadow: [
@@ -1051,7 +718,6 @@ class QGradientHeader extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            const QOrnament(),
             // Жарық блигі — градиенттің үстінен жеңіл жарқырау.
             Positioned(
               top: -70,

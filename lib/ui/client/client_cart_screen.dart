@@ -1082,7 +1082,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
       builder: (ctx) => Container(
         constraints:
             BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: cBg,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
@@ -1178,7 +1178,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: cInk3),
+            const Icon(Icons.chevron_right_rounded, color: cInk3),
           ]),
         ),
       ),
@@ -1542,7 +1542,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                   child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                      Icon(Icons.shopping_cart_outlined,
+                      const Icon(Icons.shopping_cart_outlined,
                           size: 64, color: cInk3),
                       const SizedBox(height: 16),
                       Text(tr('Корзина пуста', 'Себет бос'),
@@ -1608,7 +1608,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(children: [
-                          Icon(Icons.info_outline,
+                          const Icon(Icons.info_outline,
                               size: 15, color: cAmber),
                           const SizedBox(width: 6),
                           Expanded(
@@ -1745,7 +1745,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Row(children: [
-                          Icon(Icons.location_on_outlined,
+                          const Icon(Icons.location_on_outlined,
                               color: cGreenDeep, size: 16),
                           const SizedBox(width: 8),
                           Expanded(
@@ -1802,7 +1802,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                           onTap: () => setState(() => _cityPickerOpen = true),
                           behavior: HitTestBehavior.opaque,
                           child: Row(children: [
-                            Icon(Icons.place_rounded,
+                            const Icon(Icons.place_rounded,
                                 size: 15, color: cInk3),
                             const SizedBox(width: 6),
                             Text(
@@ -1936,7 +1936,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                                 : tr('Город, улица, дом', 'Қала, көше, үй'),
                             hintStyle:
                                 manrope(14, FontWeight.w500, color: cInk3),
-                            prefixIcon: Icon(Icons.location_on_outlined,
+                            prefixIcon: const Icon(Icons.location_on_outlined,
                                 color: cInk3, size: 19),
                             filled: false,
                             border: InputBorder.none,
@@ -2003,7 +2003,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
           : SafeArea(
               child: Container(
                 padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: cSurface,
                   border: Border(top: BorderSide(color: cLine)),
                 ),
@@ -2018,7 +2018,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Row(children: [
-                        Icon(Icons.info_outline, size: 15, color: cAmber),
+                        const Icon(Icons.info_outline, size: 15, color: cAmber),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -2106,7 +2106,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Row(children: [
-                                  Icon(Icons.delivery_dining_rounded,
+                                  const Icon(Icons.delivery_dining_rounded,
                                       size: 15, color: cAmber),
                                   const SizedBox(width: 5),
                                   Text(
@@ -2205,7 +2205,7 @@ class _ClientCartScreenState extends State<ClientCartScreen> {
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(Icons.card_giftcard_rounded,
+            const Icon(Icons.card_giftcard_rounded,
                 color: cGreenDeep, size: 18),
             const SizedBox(width: 8),
             Expanded(
@@ -2411,7 +2411,7 @@ class _CartItemCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.block_rounded,
+                      const Icon(Icons.block_rounded,
                           size: 12, color: cAmberInk),
                       const SizedBox(width: 4),
                       Flexible(
@@ -2449,7 +2449,7 @@ class _CartItemCard extends StatelessWidget {
               onTap: onRemove,
               child: Padding(
                 padding: const EdgeInsets.all(4),
-                child: Icon(Icons.delete_outline_rounded,
+                child: const Icon(Icons.delete_outline_rounded,
                     color: cRed, size: 20),
               ),
             )
@@ -2536,7 +2536,7 @@ class _AltSizeSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: cSurface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
@@ -2725,7 +2725,7 @@ class _PaymentSheet extends StatelessWidget {
     return Container(
       constraints:
           BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -2783,7 +2783,7 @@ class _PaymentSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.info_outline, color: cAmber, size: 18),
+                const Icon(Icons.info_outline, color: cAmber, size: 18),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(
@@ -2806,7 +2806,7 @@ class _PaymentSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(Icons.delivery_dining_rounded,
+                const Icon(Icons.delivery_dining_rounded,
                     color: cAmber, size: 18),
                 const SizedBox(width: 8),
                 Text(
@@ -2907,7 +2907,7 @@ class _PaymentSheet extends StatelessWidget {
           // Клиент мұны ТӨЛЕМГЕ ДЕЙІН көруі керек (бір қысқа сөйлем жетеді).
           if (deliveryFee > 0) ...[
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.info_outline_rounded, color: cInk3, size: 15),
+              const Icon(Icons.info_outline_rounded, color: cInk3, size: 15),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -2924,7 +2924,7 @@ class _PaymentSheet extends StatelessWidget {
           // барады, сәлемдеме қашан кетеді, возвратта не қайтпайды.
           if (hasKazpost) ...[
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.info_outline_rounded, color: cInk3, size: 15),
+              const Icon(Icons.info_outline_rounded, color: cInk3, size: 15),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -3102,7 +3102,7 @@ class _PickupBlockedNote extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(top: 1),
             child: Icon(Icons.location_city_rounded, color: cBlueInk, size: 16),
           ),
@@ -3161,7 +3161,7 @@ class _PromoField extends StatelessWidget {
               children: [
                 Row(children: [
                   Text(applied!.code,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontFamily: 'monospace',
                           fontWeight: FontWeight.w800,
                           fontSize: 14,
@@ -3194,7 +3194,7 @@ class _PromoField extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.close_rounded, size: 18, color: cInk3),
+            icon: const Icon(Icons.close_rounded, size: 18, color: cInk3),
             onPressed: onRemove,
           ),
         ]),
@@ -3219,7 +3219,7 @@ class _PromoField extends StatelessWidget {
               decoration: InputDecoration(
                 hintText: tr('Введите промокод', 'Промокод енгізіңіз'),
                 hintStyle: manrope(14, FontWeight.w500, color: cInk3),
-                prefixIcon: Icon(Icons.local_offer_outlined,
+                prefixIcon: const Icon(Icons.local_offer_outlined,
                     color: cInk3, size: 19),
                 filled: false,
                 border: InputBorder.none,
@@ -3238,7 +3238,7 @@ class _PromoField extends StatelessWidget {
           child: ElevatedButton(
             onPressed: loading ? null : onApply,
             style: ElevatedButton.styleFrom(
-              backgroundColor: cGreenFill,
+              backgroundColor: cGreen,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(

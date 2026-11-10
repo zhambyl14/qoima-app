@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../../theme/qoima_design.dart';
 
 /// Segmented control
@@ -61,7 +61,7 @@ class MSToggle extends StatelessWidget {
             height: 23,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: cSurface,
+              color: Colors.white,
               boxShadow: [
                 BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 4, offset: const Offset(0, 1))
               ],

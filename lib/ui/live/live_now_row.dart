@@ -210,7 +210,7 @@ class _LiveNowRowState extends State<LiveNowRow> {
                       Text(tr('Все эфиры', 'Барлық эфирлер'),
                           style:
                               manrope(12.5, FontWeight.w700, color: cGreen)),
-                      Icon(Icons.chevron_right_rounded,
+                      const Icon(Icons.chevron_right_rounded,
                           size: 18, color: cGreen),
                     ]),
                   ),

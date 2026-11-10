@@ -55,7 +55,7 @@ class _DetailBodyState extends State<_DetailBody> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(context.l10n.returnApproveSuccess),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -146,7 +146,7 @@ class _DetailBodyState extends State<_DetailBody> {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -370,7 +370,7 @@ class _DetailBodyState extends State<_DetailBody> {
                   child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.error_outline,
+                        const Icon(Icons.error_outline,
                             color: cRed, size: 16),
                         const SizedBox(width: 8),
                         Expanded(
@@ -416,7 +416,7 @@ class _DetailBodyState extends State<_DetailBody> {
                       onPressed: _busy ? null : _showRejectDialog,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: cRed,
-                        side: BorderSide(color: cRed),
+                        side: const BorderSide(color: cRed),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                         padding:
@@ -432,7 +432,7 @@ class _DetailBodyState extends State<_DetailBody> {
                     child: ElevatedButton(
                       onPressed: _busy ? null : _approve,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreenFill,
+                        backgroundColor: cGreen,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -473,7 +473,7 @@ class _DetailBodyState extends State<_DetailBody> {
                       border: Border.all(color: cRed.withValues(alpha: 0.35)),
                     ),
                     child: Row(children: [
-                      Icon(Icons.priority_high_rounded,
+                      const Icon(Icons.priority_high_rounded,
                           size: 17, color: cRed),
                       const SizedBox(width: 9),
                       Expanded(
@@ -505,7 +505,7 @@ class _DetailBodyState extends State<_DetailBody> {
                         style: manrope(14.5, FontWeight.w800,
                             color: Colors.white)),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreenFill,
+                      backgroundColor: cGreen,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -521,7 +521,7 @@ class _DetailBodyState extends State<_DetailBody> {
                     onPressed: _busy ? null : _showRejectDialog,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cRed,
-                      side: BorderSide(color: cRed),
+                      side: const BorderSide(color: cRed),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                     ),
@@ -666,6 +666,6 @@ class _ProductIconPlaceholder extends StatelessWidget {
           color: cGreenTint,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
+        child: const Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
       );
 }

@@ -219,7 +219,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
             Container(
               width: 36, height: 4,
               decoration: BoxDecoration(
-                  color: cLine,
+                  color: Colors.grey.shade300,
                   borderRadius: BorderRadius.circular(2)),
             ),
             const SizedBox(height: 16),
@@ -301,7 +301,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                     ElevatedButton(
                         onPressed: () => Navigator.pop(context),
                         style: ElevatedButton.styleFrom(
-                            backgroundColor: cGreenFill,
+                            backgroundColor: cGreen,
                             foregroundColor: Colors.white,
                             elevation: 0),
                         child: Text(tr('Понятно', 'Түсінікті'))),
@@ -346,7 +346,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                   tr('Продано $totalQty шт. · ${totalPrice.toStringAsFixed(0)} ₸\n$receipt', 'Сатылды $totalQty дана · ${totalPrice.toStringAsFixed(0)} ₸\n$receipt')),
             ),
           ]),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 4),
         ));
@@ -381,7 +381,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
           child: Column(children: [
         // ── Header ────────────────────────────────────────────────────────
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           padding: const EdgeInsets.fromLTRB(20, 6, 20, 16),
           child: Column(children: [
             Row(children: [
@@ -588,7 +588,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                           width: 36,
                           height: 4,
                           decoration: BoxDecoration(
-                              color: cLine,
+                              color: Colors.grey.shade300,
                               borderRadius: BorderRadius.circular(2)))),
                   const SizedBox(height: 14),
                   Text(tr('${item.product.name} — Скидка', '${item.product.name} — Жеңілдік'),
@@ -647,13 +647,13 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                       fillColor: cSurface,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: cLine, width: 1.5)),
+                          borderSide: const BorderSide(color: cLine, width: 1.5)),
                       enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: cLine, width: 1.5)),
+                          borderSide: const BorderSide(color: cLine, width: 1.5)),
                       focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: BorderSide(color: cGreen, width: 1.5)),
+                          borderSide: const BorderSide(color: cGreen, width: 1.5)),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -662,7 +662,7 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                       height: 50,
                       child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                              backgroundColor: cGreenFill,
+                              backgroundColor: cGreen,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(15)),
@@ -711,7 +711,7 @@ class _WhPickerSheet extends StatelessWidget {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                    color: cLine,
+                    color: Colors.grey.shade300,
                     borderRadius: BorderRadius.circular(2)))),
         const SizedBox(height: 14),
         Text(tr('Выберите склад для продажи', 'Сату үшін қойма таңдаңыз'),
@@ -728,7 +728,7 @@ class _WhPickerSheet extends StatelessWidget {
               title: Text(wh.name,
                   style: const TextStyle(fontWeight: FontWeight.w600)),
               trailing: wh.id == currentId
-                  ? Icon(Icons.check_rounded, color: cGreen)
+                  ? const Icon(Icons.check_rounded, color: cGreen)
                   : null,
               onTap: () => onSelect(wh),
             )),
@@ -803,7 +803,7 @@ class _Step1State extends State<_Step1> {
       stream: widget.productStream,
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(
+          return const Center(
               child: CircularProgressIndicator(color: cGreen));
         }
         final allProducts = (snap.data ?? [])
@@ -859,7 +859,7 @@ class _Step1State extends State<_Step1> {
               Expanded(
                 child: Container(
               decoration: BoxDecoration(
-                color: cSurface,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: cLine),
                 boxShadow: [
@@ -873,12 +873,12 @@ class _Step1State extends State<_Step1> {
                 controller: _searchCtrl,
                 onChanged: (v) => setState(() => _query = v.trim()),
                 style:
-                    TextStyle(fontSize: 14, color: cInk),
+                    const TextStyle(fontSize: 14, color: cInk),
                 decoration: InputDecoration(
                   hintText: tr('Название, бренд, число…', 'Атауы, бренд, сан…'),
                   hintStyle:
-                      TextStyle(color: cInk3, fontSize: 13),
-                  prefixIcon: Icon(Icons.search_rounded,
+                      const TextStyle(color: cInk3, fontSize: 13),
+                  prefixIcon: const Icon(Icons.search_rounded,
                       color: cInk3, size: 20),
                   suffixIcon: _query.isNotEmpty
                       ? GestureDetector(
@@ -886,7 +886,7 @@ class _Step1State extends State<_Step1> {
                             _searchCtrl.clear();
                             setState(() => _query = '');
                           },
-                          child: Icon(Icons.close_rounded,
+                          child: const Icon(Icons.close_rounded,
                               color: cInk3, size: 18))
                       : null,
                   filled: false,
@@ -967,7 +967,7 @@ class _Step1State extends State<_Step1> {
                         size: 52, color: Colors.grey.shade300),
                     const SizedBox(height: 12),
                     Text(tr('«$_query» не найдено', '«$_query» табылмады'),
-                        style: TextStyle(
+                        style: const TextStyle(
                             fontSize: 14, color: cInk2)),
                   ])),
             )
@@ -1038,14 +1038,14 @@ class _Step1State extends State<_Step1> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                               Text(p.brand.toUpperCase(),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontSize: 9,
                                       fontWeight: FontWeight.w800,
                                       color: cGreen,
                                       letterSpacing: 1)),
                               const SizedBox(height: 2),
                               Text(p.name,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
                                       color: cInk),
@@ -1064,7 +1064,7 @@ class _Step1State extends State<_Step1> {
                                           .where((s) => s.isNotEmpty)
                                           .map(trValue)
                                           .join(' · '),
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontSize: 11, color: cInk2),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis),
@@ -1084,7 +1084,7 @@ class _Step1State extends State<_Step1> {
                                   const SizedBox(width: 5),
                                   Flexible(
                                     child: Text(trValue(p.color),
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
                                             color: cInk2),
@@ -1099,7 +1099,7 @@ class _Step1State extends State<_Step1> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                  color: cGreenFill,
+                                  color: cGreen,
                                   borderRadius: BorderRadius.circular(6)),
                               child: const Text('✓',
                                   style: TextStyle(
@@ -1123,7 +1123,7 @@ class _Step1State extends State<_Step1> {
       decoration: BoxDecoration(
           color: cGreenTint,
           borderRadius: BorderRadius.circular(10)),
-      child: Icon(Icons.inventory_2_outlined,
+      child: const Icon(Icons.inventory_2_outlined,
           color: cGreen, size: 20));
 }
 
@@ -1202,7 +1202,7 @@ class _CartCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-          color: cSurface,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
@@ -1234,20 +1234,20 @@ class _CartCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                   Text(item.product.brand.toUpperCase(),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
                           color: cGreen,
                           letterSpacing: 1)),
                   Text(item.product.name,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: cInk),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
                   Text(tr('${item.batch.sellingPrice.toStringAsFixed(0)} ₸/шт.', '${item.batch.sellingPrice.toStringAsFixed(0)} ₸/дана'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 12,
                           color: cGreen,
                           fontWeight: FontWeight.w700)),
@@ -1259,7 +1259,7 @@ class _CartCard extends StatelessWidget {
                     decoration: BoxDecoration(
                         color: cRedTint,
                         borderRadius: BorderRadius.circular(8)),
-                    child: Icon(Icons.close,
+                    child: const Icon(Icons.close,
                         size: 14, color: cRed))),
           ]),
           const SizedBox(height: 12),
@@ -1267,7 +1267,7 @@ class _CartCard extends StatelessWidget {
           // Размер секциясының тақырыбы (метка зависит от категории)
           Text(
               tr('${categoryByKey(item.product.effectiveCategoryKey).sizeLabel.toUpperCase()} И КОЛИЧЕСТВО', '${categoryByKey(item.product.effectiveCategoryKey).sizeLabel.toUpperCase()} ЖӘНЕ САНЫ'),
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
                   color: cInk2,
@@ -1337,7 +1337,7 @@ class _CartCard extends StatelessWidget {
                         ? Text(
                             '-${item.discountPercent.toStringAsFixed(0)}%  ·  '
                             '${item.total.toStringAsFixed(0)} ₸',
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 12,
                                 color: cAmber,
                                 fontWeight: FontWeight.w600))
@@ -1346,7 +1346,7 @@ class _CartCard extends StatelessWidget {
                                 fontSize: 12, color: cInk3))),
                 if (item.qty > 0)
                   Text('${item.total.toStringAsFixed(0)} ₸',
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
                           color: cGreen)),
@@ -1364,7 +1364,7 @@ class _CartCard extends StatelessWidget {
       decoration: BoxDecoration(
           color: cGreenTint,
           borderRadius: BorderRadius.circular(10)),
-      child: Icon(Icons.inventory_2_outlined,
+      child: const Icon(Icons.inventory_2_outlined,
           color: cGreen, size: 18));
 
   void _showQtyInput(BuildContext ctx, String size, int max, int current) {
@@ -1386,7 +1386,7 @@ class _CartCard extends StatelessWidget {
                     OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(
+                    borderSide: const BorderSide(
                         color: cGreen, width: 1.5)))),
         actions: [
           TextButton(
@@ -1400,7 +1400,7 @@ class _CartCard extends StatelessWidget {
                 Navigator.pop(dCtx);
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill,
+                  backgroundColor: cGreen,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8))),
@@ -1436,7 +1436,7 @@ class _SizeChip extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-            color: cLine,
+            color: Colors.grey.shade100,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: Colors.grey.shade300)),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1449,7 +1449,7 @@ class _SizeChip extends StatelessWidget {
           Text('🔒 $reservedMinutes мин',
               style: TextStyle(
                   fontSize: 9,
-                  color: cInk3,
+                  color: Colors.grey.shade500,
                   fontWeight: FontWeight.w600)),
         ]),
       );
@@ -1550,7 +1550,7 @@ class _Footer extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-      decoration: BoxDecoration(color: cSurface, boxShadow: [
+      decoration: BoxDecoration(color: Colors.white, boxShadow: [
         BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 20,
@@ -1564,17 +1564,17 @@ class _Footer extends StatelessWidget {
                   style:
                       TextStyle(color: cInk2, fontSize: 13)),
               Text('${baseTotal.toStringAsFixed(0)} ₸',
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 13,
                       color: cInk3,
                       decoration: TextDecoration.lineThrough)),
             ]),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text(tr('Итого: $totalQty шт.', 'Барлығы: $totalQty дана'),
-                style: TextStyle(
+                style: const TextStyle(
                     color: cInk2, fontSize: 14)),
             Text('${finalTotal.toStringAsFixed(0)} ₸',
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: cGreen,
@@ -1696,12 +1696,12 @@ class _CategoryChip extends StatelessWidget {
 // ── Payment method tile (Наличный / Kaspi) ────────────────────────────────────
 class _PaymentMethodTile extends StatelessWidget {
   final String label;
-  final Color? color;
+  final Color color;
   final VoidCallback onTap;
   const _PaymentMethodTile({
     required this.label,
     required this.onTap,
-    this.color,
+    this.color = cGreen,
   });
 
   @override
@@ -1712,7 +1712,7 @@ class _PaymentMethodTile extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
-          backgroundColor: color ?? cGreen,
+          backgroundColor: color,
           foregroundColor: Colors.white,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

@@ -86,7 +86,7 @@ class AiFillCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [cPurpleTint, Colors.white],
@@ -162,7 +162,7 @@ class AiFillCard extends StatelessWidget {
                     width: photos.isEmpty ? 150 : 68,
                     height: 68,
                     decoration: BoxDecoration(
-                      color: cSurface,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                           color: cPurple.withValues(alpha: 0.4), width: 1.3),
@@ -171,14 +171,14 @@ class AiFillCard extends StatelessWidget {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                                Icon(Icons.add_a_photo_outlined,
+                                const Icon(Icons.add_a_photo_outlined,
                                     color: cPurple, size: 20),
                                 const SizedBox(width: 8),
                                 Text(tr('Добавить фото', 'Фото қосу'),
                                     style: manrope(12.5, FontWeight.w700,
                                         color: cPurpleInk)),
                               ])
-                        : Icon(Icons.add_rounded,
+                        : const Icon(Icons.add_rounded,
                             color: cPurple, size: 24),
                   ),
                 ),

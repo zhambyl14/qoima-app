@@ -31,9 +31,9 @@ class ShopPendingScreen extends StatelessWidget {
                 Container(
                   width: 100,
                   height: 100,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                       color: cAmberTint, shape: BoxShape.circle),
-                  child: Icon(Icons.access_time_rounded,
+                  child: const Icon(Icons.access_time_rounded,
                       color: cAmber, size: 50),
                 ),
                 const SizedBox(height: 20),
@@ -58,7 +58,7 @@ class ShopPendingScreen extends StatelessWidget {
                   child: Column(children: [
                     Row(children: [
                       QIconTile(
-                        icon: Icon(Icons.store_outlined,
+                        icon: const Icon(Icons.store_outlined,
                             color: cGreen, size: 20),
                         tone: 'green',
                         size: 42,

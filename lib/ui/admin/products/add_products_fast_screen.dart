@@ -295,7 +295,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
       locale: const Locale('ru'),
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
-          colorScheme: ColorScheme.light(
+          colorScheme: const ColorScheme.light(
               primary: cGreen, onPrimary: Colors.white, surface: Colors.white),
         ),
         child: child!,
@@ -421,7 +421,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: cSurface,
+        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(tr('Повторный завоз?', 'Қайта завоз ба?'),
             style: manrope(16, FontWeight.w800, color: cInk)),
@@ -437,7 +437,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                  backgroundColor: cGreen, foregroundColor: Colors.white),
               child: Text(tr('Да, завоз', 'Иә, завоз'))),
         ],
       ),
@@ -459,7 +459,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.help_outline_rounded, color: cAmber, size: 15),
+            const Icon(Icons.help_outline_rounded, color: cAmber, size: 15),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
@@ -469,7 +469,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
             ),
             GestureDetector(
               onTap: () => setState(() => r.similarDismissed = true),
-              child: Icon(Icons.close_rounded, size: 15, color: cInk3),
+              child: const Icon(Icons.close_rounded, size: 15, color: cInk3),
             ),
           ]),
           const SizedBox(height: 7),
@@ -479,7 +479,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                   margin: const EdgeInsets.only(bottom: 6),
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                      color: cSurface,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(9)),
                   child: Row(children: [
                     SizedBox(
@@ -507,7 +507,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                          color: cGreenFill,
+                          color: cGreen,
                           borderRadius: BorderRadius.circular(8)),
                       child: Text(tr('Завоз', 'Завоз'),
                           style: manrope(10.5, FontWeight.w800,
@@ -693,7 +693,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('$savedProducts товаров добавлено на склад!',
               '$savedProducts тауар қоймаға қосылды!')),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -721,7 +721,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
       body: SafeArea(
         child: Column(children: [
           Container(
-            decoration: BoxDecoration(gradient: kGrad),
+            decoration: const BoxDecoration(gradient: kGrad),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 20, 16),
               child: Row(children: [
@@ -780,7 +780,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                       child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.add_rounded, color: cGreen),
+                            const Icon(Icons.add_rounded, color: cGreen),
                             const SizedBox(width: 8),
                             Text(tr('Ещё товар', 'Тағы тауар'),
                                 style: manrope(14, FontWeight.w700,
@@ -795,7 +795,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                         color: cAmberTint,
                         borderRadius: BorderRadius.circular(14)),
                     child: Row(children: [
-                      Icon(Icons.info_outline, color: cAmber, size: 18),
+                      const Icon(Icons.info_outline, color: cAmber, size: 18),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -811,7 +811,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-            decoration: BoxDecoration(color: cSurface, boxShadow: [
+            decoration: BoxDecoration(color: Colors.white, boxShadow: [
               BoxShadow(
                   color: Colors.black.withValues(alpha: 0.06),
                   blurRadius: 12,
@@ -822,7 +822,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
               child: ElevatedButton(
                 onPressed: _isLoading || !ready ? null : _save,
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: cGreenFill,
+                    backgroundColor: cGreen,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
@@ -848,7 +848,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: cLine),
       ),
@@ -954,7 +954,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: cLine)),
             child: Row(children: [
-              Icon(Icons.calendar_today_outlined,
+              const Icon(Icons.calendar_today_outlined,
                   color: cGreen, size: 16),
               const SizedBox(width: 8),
               Text(
@@ -1014,7 +1014,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
           ),
           Text('$filled/${defs.length}',
               style: manrope(12, FontWeight.w700, color: cInk3)),
-          Icon(Icons.chevron_right_rounded, size: 18, color: cInk3),
+          const Icon(Icons.chevron_right_rounded, size: 18, color: cInk3),
         ]),
       ),
     );
@@ -1077,7 +1077,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: cLine),
       ),
@@ -1087,7 +1087,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
             width: 24,
             height: 24,
             decoration:
-                BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
+                const BoxDecoration(color: cGreenTint, shape: BoxShape.circle),
             child: Center(
                 child: Text('${index + 1}',
                     style: manrope(12, FontWeight.w800, color: cGreenDeep))),
@@ -1103,7 +1103,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
           if (_rows.length > 1)
             GestureDetector(
               onTap: () => _removeRow(index),
-              child: Icon(Icons.close_rounded, color: cInk3, size: 18),
+              child: const Icon(Icons.close_rounded, color: cInk3, size: 18),
             ),
         ]),
         const SizedBox(height: 10),
@@ -1256,7 +1256,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                     r.colors[ci].dispose();
                     r.colors.removeAt(ci);
                   }),
-                  child: Padding(
+                  child: const Padding(
                     padding: EdgeInsets.all(4),
                     child: Icon(Icons.close_rounded, size: 16, color: cInk3),
                   ),
@@ -1287,7 +1287,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
           GestureDetector(
             onTap: () => _saveRowAsPreset(r),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.bookmark_add_outlined, size: 14, color: cGreen),
+              const Icon(Icons.bookmark_add_outlined, size: 14, color: cGreen),
               const SizedBox(width: 3),
               Text(tr('В пресет', 'Пресетке'),
                   style: manrope(11, FontWeight.w700, color: cGreen)),
@@ -1333,7 +1333,7 @@ class _AddProductsFastScreenState extends State<AddProductsFastScreen> {
                   border: Border.all(
                       color: cGreen.withValues(alpha: 0.4), width: 1.2),
                 ),
-                child: Center(
+                child: const Center(
                     child: Icon(Icons.add_rounded, color: cGreen, size: 22)),
               ),
             ),
@@ -1374,13 +1374,13 @@ class _MiniTextField extends StatelessWidget {
             const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cGreen, width: 1.5)),
+            borderSide: const BorderSide(color: cGreen, width: 1.5)),
       ),
     );
   }
@@ -1408,13 +1408,13 @@ class _MiniNumberField extends StatelessWidget {
             const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: cGreen, width: 1.5)),
+            borderSide: const BorderSide(color: cGreen, width: 1.5)),
       ),
     );
   }

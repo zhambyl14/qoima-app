@@ -38,7 +38,7 @@ class AdminMyStoreDiscountsScreen extends StatelessWidget {
             stream: repo.watchDiscounts(),
             builder: (context, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return Center(child: CircularProgressIndicator(color: cGreen));
+                return const Center(child: CircularProgressIndicator(color: cGreen));
               }
               final list = snap.data ?? [];
               final active = list.where((d) => d.isActive).toList();
@@ -267,7 +267,7 @@ class _DiscountCardState extends State<_DiscountCard> {
               const SizedBox(width: 10),
               GestureDetector(
                 onTap: () => _confirmDelete(context),
-                child: Icon(Icons.delete_outline_rounded, color: cRed, size: 18),
+                child: const Icon(Icons.delete_outline_rounded, color: cRed, size: 18),
               ),
             ]),
           ),
@@ -280,10 +280,10 @@ class _DiscountCardState extends State<_DiscountCard> {
                 ? Padding(
                     padding: const EdgeInsets.only(top: 10),
                     child: Column(children: [
-                      Divider(height: 1, color: cLine),
+                      const Divider(height: 1, color: cLine),
                       const SizedBox(height: 10),
                       if (_loading)
-                        Center(
+                        const Center(
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 8),
                             child: SizedBox(
@@ -318,7 +318,7 @@ class _DiscountCardState extends State<_DiscountCard> {
                             color: cGreenTint,
                           ),
                           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Icon(Icons.add_rounded, color: cGreen, size: 17),
+                            const Icon(Icons.add_rounded, color: cGreen, size: 17),
                             const SizedBox(width: 6),
                             Text(tr('Добавить товар', 'Тауар қосу'), style: manrope(13, FontWeight.w700, color: cGreen)),
                           ]),
@@ -421,7 +421,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom;
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -448,7 +448,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
         ),
         const SizedBox(height: 10),
         if (_loading)
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(24),
             child: CircularProgressIndicator(color: cGreen),
           )
@@ -503,7 +503,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
                                           style: manrope(11.5, FontWeight.w500, color: cInk3)),
                                   ]),
                             ),
-                            Icon(Icons.add_circle_outline_rounded,
+                            const Icon(Icons.add_circle_outline_rounded,
                                 color: cGreen, size: 22),
                           ]),
                         ),
@@ -517,7 +517,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
 
   Widget _imgPlaceholder() => Container(
     color: cBg,
-    child: Icon(Icons.inventory_2_outlined, size: 18, color: cInk3),
+    child: const Icon(Icons.inventory_2_outlined, size: 18, color: cInk3),
   );
 }
 
@@ -572,7 +572,7 @@ class _ProductRow extends StatelessWidget {
             width: 28, height: 28,
             decoration: BoxDecoration(
                 color: cRedTint, borderRadius: BorderRadius.circular(8)),
-            child: Icon(Icons.close_rounded, color: cRed, size: 15),
+            child: const Icon(Icons.close_rounded, color: cRed, size: 15),
           ),
         ),
       ]),
@@ -581,7 +581,7 @@ class _ProductRow extends StatelessWidget {
 
   Widget _thumb() => Container(
     color: cBg,
-    child: Icon(Icons.inventory_2_outlined, size: 20, color: cInk3),
+    child: const Icon(Icons.inventory_2_outlined, size: 20, color: cInk3),
   );
 }
 
@@ -601,8 +601,8 @@ class _SmallToggle extends StatelessWidget {
         alignment: on ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
             width: 19, height: 19,
-            decoration: BoxDecoration(
-                shape: BoxShape.circle, color: cSurface)),
+            decoration: const BoxDecoration(
+                shape: BoxShape.circle, color: Colors.white)),
       );
 }
 
@@ -621,7 +621,7 @@ class _AddBtn extends StatelessWidget {
             border: Border.all(color: cRed.withValues(alpha: 0.4), width: 1.5),
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.add_rounded, color: cRed, size: 20),
+            const Icon(Icons.add_rounded, color: cRed, size: 20),
             const SizedBox(width: 8),
             Text(tr('Создать новую акцию', 'Жаңа акция жасау'),
                 style: manrope(14, FontWeight.w700, color: cRed)),
@@ -639,7 +639,7 @@ class _Empty extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.percent_rounded, size: 56, color: cInk3),
+            const Icon(Icons.percent_rounded, size: 56, color: cInk3),
             const SizedBox(height: 12),
             Text(tr('Акций нет', 'Акциялар жоқ'),
                 style: manrope(16, FontWeight.w700, color: cInk2)),

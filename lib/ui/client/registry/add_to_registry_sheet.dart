@@ -307,7 +307,7 @@ class _AddSheetState extends State<_AddSheet> {
             ],
             const SizedBox(height: 16),
             if (_sizesLoading)
-              Padding(
+              const Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: LinearProgressIndicator(
                     color: cGreen, backgroundColor: cLine2, minHeight: 2),
@@ -374,13 +374,13 @@ class _AddSheetState extends State<_AddSheet> {
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cLine)),
+            borderSide: const BorderSide(color: cLine)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(kR14),
-            borderSide: BorderSide(color: cGreen, width: 1.5)),
+            borderSide: const BorderSide(color: cGreen, width: 1.5)),
       );
 }
 

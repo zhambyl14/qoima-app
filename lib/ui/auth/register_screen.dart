@@ -228,7 +228,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(children: [
-                  Icon(Icons.info_outline_rounded,
+                  const Icon(Icons.info_outline_rounded,
                       color: cGreenDeep, size: 16),
                   const SizedBox(width: 8),
                   Expanded(
@@ -340,7 +340,7 @@ class _RoleTile extends StatelessWidget {
             duration: const Duration(milliseconds: 160),
             opacity: selected ? 1 : 0,
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.check_circle_rounded, color: cGreen, size: 15),
+              const Icon(Icons.check_circle_rounded, color: cGreen, size: 15),
               const SizedBox(width: 4),
               Text(tr('Выбрано', 'Таңдалды'),
                   style: manrope(11, FontWeight.w800, color: cGreen)),

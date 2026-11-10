@@ -127,7 +127,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       final msg = e is SaleException ? e.message : friendlyError(e);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(msg),
-        backgroundColor: cInkFill,
+        backgroundColor: cInk2,
         behavior: SnackBarBehavior.floating,
       ));
     }
@@ -316,7 +316,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           Widget label(String text) => Padding(
                 padding: const EdgeInsets.only(top: 14, bottom: 8),
                 child: Text(text,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: cInk2)),
@@ -343,20 +343,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           InputDecoration deco(String labelText) => InputDecoration(
                 labelText: labelText,
                 filled: true,
-                fillColor: cSurface,
+                fillColor: Colors.white,
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: cLine)),
+                    borderSide: const BorderSide(color: cLine)),
                 enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: cLine)),
+                    borderSide: const BorderSide(color: cLine)),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: cGreen, width: 1.5)),
+                    borderSide: const BorderSide(color: cGreen, width: 1.5)),
               );
 
           return Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: cSurface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
             ),
@@ -382,7 +382,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   const SizedBox(height: 14),
                   Text(tr('Редактировать товар', 'Тауарды өңдеу'),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: cInk)),
@@ -405,11 +405,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       DropdownMenuItem(
                         value: customTypeOption,
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(Icons.edit_outlined,
+                          const Icon(Icons.edit_outlined,
                               size: 16, color: cGreen),
                           const SizedBox(width: 6),
                           Text(tr('Свой вариант…', 'Өз нұсқасы…'),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   color: cGreen,
                                   fontWeight: FontWeight.w600)),
                         ]),
@@ -663,7 +663,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(Icons.add_rounded,
+                                      const Icon(Icons.add_rounded,
                                           size: 14, color: cGreenDeep),
                                       const SizedBox(width: 3),
                                       Text(w,
@@ -933,7 +933,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         Navigator.pop(ctx, true);
                       },
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: cGreenFill,
+                          backgroundColor: cGreen,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12)),
@@ -1437,7 +1437,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: cGreenFill.withValues(alpha: 0.92),
+                            color: cGreen.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text('№ ${p.quickCode}',
@@ -1458,7 +1458,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                               content: Text(tr('Артикул скопирован', 'Артикул көшірілді')),
                               behavior: SnackBarBehavior.floating,
-                              backgroundColor: cGreenFill,
+                              backgroundColor: cGreen,
                             ));
                           },
                           child: Container(
@@ -1497,14 +1497,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(p.brand.toUpperCase(),
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
                                     color: cGreen,
                                     letterSpacing: 1)),
                             const SizedBox(height: 4),
                             Text(p.name,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                     color: cInk,
@@ -1525,13 +1525,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                              color: cGreenFill.withValues(alpha: 0.1),
+                              color: cGreen.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12)),
-                          child: Icon(Icons.inventory_2_outlined,
+                          child: const Icon(Icons.inventory_2_outlined,
                               color: cGreen, size: 22)),
                       const SizedBox(height: 4),
                       Text(tr('$totalPairs шт.', '$totalPairs дана'),
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 11,
                               color: cInk2,
                               fontWeight: FontWeight.w600)),
@@ -1576,7 +1576,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
-                        color: cSurface,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: cLine),
                       ),
@@ -1619,12 +1619,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: cSurface,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: cLine),
                       ),
                       child: Text(p.localizedDescription,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 13.5, color: cInk2, height: 1.45)),
                     ),
                     const SizedBox(height: 12),
@@ -1649,7 +1649,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 14, vertical: 8),
                                   decoration: BoxDecoration(
-                                    color: cSurface,
+                                    color: Colors.white,
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                         color: cGreen
@@ -1664,12 +1664,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   ),
                                   child: Column(children: [
                                     Text(e.key,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontWeight: FontWeight.w800,
                                             fontSize: 15,
                                             color: cGreen)),
                                     Text(tr('${e.value} шт', '${e.value} дана'),
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontSize: 10,
                                             color: cInk2)),
                                   ]),
@@ -1690,7 +1690,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   _SecTitle(tr('Партии поставок', 'Жеткізілім партиялары')),
                   const SizedBox(height: 10),
                   if (batchSnap.connectionState == ConnectionState.waiting)
-                    Center(
+                    const Center(
                         child:
                             CircularProgressIndicator(color: cGreen))
                   else if (batches.isEmpty)
@@ -1786,7 +1786,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   Widget _placeholder() => Container(
       color: const Color(0xFFEEF2FF),
-      child: Center(
+      child: const Center(
           child: Icon(Icons.inventory_2_outlined,
               size: 60, color: cGreen)));
 }
@@ -1843,14 +1843,14 @@ class _BatchWithSales extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                    color: cGreenFill.withValues(alpha: 0.1),
+                    color: cGreen.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8)),
-                child: Icon(Icons.local_shipping_outlined,
+                child: const Icon(Icons.local_shipping_outlined,
                     size: 16, color: cGreen),
               ),
               const SizedBox(width: 8),
               Text(tr('Поставка от $dateStr', '$dateStr жеткізілімі'),
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 14,
                       color: cInk)),
@@ -1889,7 +1889,7 @@ class _BatchWithSales extends StatelessWidget {
                 ),
               ],
               Text(tr('${batch.totalQuantity} шт.', '${batch.totalQuantity} дана'),
-                  style: TextStyle(
+                  style: const TextStyle(
                       color: cInk2,
                       fontSize: 13,
                       fontWeight: FontWeight.w500)),
@@ -1919,7 +1919,7 @@ class _BatchWithSales extends StatelessWidget {
             if (sizes.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(sizes,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 11, color: cInk2)),
             ],
           ]),
@@ -1941,11 +1941,11 @@ class _BatchWithSales extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
                     child: Row(children: [
-                      Icon(Icons.receipt_long_outlined,
+                      const Icon(Icons.receipt_long_outlined,
                           size: 14, color: cInk3),
                       const SizedBox(width: 6),
                       Text(tr('Продажи из этой партии — ${sales.length} опер.', 'Осы партиядан сатылымдар — ${sales.length} опер.'),
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: cInk2)),
@@ -1991,7 +1991,7 @@ class _SaleRow extends StatelessWidget {
             decoration: BoxDecoration(
                 color: cGreenTint,
                 borderRadius: BorderRadius.circular(8)),
-            child: Icon(Icons.shopping_bag_outlined,
+            child: const Icon(Icons.shopping_bag_outlined,
                 color: cGreen, size: 16),
           ),
           const SizedBox(width: 10),
@@ -1999,7 +1999,7 @@ class _SaleRow extends StatelessWidget {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(sizes,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: cInk)),
@@ -2008,13 +2008,13 @@ class _SaleRow extends StatelessWidget {
                     sale.sellerName.isNotEmpty
                         ? '• $dateStr • ${sale.sellerName}'
                         : '• $dateStr',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 10, color: cInk3)),
               ]),
             ]),
           ),
           Text('${sale.totalPrice.toStringAsFixed(0)} ₸',
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: cGreen)),
@@ -2063,7 +2063,7 @@ class _Tag extends StatelessWidget {
         Icon(icon, size: 12, color: cInk2),
         const SizedBox(width: 4),
         Text(label,
-            style: TextStyle(
+            style: const TextStyle(
                 fontSize: 11,
                 color: cInk2,
                 fontWeight: FontWeight.w500)),
@@ -2115,7 +2115,7 @@ class _SecTitle extends StatelessWidget {
   const _SecTitle(this.text);
   @override
   Widget build(BuildContext context) => Text(text,
-      style: TextStyle(
+      style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w700,
           color: cInk));
@@ -2296,14 +2296,14 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
       builder: (ctx) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
-              leading: Icon(Icons.camera_alt_outlined, color: cGreen),
+              leading: const Icon(Icons.camera_alt_outlined, color: cGreen),
               title: Text(tr('Сфотографировать', 'Суретке түсіру')),
               onTap: () {
                 Navigator.pop(ctx);
                 _add(ImageSource.camera);
               }),
           ListTile(
-              leading: Icon(Icons.photo_library_outlined, color: cGreen),
+              leading: const Icon(Icons.photo_library_outlined, color: cGreen),
               title: Text(tr('Из галереи', 'Галереядан')),
               onTap: () {
                 Navigator.pop(ctx);
@@ -2318,7 +2318,7 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
@@ -2337,7 +2337,7 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
                   fontSize: 17, fontWeight: FontWeight.w700, color: cInk)),
           const Spacer(),
           Text('${_imgs.length}/$_maxImages',
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 13, fontWeight: FontWeight.w600, color: cInk3)),
         ]),
         const SizedBox(height: 14),
@@ -2358,7 +2358,7 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
                           width: 84,
                           height: 84,
                           color: cBg,
-                          child: Icon(Icons.broken_image_outlined,
+                          child: const Icon(Icons.broken_image_outlined,
                               color: cInk3))),
                 ),
               ),
@@ -2370,7 +2370,7 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
                   child: Container(
                       padding: const EdgeInsets.all(3),
                       decoration:
-                          BoxDecoration(color: cRed, shape: BoxShape.circle),
+                          const BoxDecoration(color: cRed, shape: BoxShape.circle),
                       child: const Icon(Icons.close,
                           color: Colors.white, size: 14)),
                 ),
@@ -2386,14 +2386,14 @@ class _PhotoManagerSheetState extends State<_PhotoManagerSheet> {
                     color: cGreenTint,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: cGreen.withValues(alpha: 0.4))),
-                child: Icon(Icons.add_a_photo_outlined,
+                child: const Icon(Icons.add_a_photo_outlined,
                     color: cGreen, size: 26),
               ),
             ),
         ]),
         const SizedBox(height: 16),
         if (_busy)
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(bottom: 8),
             child: LinearProgressIndicator(color: cGreen),
           ),

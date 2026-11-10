@@ -146,7 +146,7 @@ class _KazpostTrackingCardState extends State<KazpostTrackingCard> {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.local_post_office_rounded,
+          const Icon(Icons.local_post_office_rounded,
               size: 16, color: cGreenDeep),
           const SizedBox(width: 7),
           Text(tr('Казпочта', 'Казпочта'),
@@ -189,7 +189,7 @@ class _KazpostTrackingCardState extends State<KazpostTrackingCard> {
                                 color: cInk, letterSpacing: 0.5)),
                       ]),
                 ),
-                Icon(Icons.copy_rounded, size: 17, color: cGreenDeep),
+                const Icon(Icons.copy_rounded, size: 17, color: cGreenDeep),
                 const SizedBox(width: 4),
                 Text(tr('Копировать', 'Көшіру'),
                     style: manrope(12, FontWeight.w700, color: cGreenDeep)),
@@ -224,7 +224,7 @@ class _KazpostTrackingCardState extends State<KazpostTrackingCard> {
           QSoftButton(
             label: tr('Отследить на post.kz', 'post.kz сайтында бақылау'),
             height: 44,
-            icon: Icon(Icons.open_in_new_rounded,
+            icon: const Icon(Icons.open_in_new_rounded,
                 size: 17, color: cGreenDeep),
             onPressed: _openTracking,
           ),

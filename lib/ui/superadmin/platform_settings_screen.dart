@@ -161,26 +161,6 @@ const _flagInfos = <_FlagInfo>[
     'Владелец и продавцы публикуют фото-сторис на 24 часа (до 10 одновременно).',
     'Иесі мен сатушылар 24 сағатқа фото-сторис жариялайды (бір мезетте 10-ға дейін).',
   ),
-  // 0090: дизайн. «Ескі дизайн» ӘДЕЙІ кері мағынада: кілт жоқ/өшік → жаңа
-  // дизайн (2.0). Қосылса — барлық пайдаланушыға ескі дизайн қайтады.
-  _FlagInfo(
-    FeatureFlags.classicDesign,
-    Icons.history_rounded,
-    'blue',
-    'Старый дизайн',
-    'Ескі дизайн',
-    'Включите, чтобы вернуть всем пользователям прежний дизайн. Выключено — новый дизайн 2.0.',
-    'Қоссаңыз, барлық пайдаланушыға бұрынғы дизайн қайтады. Өшік — жаңа дизайн 2.0.',
-  ),
-  _FlagInfo(
-    FeatureFlags.nightMode,
-    Icons.dark_mode_outlined,
-    'blue',
-    'Ночной режим',
-    'Түнгі режим',
-    'Пользователи смогут выбрать тёмную тему в профиле.',
-    'Пайдаланушы профильде қараңғы тақырыпты таңдай алады.',
-  ),
   _FlagInfo(
     FeatureFlags.liveStock,
     Icons.inventory_2_outlined,
@@ -390,7 +370,7 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
         ),
         Expanded(
           child: _loading
-              ? Center(
+              ? const Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _error != null
@@ -487,7 +467,7 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
                 ),
               ),
               if (sel)
-                Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
+                const Icon(Icons.check_circle_rounded, color: cGreen, size: 22),
             ]),
           ),
         ),
@@ -600,7 +580,7 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.key_rounded, size: 14, color: cAmberInk),
+                const Icon(Icons.key_rounded, size: 14, color: cAmberInk),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -710,7 +690,7 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
         child: Column(children: [
           for (var i = 0; i < _limitInfos.length; i++) ...[
-            if (i > 0) Divider(height: 1, color: cLine),
+            if (i > 0) const Divider(height: 1, color: cLine),
             _limitRow(_limitInfos[i]),
           ],
         ]),
@@ -747,13 +727,13 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
                   const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: cLine)),
+                  borderSide: const BorderSide(color: cLine)),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: cLine)),
+                  borderSide: const BorderSide(color: cLine)),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: cGreen)),
+                  borderSide: const BorderSide(color: cGreen)),
             ),
           ),
         ),
@@ -761,7 +741,7 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
         SizedBox(
           width: 44,
           child: saving
-              ? Center(
+              ? const Center(
                   child: SizedBox(
                       width: 18,
                       height: 18,
@@ -822,10 +802,8 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
         subtitle: tr('Цены по направлениям и включение доставки',
             'Бағыт бағалары және жеткізуді қосу'),
         onTap: () async {
-          await Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (_) => const KazpostTariffsScreen()));
+          await Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const KazpostTariffsScreen()));
           // Сол жалауша ол экранда да ауыстырылады: _flagDb ескірмесін.
           try {
             final row = await _sb

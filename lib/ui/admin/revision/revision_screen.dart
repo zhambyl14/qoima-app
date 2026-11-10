@@ -103,7 +103,7 @@ class _RevisionScreenState extends State<RevisionScreen>
                         width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                            color: cLine,
+                            color: Colors.grey.shade300,
                             borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 14),
                 Text(product.name,
@@ -209,14 +209,14 @@ class _RevisionScreenState extends State<RevisionScreen>
                     fillColor: cBg,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: cLine)),
+                        borderSide: const BorderSide(color: cLine)),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: cLine)),
+                        borderSide: const BorderSide(color: cLine)),
                     focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide:
-                            BorderSide(color: cGreen, width: 1.5)),
+                            const BorderSide(color: cGreen, width: 1.5)),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -312,7 +312,7 @@ class _RevisionScreenState extends State<RevisionScreen>
                         width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                            color: cLine,
+                            color: Colors.grey.shade300,
                             borderRadius: BorderRadius.circular(2)))),
                 const SizedBox(height: 14),
                 Text(tr('Списать ${rev.quantity} шт.', '${rev.quantity} дана списание'),
@@ -340,13 +340,13 @@ class _RevisionScreenState extends State<RevisionScreen>
                     fillColor: cBg,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: cLine)),
+                        borderSide: const BorderSide(color: cLine)),
                     enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: cLine)),
+                        borderSide: const BorderSide(color: cLine)),
                     focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: cGreen, width: 1.5)),
+                        borderSide: const BorderSide(color: cGreen, width: 1.5)),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -404,7 +404,7 @@ class _RevisionScreenState extends State<RevisionScreen>
       body: Column(children: [
         // ── Header ───────────────────────────────────────────────────────
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -489,7 +489,7 @@ class _RevisionScreenState extends State<RevisionScreen>
       stream: _productsStream(whId),
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator(color: cGreen));
+          return const Center(child: CircularProgressIndicator(color: cGreen));
         }
         var items = (snap.data ?? [])
             .where((e) =>
@@ -510,26 +510,26 @@ class _RevisionScreenState extends State<RevisionScreen>
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
             child: Container(
               decoration: BoxDecoration(
-                color: cSurface,
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: cLine),
               ),
               child: TextField(
                 controller: _searchCtrl,
                 onChanged: (v) => setState(() => _q = v.trim()),
-                style: TextStyle(fontSize: 14, color: cInk),
+                style: const TextStyle(fontSize: 14, color: cInk),
                 decoration: InputDecoration(
                   hintText: tr('Название, бренд, артикул...', 'Атауы, бренд, артикул...'),
-                  hintStyle: TextStyle(color: cInk3, fontSize: 13),
+                  hintStyle: const TextStyle(color: cInk3, fontSize: 13),
                   prefixIcon:
-                      Icon(Icons.search_rounded, color: cInk3, size: 20),
+                      const Icon(Icons.search_rounded, color: cInk3, size: 20),
                   suffixIcon: _q.isNotEmpty
                       ? GestureDetector(
                           onTap: () {
                             _searchCtrl.clear();
                             setState(() => _q = '');
                           },
-                          child: Icon(Icons.close_rounded,
+                          child: const Icon(Icons.close_rounded,
                               color: cInk3, size: 18))
                       : null,
                   filled: false,
@@ -553,7 +553,7 @@ class _RevisionScreenState extends State<RevisionScreen>
                       _q.isNotEmpty
                           ? tr('«$_q» не найдено', '«$_q» табылмады')
                           : tr('На складе нет товаров с остатком', 'Қоймада қалдығы бар тауар жоқ'),
-                      style: TextStyle(fontSize: 14, color: cInk2)),
+                      style: const TextStyle(fontSize: 14, color: cInk2)),
                 ]),
               ),
             )
@@ -637,7 +637,7 @@ class _RevisionScreenState extends State<RevisionScreen>
       stream: _revisionsStream,
       builder: (_, snap) {
         if (snap.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator(color: cGreen));
+          return const Center(child: CircularProgressIndicator(color: cGreen));
         }
         final revisions = snap.data ?? [];
         if (revisions.isEmpty) {
@@ -646,11 +646,11 @@ class _RevisionScreenState extends State<RevisionScreen>
               Icon(Icons.rule_rounded, size: 52, color: Colors.grey.shade300),
               const SizedBox(height: 12),
               Text(tr('Недостач пока нет', 'Әзірге жетіспеушілік жоқ'),
-                  style: TextStyle(fontSize: 15, color: cInk2)),
+                  style: const TextStyle(fontSize: 15, color: cInk2)),
               const SizedBox(height: 4),
               Text(
                   tr('Выберите товар во вкладке «Товары»', '«Тауарлар» қойындысынан тауар таңдаңыз'),
-                  style: TextStyle(fontSize: 12, color: cInk3)),
+                  style: const TextStyle(fontSize: 12, color: cInk3)),
             ]),
           );
         }
@@ -673,7 +673,7 @@ class _RevisionScreenState extends State<RevisionScreen>
       height: 46,
       decoration: BoxDecoration(
           color: cGreenTint, borderRadius: BorderRadius.circular(10)),
-      child: Icon(Icons.inventory_2_outlined, color: cGreen, size: 20));
+      child: const Icon(Icons.inventory_2_outlined, color: cGreen, size: 20));
 }
 
 // ── Недостача карточкасы ──────────────────────────────────────────────────────
@@ -801,7 +801,7 @@ class _RevisionCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: cLine)),
                 child:
-                    Icon(Icons.delete_outline_rounded, color: cInk3, size: 19),
+                    const Icon(Icons.delete_outline_rounded, color: cInk3, size: 19),
               ),
             ),
           ]),

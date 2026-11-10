@@ -9,7 +9,6 @@ import 'seller_online_screen.dart';
 import '../../data/services/auth_service.dart';
 import '../../data/services/firestore_service.dart';
 import '../../theme/qoima_design.dart';
-import '../../theme/qoima_icons.dart';
 
 import '../../core/lang.dart';
 
@@ -55,7 +54,7 @@ class _SellerShellState extends State<SellerShell> {
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
             style: ElevatedButton.styleFrom(
-                backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                backgroundColor: cGreen, foregroundColor: Colors.white),
             child: Text(tr('Понятно', 'Түсінікті')),
           ),
         ],
@@ -71,14 +70,10 @@ class _SellerShellState extends State<SellerShell> {
   }
 
   static const List<_TabDef> _tabs = [
-    _TabDef(Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Склад',
-        kind: QIconKind.box),
-    _TabDef(Icons.receipt_long_outlined, Icons.receipt_long_rounded, 'История',
-        kind: QIconKind.ledger),
-    _TabDef(Icons.language_outlined, Icons.language_rounded, 'Онлайн',
-        kind: QIconKind.store),
-    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль',
-        kind: QIconKind.tumar),
+    _TabDef(Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Склад'),
+    _TabDef(Icons.receipt_long_outlined, Icons.receipt_long_rounded, 'История'),
+    _TabDef(Icons.language_outlined, Icons.language_rounded, 'Онлайн'),
+    _TabDef(Icons.person_outline_rounded, Icons.person_rounded, 'Профиль'),
   ];
 
   static const List<Widget> _screens = [
@@ -99,8 +94,8 @@ class _SellerShellState extends State<SellerShell> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: cSurface.withValues(alpha: 0.92),
-              border: Border(top: BorderSide(color: cLine, width: 1)),
+              color: Colors.white.withValues(alpha: 0.92),
+              border: const Border(top: BorderSide(color: cLine, width: 1)),
             ),
             // Edge-to-edge (Android 15+) режимде bottomPad жүйелік навбардың
             // өз биіктігін береді — оған тұрақты 26 қоспаймыз, әйтпесе екі
@@ -124,11 +119,8 @@ class _SellerShellState extends State<SellerShell> {
                         QNavPill(
                             active: active,
                             child: Stack(clipBehavior: Clip.none, children: [
-                              QNavIcon(
-                                kind: _tabs[i].kind,
-                                fallback: _tabs[i].icon,
-                                fallbackActive: _tabs[i].activeIcon,
-                                active: active,
+                              Icon(
+                                active ? _tabs[i].activeIcon : _tabs[i].icon,
                                 color: active ? cGreen : cInk3,
                                 size: 24,
                               ),
@@ -169,9 +161,8 @@ class _SellerShellState extends State<SellerShell> {
 
 class _TabDef {
   final IconData icon, activeIcon;
-  final QIconKind kind;
   final String label;
-  const _TabDef(this.icon, this.activeIcon, this.label, {required this.kind});
+  const _TabDef(this.icon, this.activeIcon, this.label);
 }
 
 class _OnlineBadge extends StatefulWidget {

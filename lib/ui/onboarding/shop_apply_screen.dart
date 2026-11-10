@@ -236,7 +236,7 @@ class _ShopApplyScreenState extends State<ShopApplyScreen>
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(children: [
-                    Icon(Icons.info_outline_rounded,
+                    const Icon(Icons.info_outline_rounded,
                         color: cAmber, size: 19),
                     const SizedBox(width: 10),
                     Expanded(
@@ -262,7 +262,7 @@ class _ShopApplyScreenState extends State<ShopApplyScreen>
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Row(children: [
-                      Icon(Icons.cancel_outlined, color: cRed, size: 19),
+                      const Icon(Icons.cancel_outlined, color: cRed, size: 19),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -462,7 +462,7 @@ class _CityDropdown extends StatelessWidget {
             isExpanded: true,
             decoration: InputDecoration(
               prefixIcon:
-                  Icon(Icons.location_on_outlined, color: cGreen, size: 19),
+                  const Icon(Icons.location_on_outlined, color: cGreen, size: 19),
               hintText: tr('Выберите город', 'Қаланы таңдаңыз'),
               hintStyle: manrope(15, FontWeight.w500, color: cInk3),
               border: InputBorder.none,
@@ -585,7 +585,7 @@ class _ContractRow extends StatelessWidget {
           ),
           child: Row(children: [
             QIconTile(
-              icon: Icon(Icons.description_outlined,
+              icon: const Icon(Icons.description_outlined,
                   color: cGreen, size: 20),
               tone: 'green',
               size: 42,
@@ -602,7 +602,7 @@ class _ContractRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       ),

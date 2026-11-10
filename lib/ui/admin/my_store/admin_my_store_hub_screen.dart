@@ -64,7 +64,7 @@ class AdminMyStoreHubScreen extends StatelessWidget {
           return Column(children: [
             // ── Gradient header ────────────────────────────────────────
             Container(
-              decoration: BoxDecoration(gradient: kGrad),
+              decoration: const BoxDecoration(gradient: kGrad),
               child: SafeArea(
                 bottom: false,
                 child: Padding(
@@ -137,7 +137,7 @@ class AdminMyStoreHubScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Row(children: [
-                              Icon(Icons.lock_outline_rounded,
+                              const Icon(Icons.lock_outline_rounded,
                                   color: cRed, size: 20),
                               const SizedBox(width: 10),
                               Expanded(
@@ -509,7 +509,7 @@ class _HubFollowerCountLineState extends State<HubFollowerCountLine> {
         return Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Row(children: [
-            Icon(Icons.people_alt_outlined, size: 16, color: cInk3),
+            const Icon(Icons.people_alt_outlined, size: 16, color: cInk3),
             const SizedBox(width: 6),
             Text(followersLabel(n),
                 key: const ValueKey('hub-followers'),
@@ -613,7 +613,7 @@ class _KazpostToggleRowState extends State<_KazpostToggleRow> {
     return QCard(
       padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
       child: Row(children: [
-        QIconTile(
+        const QIconTile(
           tone: 'purple',
           size: 40,
           icon: Icon(Icons.local_post_office_outlined,

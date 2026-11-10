@@ -122,7 +122,7 @@ class _CourierChangeRequestsScreenState
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                  backgroundColor: cGreen, foregroundColor: Colors.white),
               child: Text(tr('Одобрить', 'Мақұлдау'))),
         ],
       ),
@@ -213,7 +213,7 @@ class _CourierChangeRequestsScreenState
         ),
         Expanded(
           child: _loading
-              ? Center(
+              ? const Center(
                   child:
                       CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : _error != null
@@ -326,7 +326,7 @@ class _RequestCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           QIconTile(
-            icon: Icon(Icons.delivery_dining_rounded,
+            icon: const Icon(Icons.delivery_dining_rounded,
                 color: cGreen, size: 20),
             tone: 'green',
             size: 40,
@@ -364,7 +364,7 @@ class _RequestCard extends StatelessWidget {
                   style: manrope(13, FontWeight.w600, color: cRedInk)
                       .copyWith(decoration: TextDecoration.lineThrough)),
               Row(children: [
-                Icon(Icons.arrow_downward_rounded,
+                const Icon(Icons.arrow_downward_rounded,
                     size: 14, color: cInk3),
                 const SizedBox(width: 4),
                 Expanded(
@@ -399,7 +399,7 @@ class _RequestCard extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: busy ? null : onReject,
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: cLine),
+                  side: const BorderSide(color: cLine),
                   minimumSize: const Size.fromHeight(46),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
@@ -413,7 +413,7 @@ class _RequestCard extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: busy ? null : onApprove,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill,
+                  backgroundColor: cGreen,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   minimumSize: const Size.fromHeight(46),

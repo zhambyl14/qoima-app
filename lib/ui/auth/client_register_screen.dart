@@ -259,9 +259,9 @@ class _ClientRegisterScreenState extends State<ClientRegisterScreen> {
               child: DropdownButtonFormField<String>(
                 initialValue: _selectedCity,
                 isExpanded: true,
-                icon: Icon(Icons.expand_more_rounded, color: cInk3),
+                icon: const Icon(Icons.expand_more_rounded, color: cInk3),
                 decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.location_city_outlined,
+                  prefixIcon: const Icon(Icons.location_city_outlined,
                       color: cGreen, size: 20),
                   hintText: tr('Выберите город', 'Қаланы таңдаңыз'),
                   hintStyle: manrope(15, FontWeight.w500, color: cInk3),

@@ -58,7 +58,7 @@ class _ReturnPolicyStoresScreenState extends State<ReturnPolicyStoresScreen> {
             TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(tr('Забрать', 'Қайтарып алу'),
-                    style: TextStyle(color: cRed))),
+                    style: const TextStyle(color: cRed))),
           ],
         ),
       );
@@ -139,7 +139,7 @@ class _ReturnPolicyStoresScreenState extends State<ReturnPolicyStoresScreen> {
             Expanded(
               child: snap.connectionState == ConnectionState.waiting &&
                       !snap.hasData
-                  ? Center(
+                  ? const Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : snap.hasError && !snap.hasData
@@ -190,7 +190,7 @@ class _SearchField extends StatelessWidget {
     return Container(
       height: 44,
       decoration: BoxDecoration(
-        color: cSurface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(kR14),
       ),
       child: TextField(
@@ -201,7 +201,7 @@ class _SearchField extends StatelessWidget {
           hintText:
               tr('Поиск: магазин, город, владелец', 'Іздеу: дүкен, қала, ие'),
           hintStyle: manrope(13.5, FontWeight.w500, color: cInk3),
-          prefixIcon: Icon(Icons.search_rounded, color: cInk3, size: 20),
+          prefixIcon: const Icon(Icons.search_rounded, color: cInk3, size: 20),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
         ),
@@ -249,7 +249,7 @@ class _StoreRow extends StatelessWidget {
           ]),
         ),
         if (busy)
-          Padding(
+          const Padding(
             padding: EdgeInsets.all(12),
             child: SizedBox(
                 width: 20,

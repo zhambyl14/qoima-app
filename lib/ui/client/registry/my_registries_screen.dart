@@ -119,7 +119,7 @@ class _MyRegistriesScreenState extends State<MyRegistriesScreen> {
 
   Widget _body() {
     if (_loading) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_error != null) {
@@ -198,7 +198,7 @@ class _RegistryCard extends StatelessWidget {
                       ),
                     ]),
               ),
-              Icon(Icons.chevron_right_rounded, color: cInk3),
+              const Icon(Icons.chevron_right_rounded, color: cInk3),
             ]),
             const SizedBox(height: 14),
             // Прогресс: алынған сыйлықтар / қалағандар.
@@ -208,7 +208,7 @@ class _RegistryCard extends StatelessWidget {
                 value: s.progress,
                 minHeight: 8,
                 backgroundColor: cLine2,
-                valueColor: AlwaysStoppedAnimation(cGreen),
+                valueColor: const AlwaysStoppedAnimation(cGreen),
               ),
             ),
             const SizedBox(height: 10),
@@ -263,7 +263,7 @@ class _EmptyIdea extends StatelessWidget {
             height: 96,
             alignment: Alignment.center,
             decoration:
-                BoxDecoration(shape: BoxShape.circle, color: cGreenTint),
+                const BoxDecoration(shape: BoxShape.circle, color: cGreenTint),
             child: const Text('🎁', style: TextStyle(fontSize: 46)),
           ),
         ),

@@ -72,7 +72,7 @@ class _ShopOwnersScreenState extends State<ShopOwnersScreen> {
                 ),
                 Expanded(
                   child: ownersSnap.connectionState == ConnectionState.waiting
-                      ? Center(
+                      ? const Center(
                           child: CircularProgressIndicator(
                               color: cGreen, strokeWidth: 2))
                       : list.isEmpty
@@ -144,9 +144,9 @@ class _ShopOwnersScreenState extends State<ShopOwnersScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: Icon(Icons.person_outline_rounded,
+              child: const Icon(Icons.person_outline_rounded,
                   color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
@@ -258,7 +258,7 @@ class _OwnerRow extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(13, 0, 13, 10),
             child: Row(children: [
-              Icon(Icons.info_outline_rounded, color: cRed, size: 15),
+              const Icon(Icons.info_outline_rounded, color: cRed, size: 15),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(owner.blockReason,
@@ -358,7 +358,7 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
     final canSubmit = _reason.isNotEmpty;
     return Container(
       padding: EdgeInsets.fromLTRB(18, 10, 18, 18 + bottom),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -380,9 +380,9 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
               child: Container(
                 width: 56,
                 height: 56,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                     color: cRedTint, shape: BoxShape.circle),
-                child: Icon(Icons.lock_outline_rounded,
+                child: const Icon(Icons.lock_outline_rounded,
                     color: cRed, size: 26),
               ),
             ),
@@ -434,7 +434,7 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
                                 child: Container(
                                   width: 10,
                                   height: 10,
-                                  decoration: BoxDecoration(
+                                  decoration: const BoxDecoration(
                                       color: cRed, shape: BoxShape.circle),
                                 ),
                               )
@@ -468,11 +468,11 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
                   fillColor: cBg,
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: BorderSide(color: cLine)),
+                      borderSide: const BorderSide(color: cLine)),
                   focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
                       borderSide:
-                          BorderSide(color: cRed, width: 1.5)),
+                          const BorderSide(color: cRed, width: 1.5)),
                 ),
               ),
               const SizedBox(height: 8),
@@ -485,7 +485,7 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Row(children: [
-                Icon(Icons.gavel_rounded, color: cRed, size: 17),
+                const Icon(Icons.gavel_rounded, color: cRed, size: 17),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -533,7 +533,7 @@ class _BlockOwnerSheetState extends State<_BlockOwnerSheet> {
                 onPressed: () => Navigator.pop(context),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: cInk2,
-                  side: BorderSide(color: cLine),
+                  side: const BorderSide(color: cLine),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15)),
                 ),

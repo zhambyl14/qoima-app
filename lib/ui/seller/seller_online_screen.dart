@@ -154,7 +154,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
       body: Column(children: [
         // ── Header ────────────────────────────────────────────────────────────
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Column(children: [
@@ -229,7 +229,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                                     width: 36,
                                     height: 4,
                                     decoration: BoxDecoration(
-                                        color: cLine,
+                                        color: Colors.grey.shade300,
                                         borderRadius:
                                             BorderRadius.circular(2)))),
                             const SizedBox(height: 14),
@@ -248,7 +248,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                               ),
                               child: Row(children: [
                                 const SizedBox(width: 14),
-                                Icon(Icons.qr_code_rounded,
+                                const Icon(Icons.qr_code_rounded,
                                     color: cGreen, size: 20),
                                 const SizedBox(width: 10),
                                 Expanded(
@@ -368,7 +368,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
             stream: _ordersStream,
             builder: (_, snap) {
               if (snap.connectionState == ConnectionState.waiting) {
-                return Center(
+                return const Center(
                     child: CircularProgressIndicator(color: cGreen));
               }
 
@@ -426,7 +426,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                                 color: cAmber.withValues(alpha: 0.35)),
                           ),
                           child: Row(children: [
-                            Icon(Icons.assignment_return_rounded,
+                            const Icon(Icons.assignment_return_rounded,
                                 color: cAmber, size: 20),
                             const SizedBox(width: 10),
                             Expanded(
@@ -490,7 +490,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                               Border.all(color: cRed.withValues(alpha: 0.3)),
                         ),
                         child: Row(children: [
-                          Icon(Icons.error_outline,
+                          const Icon(Icons.error_outline,
                               color: cRed, size: 18),
                           const SizedBox(width: 8),
                           Expanded(
@@ -502,7 +502,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                                     _lookupError = null;
                                     _codeCtrl.clear();
                                   }),
-                              child: Icon(Icons.close,
+                              child: const Icon(Icons.close,
                                   color: cRed, size: 18)),
                         ]),
                       ),
@@ -521,7 +521,7 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: cGreenFill,
+                              color: cGreen,
                               borderRadius: const BorderRadius.vertical(
                                   top: Radius.circular(16)),
                             ),
@@ -579,9 +579,9 @@ class _SellerOnlineScreenState extends State<SellerOnlineScreen> {
                           Container(
                             width: 72,
                             height: 72,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                                 color: cLine2, shape: BoxShape.circle),
-                            child: Icon(Icons.inbox_outlined,
+                            child: const Icon(Icons.inbox_outlined,
                                 size: 34, color: cInk3),
                           ),
                           const SizedBox(height: 12),
@@ -777,7 +777,7 @@ class _OrderCardState extends State<_OrderCard> {
           ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                  backgroundColor: cGreen, foregroundColor: Colors.white),
               child: Text(tr('Да, выдать', 'Иә, беру'))),
         ],
       ),
@@ -914,7 +914,7 @@ class _OrderCardState extends State<_OrderCard> {
         margin: const EdgeInsets.only(bottom: 12),
         child: QCard(
           padding: const EdgeInsets.all(24),
-          child: Center(child: CircularProgressIndicator(color: cGreen)),
+          child: const Center(child: CircularProgressIndicator(color: cGreen)),
         ),
       );
     }
@@ -950,7 +950,7 @@ class _OrderCardState extends State<_OrderCard> {
 
           // Client
           Row(children: [
-            Icon(Icons.person_outline, size: 15, color: cInk3),
+            const Icon(Icons.person_outline, size: 15, color: cInk3),
             const SizedBox(width: 6),
             Text(
               o.clientName.isNotEmpty
@@ -963,7 +963,7 @@ class _OrderCardState extends State<_OrderCard> {
           // Phone + copy
           const SizedBox(height: 2),
           Row(children: [
-            Icon(Icons.phone_outlined, size: 14, color: cInk3),
+            const Icon(Icons.phone_outlined, size: 14, color: cInk3),
             const SizedBox(width: 6),
             Text(o.clientPhone,
                 style: manrope(12, FontWeight.w500, color: cInk2)),
@@ -977,7 +977,7 @@ class _OrderCardState extends State<_OrderCard> {
                     behavior: SnackBarBehavior.floating,
                     duration: Duration(seconds: 1)));
               },
-              child: Icon(Icons.copy_outlined, size: 14, color: cInk3),
+              child: const Icon(Icons.copy_outlined, size: 14, color: cInk3),
             ),
           ]),
 
@@ -985,7 +985,7 @@ class _OrderCardState extends State<_OrderCard> {
           if (o.pickupCode.isNotEmpty && !o.isKazpost) ...[
             const SizedBox(height: 6),
             Row(children: [
-              Icon(Icons.qr_code_rounded, size: 14, color: cGreen),
+              const Icon(Icons.qr_code_rounded, size: 14, color: cGreen),
               const SizedBox(width: 6),
               Text(o.pickupCode,
                   style: manrope(13, FontWeight.w700,
@@ -1005,14 +1005,14 @@ class _OrderCardState extends State<_OrderCard> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(children: [
-                Icon(Icons.access_time_rounded, size: 15, color: cBlue),
+                const Icon(Icons.access_time_rounded, size: 15, color: cBlue),
                 const SizedBox(width: 6),
                 ReservationTimerWidget(expiresAt: o.expiresAt),
               ]),
             ),
           ],
 
-          Divider(height: 16, color: cLine),
+          const Divider(height: 16, color: cLine),
 
           // Аяқталған тапсырыс — бір жол қорытынды, қалғаны «Толығырақ» астында.
           if (!_showDetails)
@@ -1027,7 +1027,7 @@ class _OrderCardState extends State<_OrderCard> {
                 ),
                 Text(tr('Подробнее', 'Толығырақ'),
                     style: manrope(12, FontWeight.w800, color: cGreen)),
-                Icon(Icons.keyboard_arrow_down_rounded,
+                const Icon(Icons.keyboard_arrow_down_rounded,
                     size: 18, color: cGreen),
               ]),
             ),
@@ -1056,7 +1056,7 @@ class _OrderCardState extends State<_OrderCard> {
                 byCourier: o.byPlatformCourier,
               ),
 
-            Divider(height: 16, color: cLine),
+            const Divider(height: 16, color: cLine),
 
             // Payment summary
             if (o.isSmartReservation) ...[
@@ -1159,11 +1159,11 @@ class _OrderCardState extends State<_OrderCard> {
                   height: 40,
                   child: OutlinedButton.icon(
                     onPressed: _handOver,
-                    icon: Icon(Icons.person_pin_circle_outlined,
+                    icon: const Icon(Icons.person_pin_circle_outlined,
                         size: 16, color: cInk2),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cInk2,
-                      side: BorderSide(color: cLine),
+                      side: const BorderSide(color: cLine),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12)),
                       padding: EdgeInsets.zero,
@@ -1223,7 +1223,7 @@ class _OrderCardState extends State<_OrderCard> {
                 onPressed: _cancel,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: cRed,
-                  side: BorderSide(color: cRed),
+                  side: const BorderSide(color: cRed),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                   padding: EdgeInsets.zero,

@@ -76,7 +76,7 @@ class _IntegrationScreenState extends State<IntegrationScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(text),
-      backgroundColor: error ? cRed : cGreenFill,
+      backgroundColor: error ? cRed : cGreen,
       behavior: SnackBarBehavior.floating,
     ));
   }

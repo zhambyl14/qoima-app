@@ -53,7 +53,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(context.l10n.returnApproveSuccess),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
         ));
         // Navigate to receive screen so seller can continue immediately
@@ -152,7 +152,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
       backgroundColor: cBg,
       body: Column(children: [
         Container(
-          decoration: BoxDecoration(gradient: kGrad),
+          decoration: const BoxDecoration(gradient: kGrad),
           child: SafeArea(
             bottom: false,
             child: Padding(
@@ -329,7 +329,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.error_outline,
+                      const Icon(Icons.error_outline,
                           color: cRed, size: 16),
                       const SizedBox(width: 8),
                       Expanded(
@@ -377,7 +377,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
                       onPressed: _busy ? null : _showRejectDialog,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: cRed,
-                        side: BorderSide(color: cRed),
+                        side: const BorderSide(color: cRed),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12)),
                         padding:
@@ -392,7 +392,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
                     child: ElevatedButton(
                       onPressed: _busy ? null : _approve,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: cGreenFill,
+                        backgroundColor: cGreen,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -433,7 +433,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
                                 builder: (_) =>
                                     SellerReturnReceiveScreen(ret: r))),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: cGreenFill,
+                      backgroundColor: cGreen,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -455,7 +455,7 @@ class _ReviewBodyState extends State<_ReviewBody> {
                     onPressed: _busy ? null : _showRejectDialog,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: cRed,
-                      side: BorderSide(color: cRed),
+                      side: const BorderSide(color: cRed),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14)),
                     ),
@@ -512,6 +512,6 @@ class _Thumb extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child:
-            Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
+            const Icon(Icons.inventory_2_outlined, color: cGreen, size: 22),
       );
 }

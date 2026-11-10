@@ -31,7 +31,7 @@ Future<String?> promptTextDialog(
             child: Text(tr('Отмена', 'Бас тарту'))),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-              backgroundColor: cGreenFill, foregroundColor: Colors.white),
+              backgroundColor: cGreen, foregroundColor: Colors.white),
           onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
           child: Text(tr('Готово', 'Дайын')),
         ),

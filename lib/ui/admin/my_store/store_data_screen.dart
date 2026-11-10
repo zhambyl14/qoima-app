@@ -39,7 +39,7 @@ class StoreDataScreen extends StatelessWidget {
             Expanded(
               child: store == null
                   ? (snap.connectionState == ConnectionState.waiting
-                      ? Center(
+                      ? const Center(
                           child: CircularProgressIndicator(
                               color: cGreen, strokeWidth: 2))
                       : Center(
@@ -144,7 +144,7 @@ class _Body extends StatelessWidget {
                 width: 56,
                 height: 36,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
+                  gradient: const LinearGradient(
                     colors: [cAmber, Color(0xFFF5C451)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -190,7 +190,7 @@ class _Body extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Row(children: [
-                Icon(Icons.hourglass_top_rounded,
+                const Icon(Icons.hourglass_top_rounded,
                     color: cAmber, size: 20),
                 const SizedBox(width: 10),
                 Expanded(
@@ -211,7 +211,7 @@ class _Body extends StatelessWidget {
             const SizedBox(height: 12),
             QSoftButton(
               label: tr('Перейти к запросу', 'Сұранысқа өту'),
-              icon: Icon(Icons.chevron_right_rounded,
+              icon: const Icon(Icons.chevron_right_rounded,
                   color: cGreenDeep, size: 19),
               onPressed: () => Navigator.push(
                 context,
@@ -228,7 +228,7 @@ class _Body extends StatelessWidget {
                 border: Border.all(color: cLine),
               ),
               child: Row(children: [
-                Icon(Icons.info_outline_rounded, color: cInk3, size: 18),
+                const Icon(Icons.info_outline_rounded, color: cInk3, size: 18),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

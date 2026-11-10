@@ -76,7 +76,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
       _bodyCtrl.clear();
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(tr('Рассылка отправлена!', 'Хабарлама жіберілді!')),
-        backgroundColor: cGreenFill,
+        backgroundColor: cGreen,
         behavior: SnackBarBehavior.floating,
       ));
       await _load();
@@ -117,7 +117,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
         ),
         Expanded(
           child: _loading
-              ? Center(
+              ? const Center(
                   child: CircularProgressIndicator(color: cGreen, strokeWidth: 2))
               : ListView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
@@ -147,7 +147,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
                             labelText: tr('Заголовок', 'Тақырып'),
                             hintText: tr('Новая коллекция уже в магазине!',
                                 'Жаңа коллекция дүкенде!'),
-                            prefixIcon: Icon(Icons.campaign_outlined, color: cGreen, size: 20),
+                            prefixIcon: const Icon(Icons.campaign_outlined, color: cGreen, size: 20),
                           ),
                         ),
                         TextField(
@@ -160,7 +160,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
                             hintText: tr('Скидка 20% на всё до конца недели',
                                 'Аптаның соңына дейін бәріне 20% жеңілдік'),
                             alignLabelWithHint: true,
-                            prefixIcon: Icon(Icons.notes_rounded, color: cGreen, size: 20),
+                            prefixIcon: const Icon(Icons.notes_rounded, color: cGreen, size: 20),
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -172,7 +172,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
                               borderRadius: BorderRadius.circular(11),
                             ),
                             child: Row(children: [
-                              Icon(Icons.schedule_rounded, size: 16, color: cAmber),
+                              const Icon(Icons.schedule_rounded, size: 16, color: cAmber),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -190,7 +190,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
                             child: ElevatedButton(
                               onPressed: _sending ? null : _send,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: cGreenFill,
+                                backgroundColor: cGreen,
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
@@ -226,7 +226,7 @@ class _StoreBroadcastScreenState extends State<StoreBroadcastScreen> {
                                 height: 36,
                                 decoration: BoxDecoration(
                                     color: cGreenTint, borderRadius: BorderRadius.circular(10)),
-                                child: Icon(Icons.campaign_rounded, color: cGreen, size: 18),
+                                child: const Icon(Icons.campaign_rounded, color: cGreen, size: 18),
                               ),
                               const SizedBox(width: 10),
                               Expanded(

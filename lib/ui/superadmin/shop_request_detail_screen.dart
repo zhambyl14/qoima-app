@@ -36,7 +36,7 @@ class _ShopRequestDetailScreenState extends State<ShopRequestDetailScreen> {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Магазин «${req.shopName}» одобрен', '«${req.shopName}» дүкені мақұлданды')),
-          backgroundColor: cGreenFill,
+          backgroundColor: cGreen,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -70,7 +70,7 @@ class _ShopRequestDetailScreenState extends State<ShopRequestDetailScreen> {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(tr('Заявка отклонена', 'Өтінім қабылданбады')),
-          backgroundColor: cInkFill,
+          backgroundColor: cInk,
           behavior: SnackBarBehavior.floating,
         ));
       }
@@ -109,7 +109,7 @@ class _ShopRequestDetailScreenState extends State<ShopRequestDetailScreen> {
                   child: Column(children: [
                     Row(children: [
                       QIconTile(
-                        icon: Icon(Icons.person_outline_rounded,
+                        icon: const Icon(Icons.person_outline_rounded,
                             color: cGreen, size: 20),
                         tone: 'green',
                         size: 44,
@@ -186,11 +186,11 @@ class _ShopRequestDetailScreenState extends State<ShopRequestDetailScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
-                                    color: cSurface,
+                                    color: Colors.white,
                                     borderRadius: BorderRadius.circular(9),
                                     border: Border.all(color: cLine)),
                                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                                  Icon(Icons.qr_code_2_rounded,
+                                  const Icon(Icons.qr_code_2_rounded,
                                       size: 14, color: cGreenDeep),
                                   const SizedBox(width: 5),
                                   Text(bankName(e.key),
@@ -225,7 +225,7 @@ class _ShopRequestDetailScreenState extends State<ShopRequestDetailScreen> {
                       onPressed: _loading ? null : _reject,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: cRed,
-                        side: BorderSide(color: cRed),
+                        side: const BorderSide(color: cRed),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15)),
                       ),
@@ -278,7 +278,7 @@ class _CardInfoCard extends StatelessWidget {
             width: 56,
             height: 36,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
+              gradient: const LinearGradient(
                 colors: [cAmber, Color(0xFFF5C451)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,

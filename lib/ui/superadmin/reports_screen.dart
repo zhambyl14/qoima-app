@@ -218,7 +218,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             ),
             Expanded(
               child: snap.connectionState == ConnectionState.waiting
-                  ? Center(
+                  ? const Center(
                       child: CircularProgressIndicator(
                           color: cGreen, strokeWidth: 2))
                   : list.isEmpty
@@ -251,9 +251,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
             Container(
               width: 72,
               height: 72,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                   color: cGreenTint, shape: BoxShape.circle),
-              child: Icon(Icons.flag_outlined, color: cGreen, size: 34),
+              child: const Icon(Icons.flag_outlined, color: cGreen, size: 34),
             ),
             const SizedBox(height: 14),
             Text(tr('Жалоб нет', 'Шағым жоқ'),
@@ -363,7 +363,7 @@ class ReportCard extends StatelessWidget {
         if (report.storeName.isNotEmpty) ...[
           const SizedBox(height: 8),
           Row(children: [
-            Icon(Icons.storefront_outlined, size: 14, color: cInk3),
+            const Icon(Icons.storefront_outlined, size: 14, color: cInk3),
             const SizedBox(width: 5),
             // Flexible: ұзын дүкен атауы тар экранда (320px) Row-дан шықпасын.
             Flexible(

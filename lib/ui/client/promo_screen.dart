@@ -56,7 +56,7 @@ class _PromoScreenState extends State<PromoScreen>
                   dividerColor: Colors.transparent,
                   indicatorSize: TabBarIndicatorSize.tab,
                   indicator: BoxDecoration(
-                    color: cSurface,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   labelColor: cGreenDeep,
@@ -129,7 +129,7 @@ class _InviteTabState extends State<_InviteTab>
   Widget build(BuildContext context) {
     super.build(context);
     if (_loading) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     return RefreshIndicator(
@@ -146,7 +146,7 @@ class _InviteTabState extends State<_InviteTab>
               border: Border.all(color: cGreen.withValues(alpha: 0.28)),
             ),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.volunteer_activism_rounded,
+              const Icon(Icons.volunteer_activism_rounded,
                   color: cGreenDeep, size: 20),
               const SizedBox(width: 10),
               Expanded(
@@ -164,7 +164,7 @@ class _InviteTabState extends State<_InviteTab>
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
               child: Column(children: [
-                Icon(Icons.storefront_outlined, color: cInk3, size: 40),
+                const Icon(Icons.storefront_outlined, color: cInk3, size: 40),
                 const SizedBox(height: 12),
                 Text(
                     tr('Пока нечего предложить друзьям. Сделайте первый заказ — и магазин появится здесь.',
@@ -225,11 +225,11 @@ class _StoreInviteCard extends StatelessWidget {
               child: store.logoUrl.isNotEmpty
                   ? Image.network(store.logoUrl,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Icon(
+                      errorBuilder: (_, __, ___) => const Icon(
                           Icons.storefront_rounded,
                           color: cGreenDeep,
                           size: 20))
-                  : Icon(Icons.storefront_rounded,
+                  : const Icon(Icons.storefront_rounded,
                       color: cGreenDeep, size: 20),
             ),
             const SizedBox(width: 12),
@@ -246,7 +246,7 @@ class _StoreInviteCard extends StatelessWidget {
                         tone: 'green'),
                   ]),
             ),
-            Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
+            const Icon(Icons.chevron_right_rounded, color: cInk3, size: 20),
           ]),
         ),
       );

@@ -126,7 +126,7 @@ class _CourierOrdersTabState extends State<CourierOrdersTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     final list = _list;
@@ -164,7 +164,7 @@ class _CourierOrdersTabState extends State<CourierOrdersTab> {
           onRefresh: _load,
           child: list.isEmpty
               ? ListView(padding: const EdgeInsets.fromLTRB(32, 90, 32, 32), children: [
-                  Icon(Icons.inbox_outlined, size: 44, color: cInk3),
+                  const Icon(Icons.inbox_outlined, size: 44, color: cInk3),
                   const SizedBox(height: 12),
                   Text(tr('Пусто', 'Бос'),
                       textAlign: TextAlign.center,
@@ -270,7 +270,7 @@ class _OrderRow extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 3),
             child: Row(children: [
-              Icon(Icons.delivery_dining_rounded,
+              const Icon(Icons.delivery_dining_rounded,
                   size: 14, color: cInk3),
               const SizedBox(width: 5),
               Text(courier,

@@ -365,7 +365,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
           ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: cGreenFill, foregroundColor: Colors.white),
+                  backgroundColor: cGreen, foregroundColor: Colors.white),
               child: Text(tr('Да, записать', 'Иә, жазу'))),
         ],
       ),
@@ -439,7 +439,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
 
   Widget _body() {
     if (_loading) {
-      return Center(
+      return const Center(
           child: CircularProgressIndicator(color: cGreen, strokeWidth: 2));
     }
     if (_error != null) {
@@ -504,7 +504,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.warning_amber_rounded,
+                const Icon(Icons.warning_amber_rounded,
                     size: 15, color: cAmberInk),
                 const SizedBox(width: 6),
                 Expanded(
@@ -549,7 +549,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
           SizedBox(
             width: 44,
             child: _defaultSaving
-                ? Center(
+                ? const Center(
                     child: SizedBox(
                         width: 18,
                         height: 18,
@@ -608,7 +608,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
         padding: const EdgeInsets.fromLTRB(14, 4, 6, 4),
         child: Column(children: [
           for (final (i, e) in _rows.entries.indexed) ...[
-            if (i > 0) Divider(height: 1, color: cLine),
+            if (i > 0) const Divider(height: 1, color: cLine),
             _routeRow(city, e.key, e.value),
           ],
         ]),
@@ -709,7 +709,7 @@ class _KazpostTariffsScreenState extends State<KazpostTariffsScreen> {
     final city = _city;
     if (city == null) return const SizedBox.shrink();
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: cSurface,
         border: Border(top: BorderSide(color: cLine)),
       ),
@@ -787,7 +787,7 @@ class _PriceDialogState extends State<_PriceDialog> {
         ElevatedButton(
           onPressed: _value > 0 ? () => Navigator.pop(context, _value) : null,
           style: ElevatedButton.styleFrom(
-              backgroundColor: cGreenFill, foregroundColor: Colors.white),
+              backgroundColor: cGreen, foregroundColor: Colors.white),
           child: Text(tr('Заполнить', 'Толтыру')),
         ),
       ],
