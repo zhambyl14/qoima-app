@@ -123,14 +123,19 @@ class IntegrationService {
   Future<BarcodeHit?> findByCode(String rawCode) async {
     final code = rawCode.trim();
     if (code.isEmpty) return null;
-    final bar = await _sb
-        .from('product_barcodes')
-        .select('product_id,size')
-        .eq('barcode', code)
-        .maybeSingle();
-    if (bar != null) {
-      return BarcodeHit(bar['product_id'] as String, bar['size'] as String? ?? '');
-    }
+    // 0091 әлі қолданылмаған БД-да кесте жоқ — онда жылдам код/артикулмен
+    // іздеуге үнсіз түсеміз (касса тоқтамасын).
+    try {
+      final bar = await _sb
+          .from('product_barcodes')
+          .select('product_id,size')
+          .eq('barcode', code)
+          .maybeSingle();
+      if (bar != null) {
+        return BarcodeHit(
+            bar['product_id'] as String, bar['size'] as String? ?? '');
+      }
+    } on PostgrestException catch (_) {}
     final owner = _ownerUid;
     if (owner.isEmpty) return null;
     // Екі бөлек `eq` сұрауы: `or=` сүзгісіне пайдаланушы мәтінін қоспаймыз.

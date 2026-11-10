@@ -5,8 +5,10 @@ import '../../../core/app_user.dart';
 import '../../../core/warehouse_context.dart';
 import '../../../data/models/models.dart';
 import '../../../data/services/firestore_service.dart';
+import '../../../data/services/integration_service.dart';
 import '../../../theme/qoima_design.dart';
 import '../../../theme/qoima_v2.dart';
+import '../../shared/barcode_scanner_screen.dart';
 import '../../shared/mandatory_warehouse_picker.dart';
 
 import '../../../core/lang.dart';
@@ -40,7 +42,12 @@ class MakeSaleScreen extends StatefulWidget {
 
 class _MakeSaleScreenState extends State<MakeSaleScreen> {
   final _service = FirestoreService();
+  final _integration = IntegrationService();
   final _headerSearchCtrl = TextEditingController();
+  // Сканерленген штрих-код размерді де білдірсе (0091 product_barcodes.size) —
+  // себетке сол размер бірден 1 дана болып түседі: тауар id → размер.
+  final Map<String, String> _scannedSizes = {};
+  bool _scanning = false;
   String _headerQ = '';
 
   int _step = 0;
@@ -120,7 +127,19 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
         noStock.add(prod.name);
         continue;
       }
-      items.add(CartItem(product: prod, batch: whBatches.first));
+      // Сканерленген размер бар партияны аламыз да, оны 1 дана етіп қоямыз.
+      final scanned = _scannedSizes[id];
+      var batch = whBatches.first;
+      Map<String, int>? preset;
+      if (scanned != null) {
+        final withSize =
+            whBatches.where((b) => b.availableForSize(scanned) > 0);
+        if (withSize.isNotEmpty) {
+          batch = withSize.first;
+          preset = {scanned: 1};
+        }
+      }
+      items.add(CartItem(product: prod, batch: batch, sizes: preset));
     }
 
     if (noStock.isNotEmpty && mounted) {
@@ -136,6 +155,56 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
         _step = 1;
         _isConfirming = false;
       });
+    }
+  }
+
+  // ── Штрих-кодты сканерлеп тауар қосу ──────────────────────────────────────
+  Future<void> _scanAndAdd() async {
+    if (_scanning) return;
+    final code = await scanBarcode(context);
+    if (code == null || !mounted) return;
+    setState(() => _scanning = true);
+    try {
+      final hit = await _integration.findByCode(code);
+      if (!mounted) return;
+      if (hit == null) {
+        _snack(
+            tr('Товар с кодом $code не найден', '$code кодты тауар табылмады'),
+            isError: true);
+        return;
+      }
+      final whId = _activeWarehouseId(context);
+      final prod = await _service.getProduct(hit.productId);
+      final batches = await _service.getBatches(hit.productId);
+      if (!mounted) return;
+      final inStock = batches.any((b) =>
+          (whId.isEmpty || b.warehouseId == whId) &&
+          (hit.size.isEmpty
+              ? b.availableSizes.isNotEmpty
+              : b.availableForSize(hit.size) > 0));
+      if (prod == null || !inStock) {
+        _snack(
+            hit.size.isEmpty
+                ? tr('${prod?.name ?? code}: нет на этом складе',
+                    '${prod?.name ?? code}: бұл қоймада жоқ')
+                : tr('${prod?.name ?? code}: размера ${hit.size} нет на этом складе',
+                    '${prod?.name ?? code}: ${hit.size} өлшемі бұл қоймада жоқ'),
+            isError: true);
+        return;
+      }
+      HapticFeedback.selectionClick();
+      setState(() {
+        _selectedIds.add(hit.productId);
+        if (hit.size.isNotEmpty) _scannedSizes[hit.productId] = hit.size;
+      });
+      _snack(hit.size.isEmpty
+          ? tr('Добавлено: ${prod.name}', 'Қосылды: ${prod.name}')
+          : tr('Добавлено: ${prod.name}, размер ${hit.size}',
+              'Қосылды: ${prod.name}, өлшемі ${hit.size}'));
+    } catch (e) {
+      if (mounted) _snack(friendlyError(e), isError: true);
+    } finally {
+      if (mounted) setState(() => _scanning = false);
     }
   }
 
@@ -445,9 +514,11 @@ class _MakeSaleScreenState extends State<MakeSaleScreen> {
                   productStream: _productStream(whId),
                   selectedIds: _selectedIds,
                   externalQuery: _headerQ,
+                  onScan: _scanning ? null : _scanAndAdd,
                   onToggle: (id) => setState(() {
                     if (_selectedIds.contains(id)) {
                       _selectedIds.remove(id);
+                      _scannedSizes.remove(id);
                     } else {
                       _selectedIds.add(id);
                     }
@@ -673,11 +744,15 @@ class _Step1 extends StatefulWidget {
   final String externalQuery;
   final void Function(String) onToggle;
 
+  /// Штрих-код сканерін ашады (null — қазір қолжетімсіз).
+  final VoidCallback? onScan;
+
   const _Step1(
       {required this.productStream,
       required this.selectedIds,
       this.externalQuery = '',
-      required this.onToggle});
+      required this.onToggle,
+      this.onScan});
 
   @override
   State<_Step1> createState() => _Step1State();
@@ -780,7 +855,9 @@ class _Step1State extends State<_Step1> {
           // ── Search bar ───────────────────────────────────────────────────
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
-            child: Container(
+            child: Row(children: [
+              Expanded(
+                child: Container(
               decoration: BoxDecoration(
                 color: cSurface,
                 borderRadius: BorderRadius.circular(14),
@@ -823,6 +900,27 @@ class _Step1State extends State<_Step1> {
                 ),
               ),
             ),
+              ),
+              const SizedBox(width: 8),
+              // Штрих-код сканері: тауарды камерамен тауып, бірден таңдайды.
+              Tooltip(
+                message: tr('Сканировать штрихкод', 'Штрих-кодты сканерлеу'),
+                child: GestureDetector(
+                  onTap: widget.onScan,
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: cGreenTint,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: cGreenTint2),
+                    ),
+                    child: Icon(Icons.qr_code_scanner_rounded,
+                        color: cGreen, size: 22),
+                  ),
+                ),
+              ),
+            ]),
           ),
 
           // ── Санат бойынша сүзгі — таңдалғанда тек сол санаттың тауарлары

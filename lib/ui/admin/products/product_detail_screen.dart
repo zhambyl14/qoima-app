@@ -1,3 +1,4 @@
+import 'product_barcodes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -1557,6 +1558,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           icon: Icons.public_outlined),
                   ]),
                   const SizedBox(height: 12),
+                  // Штрих-кодтар (0091): кассада сканерлеу және 1С сәйкестігі.
+                  ProductBarcodesTile(
+                    productId: p.id,
+                    sizes: ({
+                      for (final b in batches) ...b.sizesQuantity.keys,
+                    }.toList()
+                      ..sort()),
+                  ),
                   // Категория сипаттамалары (0085) — схема ретімен, толтырылғандары.
                   if (displayAttributes(p.effectiveCategoryKey, p.attributes)
                       .isNotEmpty) ...[
