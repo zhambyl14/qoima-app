@@ -21,6 +21,7 @@ import 'gift/gift_create_sheet.dart';
 import 'registry/add_to_registry_sheet.dart';
 import 'related_products_section.dart';
 import 'report_sheet.dart';
+import 'size_guide_sheet.dart';
 import 'returnability_badge.dart';
 import 'reviews_section.dart';
 import 'questions_section.dart';
@@ -670,6 +671,15 @@ class _ClientProductDetailState extends State<ClientProductDetail> {
                                   ),
                                 );
                               }).toList(),
+                            ),
+                            // Өлшем кестесі + «сізге 42 сәйкес келеді» (өлшем
+                            // сәйкес келмеуінен болатын қайтаруды азайтады).
+                            SizeGuideHint(
+                              categoryKey:
+                                  _currentProduct.effectiveCategoryKey,
+                              sizes: allSizes,
+                              onPick: (size) =>
+                                  setState(() => _selectedSize = size),
                             ),
                           ],
 
