@@ -468,3 +468,38 @@ describe('send confirmation (ack)', () => {
     assert.deepEqual([r.status, r.body.error], [429, 'RECIPIENT_LIMIT_10MIN']);
   });
 });
+
+// ── initialize timeout: longer wait + the reason is visible in the log ──────
+describe('WhatsApp Web init timeout (Railway: «Waiting failed: 30000ms exceeded»)', () => {
+  after(stop);
+
+  it('authTimeoutMs is raised (default 50 s, below CODE_WAIT_MS)', async () => {
+    await stop().catch(() => {});
+    await boot();
+    assert.equal(clients[0].opts.authTimeoutMs, 180, 'capped at 90% of CODE_WAIT_MS (200) in tests');
+    await stop();
+    await boot({ CODE_WAIT_MS: '60000' });
+    assert.equal(clients[0].opts.authTimeoutMs, 50000);
+  });
+
+  it('pair init failure → 502 PAIR_FAILED at once, log has the error text and the socket state', async () => {
+    await stop().catch(() => {});
+    await boot();
+    const origInit = FakeClient.prototype.initialize;
+    FakeClient.prototype.initialize = async function () {
+      this.pupPage = { evaluate: async () => 'OPENING' };
+      throw 'auth timeout'; // whatsapp-web.js throws plain strings here
+    };
+    try {
+      const t0 = Date.now();
+      const r = await json(await req('/admin/pair', { method: 'POST', body: { phone: NEW } }));
+      assert.deepEqual([r.status, r.body.error], [502, 'PAIR_FAILED']);
+      assert.ok(Date.now() - t0 < 150, 'did not wait for CODE_WAIT_MS');
+      assert.ok(logs.some((l) => l.includes('[pair] initialize failed: auth timeout (socket=OPENING)')), logs.join('\n'));
+      const s = (await json(await req('/admin/status'))).body;
+      assert.deepEqual([s.pairing, s.error, s.phone], ['failed', 'INIT_FAILED', OLD]);
+    } finally {
+      FakeClient.prototype.initialize = origInit;
+    }
+  });
+});

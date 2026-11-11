@@ -97,6 +97,9 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
   const PAIR_TTL_MS = num('PAIR_TTL_MS', 180_000); // the user has 3 minutes to enter the code
   const PAIR_RETRY_MS = num('PAIR_RETRY_MS', 30_000); // min gap between /admin/pair requests
   const CODE_WAIT_MS = num('CODE_WAIT_MS', 60_000); // how long to wait for WhatsApp to issue the code
+  // whatsapp-web.js waits only 30 s (twice) for WhatsApp Web to load and for its socket to leave OPENING.
+  // On Railway that is sometimes not enough («Waiting failed: 30000ms exceeded»). Keep it below CODE_WAIT_MS.
+  const AUTH_TIMEOUT_MS = Math.min(num('AUTH_TIMEOUT_MS', 50_000), Math.floor(CODE_WAIT_MS * 0.9));
   const RETIRE_WAIT_MS = num('RETIRE_WAIT_MS', 20_000); // let an in-flight send on the old session finish
   const RECONNECT_BASE_MS = num('RECONNECT_BASE_MS', 5000);
   const RECONNECT_JITTER_MS = num('RECONNECT_JITTER_MS', 3000);
@@ -270,6 +273,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
   function makeClient(clientId, pairPhone) {
     return new Client({
       authStrategy: new LocalAuth({ dataPath: SESSION_DIR, ...(clientId ? { clientId } : {}) }),
+      authTimeoutMs: AUTH_TIMEOUT_MS,
       ...(pairPhone
         ? { pairWithPhoneNumber: { phoneNumber: pairPhone, showNotification: true, intervalMs: PAIR_TTL_MS } }
         : {}),
@@ -278,6 +282,22 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
         ? { webVersion: WA_WEB_VERSION, webVersionCache: { type: 'remote', remotePath: WA_WEB_VERSION_URL } }
         : {}),
     });
+  }
+
+  // whatsapp-web.js sometimes throws plain strings ('auth timeout', 'ready timeout', 't').
+  const errText = (e) => String(typeof e === 'string' ? e : (e?.message ?? e ?? 'unknown')).slice(0, 160);
+
+  /** WhatsApp Web socket state (OPENING / PAIRING / UNPAIRED / CONNECTED …) for diagnostics; never throws. */
+  async function socketState(client) {
+    try {
+      const st = await Promise.race([
+        client?.pupPage?.evaluate(() => window.require?.('WAWebSocketModel')?.Socket?.state ?? null),
+        sleep(3000).then(() => 'timeout'),
+      ]);
+      return st ? String(st).slice(0, 30) : 'none';
+    } catch {
+      return 'no-page';
+    }
   }
 
   /** Every (re)start of a Chromium profile goes through here: stale singleton locks are cleared first. */
@@ -364,7 +384,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     try {
       await initClient(slot.client, clientId);
     } catch (e) {
-      log('[wa] initialize failed:', e?.message?.slice(0, 160));
+      log(`[wa] initialize failed: ${errText(e)} (socket=${await socketState(slot.client)})`);
       scheduleReconnect(slot);
     }
     return slot;
@@ -385,7 +405,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
       try {
         await initClient(slot.client, slot.clientId);
       } catch (e) {
-        log('[wa] initialize failed:', e?.message?.slice(0, 160));
+        log(`[wa] initialize failed: ${errText(e)} (socket=${await socketState(slot.client)})`);
         scheduleReconnect(slot);
       }
     }, delay).unref?.();
@@ -498,8 +518,9 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
       c.codeTimer.unref?.();
       Promise.resolve()
         .then(() => initClient(c.client, clientId))
-        .catch((e) => {
-          log('[pair] initialize failed:', e?.message?.slice(0, 120));
+        .catch(async (e) => {
+          // read the socket state before the browser is destroyed: OPENING = cannot reach WhatsApp servers
+          log(`[pair] initialize failed: ${errText(e)} (socket=${await socketState(c.client)})`);
           dropCandidate(c, 'failed', 'INIT_FAILED');
           fail(502, 'PAIR_FAILED');
         });
