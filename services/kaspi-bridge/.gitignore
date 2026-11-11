@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# runtime state (keypair, device identity, encrypted session, tracked payments) — Railway Volume /data
+data/
+*.tmp
+logs/
+# upstream file names, in case the service is run from an old layout
+keypair.json*
+device.json*
+ecdh-keypair.json
+webhooks.json
+tracked-payments.json
+webhook-retries.json

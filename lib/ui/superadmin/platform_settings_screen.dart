@@ -7,6 +7,7 @@ import '../../core/feature_flags.dart';
 import '../../core/lang.dart';
 import '../../theme/qoima_design.dart';
 import 'courier_change_requests_screen.dart';
+import 'kaspi_merchants_screen.dart';
 import 'kazpost_tariffs_screen.dart';
 import 'return_policy_stores_screen.dart';
 import 'support_inbox_screen.dart';
@@ -169,6 +170,26 @@ const _flagInfos = <_FlagInfo>[
     'Тірі қойма',
     'На карточке товара: «осталось 3 шт.», когда товара мало.',
     'Тауар аз қалғанда карточкада: «3 дана қалды».',
+  ),
+  _FlagInfo(
+    FeatureFlags.otpWhatsapp,
+    Icons.chat_rounded,
+    'green',
+    'Код через WhatsApp',
+    'WhatsApp арқылы код',
+    'При регистрации и восстановлении пароля код можно получить в WhatsApp (Telegram работает всегда). Выключите, если номер бота заблокирован.',
+    'Тіркелуде және құпиясөзді қалпына келтіруде кодты WhatsApp-қа алуға болады (Telegram әрқашан жұмыс істейді). Бот нөмірі бұғатталса — өшіріңіз.',
+    secrets: 'WHATSAPP_BOT_URL, WHATSAPP_BOT_TOKEN',
+  ),
+  _FlagInfo(
+    FeatureFlags.kaspiAutopay,
+    Icons.qr_code_2_rounded,
+    'red',
+    'Kaspi автооплата',
+    'Kaspi автотөлем',
+    'Владелец подключает кассира своего Kaspi Pay — деньги идут ему напрямую, заказ подтверждается сам. Только в режиме «оплата каждому магазину».',
+    'Иесі өз Kaspi Pay кассирін қосады — ақша тікелей соған түседі, тапсырыс өзі расталады. Тек «әр дүкенге бөлек төлем» режимінде.',
+    secrets: 'KASPI_BRIDGE_URL, KASPI_BRIDGE_TOKEN, KASPI_WEBHOOK_SECRET',
   ),
 ];
 
@@ -767,6 +788,15 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       QSecLabel(tr('Связанные разделы', 'Байланысты бөлімдер')),
+      QMenuItem(
+        icon: Icons.qr_code_2_rounded,
+        tone: 'red',
+        title: tr('Kaspi автооплата магазинов', 'Дүкендердің Kaspi автотөлемі'),
+        subtitle: tr('Подключения, блокировка, подключить за владельца',
+            'Қосылымдар, бұғаттау, иесінің атынан қосу'),
+        onTap: () => open(const KaspiMerchantsScreen()),
+      ),
+      const SizedBox(height: 8),
       QMenuItem(
         icon: Icons.support_agent_rounded,
         tone: 'green',

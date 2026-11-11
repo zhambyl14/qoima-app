@@ -22,6 +22,7 @@ import 'admin_questions_screen.dart';
 import 'admin_reviews_screen.dart';
 import 'admin_store_visibility_screen.dart';
 import 'demand_signals_screen.dart';
+import 'kaspi_autopay_screen.dart';
 import 'referral_settings_screen.dart';
 import 'return_policy_settings_screen.dart';
 import 'store_broadcast_screen.dart';
@@ -185,6 +186,29 @@ class AdminMyStoreHubScreen extends StatelessWidget {
                           HubFollowerCountLine(storeUid: store.adminUid),
                         const SizedBox(height: 20),
 
+                        // 0095: Kaspi автотөлем — суперадмин жалаушаны қосқанда көрінеді
+                        ListenableBuilder(
+                          listenable: FeatureFlags.instance,
+                          builder: (ctx, _) => !FeatureFlags.instance
+                                  .isOn(FeatureFlags.kaspiAutopay)
+                              ? const SizedBox.shrink()
+                              : Padding(
+                                  padding: const EdgeInsets.only(bottom: 20),
+                                  child: QMenuItem(
+                                    icon: Icons.qr_code_2_rounded,
+                                    tone: 'red',
+                                    title: tr('Kaspi автооплата', 'Kaspi автотөлем'),
+                                    subtitle: tr(
+                                        'Клиент платит в Kaspi — заказ подтверждается сам',
+                                        'Клиент Kaspi-де төлейді — тапсырыс өзі расталады'),
+                                    onTap: () => Navigator.push(
+                                        ctx,
+                                        MaterialPageRoute(
+                                            builder: (_) =>
+                                                const KaspiAutopayScreen())),
+                                  ),
+                                ),
+                        ),
                         QSecLabel(tr('Акции', 'Акциялар')),
                         const SizedBox(height: 8),
                         QMenuItem(

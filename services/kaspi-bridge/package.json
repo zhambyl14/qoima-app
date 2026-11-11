@@ -1,0 +1,40 @@
+{
+  "name": "qoima-kaspi-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "QOIMA Kaspi auto-payment bridge, one cashier per shop owner (based on tapter-dev/kaspi-pos-automation, MIT). Standalone Railway service.",
+  "main": "server.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tapter-dev/kaspi-pos-automation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tapter-dev/kaspi-pos-automation/issues"
+  },
+  "homepage": "https://github.com/tapter-dev/kaspi-pos-automation#readme",
+  "keywords": [
+    "kaspi",
+    "kaspi-pay",
+    "pos",
+    "payment",
+    "automation",
+    "qr-payment",
+    "invoice"
+  ],
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check qoima.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "qrcode": "^1.5.4"
+  },
+  "private": true
+}

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../data/services/auth_service.dart';
 import '../../theme/qoima_design.dart';
-import 'telegram_verify_button.dart';
+import '../../data/services/phone_otp_service.dart';
+import 'phone_verify_field.dart';
 
 import '../../core/lang.dart';
-/// Құпиясөзді қалпына келтіру — Telegram арқылы (SMS-сіз).
+/// Құпиясөзді қалпына келтіру — Telegram / WhatsApp кодымен (SMS-сіз).
 ///
-/// Ағын: телефонды Telegram-мен растайды (иесі екені дәлелденеді) → жаңа
+/// Ағын: телефонды кодпен растайды (иесі екені дәлелденеді) → жаңа
 /// құпиясөз енгізеді → edge функциясы парольді жаңартады да, сол телефон+жаңа
 /// парольмен КІРЕДІ → реактивті gate дұрыс экранға ауыстырады.
 /// Барлық рөлге ортақ (клиент/сатушы/админ/суперадмин).
@@ -22,8 +23,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _passCtrl = TextEditingController();
   final _confirmCtrl = TextEditingController();
 
-  String? _verifiedPhone;
-  String? _verifyToken;
+  PhoneProof? _proof;
   bool _isLoading = false;
   bool _obscure = true;
   String? _error;
@@ -36,8 +36,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _submit() async {
-    if (_verifiedPhone == null || _verifyToken == null) {
-      setState(() => _error = tr('Подтвердите номер через Telegram', 'Нөмірді Telegram арқылы растаңыз'));
+    if (_proof == null) {
+      setState(() => _error = tr('Подтвердите номер телефона', 'Телефон нөмірін растаңыз'));
       return;
     }
     if (_passCtrl.text.length < 6) {
@@ -53,8 +53,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       _error = null;
     });
     try {
-      await _authService.resetPasswordViaTelegram(
-        token: _verifyToken!,
+      await _authService.resetPasswordWithProof(
+        proof: _proof!,
         newPassword: _passCtrl.text,
       );
       // Сәтті — жаңа парольмен кірдік, реактивті gate экранды ауыстырады.
@@ -70,7 +70,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final verified = _verifiedPhone != null;
+    final verified = _proof != null;
     return Scaffold(
       backgroundColor: cBg,
       body: Column(children: [
@@ -101,19 +101,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     style: manrope(19, FontWeight.w800, color: cInk)),
                 const SizedBox(height: 6),
                 Text(
-                  tr('Подтвердите номер через Telegram, затем задайте новый пароль.',
-                      'Нөмірді Telegram арқылы растап, жаңа құпиясөз қойыңыз.'),
+                  tr('Подтвердите номер кодом из Telegram или WhatsApp, затем задайте новый пароль.',
+                      'Нөмірді Telegram не WhatsApp кодымен растап, жаңа құпиясөз қойыңыз.'),
                   style: manrope(13.5, FontWeight.w500, color: cInk2, height: 1.5),
                 ),
                 const SizedBox(height: 22),
 
-                // 1) Telegram растау
-                TelegramVerifyButton(
-                  onVerified: (phone, token) => setState(() {
-                    _verifiedPhone = phone;
-                    _verifyToken = token;
+                // 1) Кодпен растау
+                PhoneVerifyField(
+                  purpose: OtpPurpose.reset,
+                  onVerified: (p) => setState(() {
+                    _proof = p;
                     _error = null;
                   }),
+                  onCleared: () => setState(() => _proof = null),
                 ),
 
                 // 2) Жаңа құпиясөз (растаудан кейін)

@@ -1,0 +1,9 @@
+node_modules
+.env
+.wwebjs_auth
+.wwebjs_cache
+.git
+*.md
+docker-compose.yml
+ecosystem.config.cjs
+railway.json

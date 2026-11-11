@@ -57,3 +57,6 @@ lib/firebase_options.dart
 *.keystore
 *.jks
 key.properties
+
+# Node (services/*, supabase/tests/sql)
+node_modules/

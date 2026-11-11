@@ -11,8 +11,10 @@ import '../../data/services/app_settings_service.dart';
 import '../../data/services/client_service.dart';
 import '../../data/services/cloudinary_service.dart';
 import '../../data/services/firestore_service.dart';
+import '../../data/services/kaspi_service.dart';
 import '../../theme/qoima_design.dart';
 import '../../core/error_text.dart';
+import 'kaspi_pay_sheet.dart';
 
 /// Төлем нұсқаулығы: төлем картасының нөмірі + чек тіркеу.
 ///
@@ -54,6 +56,9 @@ class _PayGroup {
   final Map<String, String> bankQrs;
   final double amount;
   final bool isFallback; // дүкенде QR жоқ → модератор QR-лары
+  // 0095: дүкенде Kaspi автотөлем қосулы — клиент Kaspi-де төлейді, тапсырыс
+  // сервер жағында өзі расталады (чек керек емес).
+  final bool kaspiAuto;
   _PayGroup({
     required this.id,
     required this.storeName,
@@ -61,6 +66,7 @@ class _PayGroup {
     required this.bankQrs,
     required this.amount,
     this.isFallback = false,
+    this.kaspiAuto = false,
   });
 }
 
@@ -83,7 +89,9 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
   bool _loading = true;
   List<_PayGroup> _groups = [];
   final Set<String> _done = {}; // чек тіркелген топтардың id-лары
+  final Set<String> _kaspiPaid = {}; // Kaspi-де төленіп, сервер растаған топтар
   String? _uploadingGroupId; // қай топ жүктелуде
+  String? _kaspiBusyGroup; // қай топқа Kaspi төлемі жасалып жатыр
 
   @override
   void initState() {
@@ -111,6 +119,8 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
         for (final o in widget.orders) {
           byAdmin.putIfAbsent(o.adminUid, () => []).add(o);
         }
+        // Қай дүкендерде Kaspi автотөлем қосулы (қате болса — бос, чек жолы қалады).
+        final kaspiOwners = await KaspiService().autopayOwners(byAdmin.keys);
         byAdmin.forEach((adminUid, orders) {
           final store = storeByAdmin[adminUid];
           // Дүкеннің банк QR-лары; жоқ болса — модератор QR-лары (fallback).
@@ -125,6 +135,7 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
             bankQrs: qrs,
             amount: amount,
             isFallback: !hasQrs,
+            kaspiAuto: kaspiOwners.contains(adminUid),
           ));
         });
       } else {
@@ -250,8 +261,102 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
   /// Әлі чек тіркелмеген топтардың КЕМ ДЕГЕНДЕ біреуінде нақты төлеуге
   /// болатын QR/реквизит бар ма — жоқ болса ескерту мағынасыз (клиент
   /// ешқандай әрекет ете алмайды).
-  bool get _hasActionableGroup => _groups.any(
-      (g) => !_done.contains(g.id) && orderedBankQrs(g.bankQrs).isNotEmpty);
+  bool get _hasActionableGroup => _groups.any((g) =>
+      !_done.contains(g.id) &&
+      (g.kaspiAuto || orderedBankQrs(g.bankQrs).isNotEmpty));
+
+  /// Kaspi-де төлеу: сома мен тапсырыстарды СЕРВЕР тексереді (edge `kaspi`).
+  Future<void> _payKaspi(_PayGroup group) async {
+    if (_kaspiBusyGroup != null || _uploadingGroupId != null) return;
+    setState(() => _kaspiBusyGroup = group.id);
+    try {
+      final payment =
+          await KaspiService().pay([for (final o in group.orders) o.id]);
+      if (!mounted) return;
+      setState(() => _kaspiBusyGroup = null);
+      final result = await showKaspiPaySheet(context, payment);
+      if (!mounted) return;
+      if (result == 'paid' || result == 'paid_late' || result == 'mismatch') {
+        setState(() {
+          _done.add(group.id);
+          _kaspiPaid.add(group.id);
+        });
+        if (_done.length >= _groups.length) Navigator.pop(context, true);
+      }
+    } on KaspiFailure catch (e) {
+      if (!mounted) return;
+      setState(() => _kaspiBusyGroup = null);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(e.message),
+        backgroundColor: cRed,
+        behavior: SnackBarBehavior.floating,
+      ));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _kaspiBusyGroup = null);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(friendlyError(e)),
+        backgroundColor: cRed,
+        behavior: SnackBarBehavior.floating,
+      ));
+    }
+  }
+
+  Widget _kaspiBlock(_PayGroup g, {required bool hasOther}) {
+    final busy = _kaspiBusyGroup == g.id;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      SizedBox(
+        height: 54,
+        child: FilledButton(
+          onPressed: _kaspiBusyGroup != null || _uploadingGroupId != null
+              ? null
+              : () => _payKaspi(g),
+          style: FilledButton.styleFrom(
+            backgroundColor: kKaspiRed,
+            disabledBackgroundColor: kKaspiRed.withValues(alpha: 0.5),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+          ),
+          child: busy
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2.4, color: Colors.white))
+              : Text(
+                  tr('Оплатить в Kaspi · ${money(g.amount)}',
+                      'Kaspi-де төлеу · ${money(g.amount)}'),
+                  style: manrope(15.5, FontWeight.w800, color: Colors.white)),
+        ),
+      ),
+      const SizedBox(height: 6),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        const Icon(Icons.bolt_rounded, color: cGreen, size: 16),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            tr('Заказ подтвердится автоматически — чек не нужен',
+                'Тапсырыс автоматты расталады — чек керек емес'),
+            textAlign: TextAlign.center,
+            style: manrope(12, FontWeight.w600, color: cGreenDeep),
+          ),
+        ),
+      ]),
+      if (hasOther) ...[
+        const SizedBox(height: 12),
+        Row(children: [
+          const Expanded(child: Divider(color: cLine)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(tr('или переводом с чеком', 'немесе аударым + чек'),
+                style: manrope(11.5, FontWeight.w600, color: cInk3)),
+          ),
+          const Expanded(child: Divider(color: cLine)),
+        ]),
+        const SizedBox(height: 12),
+      ],
+    ]);
+  }
 
   double _postageOf(List<OrderModel> orders) =>
       orders.fold<double>(0, (s, o) => s + o.kazpostFee);
@@ -448,7 +553,9 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
           ],
           const SizedBox(height: 10),
         ],
-        if (qrs.isEmpty)
+        if (!done && g.kaspiAuto)
+          _kaspiBlock(g, hasOther: qrs.isNotEmpty),
+        if (qrs.isEmpty && !g.kaspiAuto)
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
               child: Container(
@@ -506,13 +613,15 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  tr('Чек отправлен на проверку', 'Чек тексеруге жіберілді'),
+                  _kaspiPaid.contains(g.id)
+                      ? tr('Оплачено в Kaspi', 'Kaspi-де төленді')
+                      : tr('Чек отправлен на проверку', 'Чек тексеруге жіберілді'),
                   style: manrope(13, FontWeight.w700, color: cGreenDeep),
                 ),
               ),
             ]),
           )
-        else ...[
+        else if (qrs.isNotEmpty) ...[
           // ── Сома СОЛДА (аты + банк белгілері + нұсқау), QR ОҢДА — банк
           //    саны неше болса да ЖАЛҒЫЗ ортақ QR көрсетіледі (бірінші сілтеме,
           //    әдетте kaspi): ол QR-ды кез келген қосылған банк қосымшасы
@@ -596,8 +705,9 @@ class _PaymentInstructionsSheetState extends State<_PaymentInstructionsSheet> {
             isLoading: uploading,
             icon: const Icon(Icons.attach_file_rounded,
                 color: Colors.white, size: 18),
-            onPressed:
-                _uploadingGroupId != null ? null : () => _attachReceipt(g),
+            onPressed: _uploadingGroupId != null || _kaspiBusyGroup != null
+                ? null
+                : () => _attachReceipt(g),
             height: 52,
           ),
         ],

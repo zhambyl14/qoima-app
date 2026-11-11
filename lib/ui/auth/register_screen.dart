@@ -3,7 +3,8 @@ import '../../core/lang.dart';
 import '../../data/services/auth_service.dart';
 import '../../theme/qoima_design.dart';
 import 'auth_widgets.dart';
-import 'telegram_verify_button.dart';
+import '../../data/services/phone_otp_service.dart';
+import 'phone_verify_field.dart';
 import '../../core/error_text.dart';
 
 /// Сатушы / магазинді тіркеу — 3 қадамдық шебер:
@@ -26,7 +27,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   int _step = 0;
   String _role = 'admin'; // 'admin' = владелец магазина · 'seller' = продавец
-  String? _verifiedPhone; // Telegram-мен расталған E.164 нөмір
+  PhoneProof? _proof; // кодпен расталған нөмір (Telegram / WhatsApp)
+  String? get _verifiedPhone => _proof?.phone;
   bool _isLoading = false;
   String? _error;
 
@@ -82,8 +84,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _register() async {
     if (_verifiedPhone == null) {
-      return _setErr(tr('Подтвердите номер через Telegram',
-          'Нөмірді Telegram арқылы растаңыз'));
+      return _setErr(tr('Подтвердите номер телефона', 'Телефон нөмірін растаңыз'));
     }
     setState(() {
       _isLoading = true;
@@ -95,6 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         phoneNumber: _verifiedPhone!,
         password: _passwordCtrl.text,
         role: _role,
+        otpProof: _proof!.legacy ? null : _proof!.token,
       );
       // Сессия бірден басталды — реактивті gate рөл бойынша дұрыс экранға өтеді.
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
@@ -281,17 +283,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AuthStepTitle(tr('Подтвердите номер', 'Нөмірді растаңыз'),
-                hint: tr('Телефон подтверждается через Telegram — без SMS',
-                    'Телефон Telegram арқылы расталады — SMS-сіз')),
+                hint: tr('Код придёт в Telegram или WhatsApp — без SMS',
+                    'Код Telegram немесе WhatsApp-қа келеді — SMS-сіз')),
             const SizedBox(height: 20),
-            Text(tr('Номер телефона', 'Телефон нөмірі'),
-                style: manrope(13, FontWeight.w700, color: kFieldLabel)),
-            const SizedBox(height: 8),
-            TelegramVerifyButton(
-              onVerified: (phone, _) => setState(() {
-                _verifiedPhone = phone;
+            PhoneVerifyField(
+              purpose: OtpPurpose.register,
+              initialProof: _proof,
+              onVerified: (p) => setState(() {
+                _proof = p;
                 _error = null;
               }),
+              onCleared: () => setState(() => _proof = null),
             ),
           ],
         );

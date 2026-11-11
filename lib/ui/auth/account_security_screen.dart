@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/app_user.dart';
+import '../../core/phone_input.dart';
 import '../../data/services/auth_service.dart';
 import '../../theme/qoima_design.dart';
-import 'telegram_verify_button.dart';
+import '../../data/services/phone_otp_service.dart';
+import 'phone_verify_field.dart';
 
 import '../../core/lang.dart';
 /// Барлық рөлдерге ортақ «Жеке деректер» экраны: телефон/email/құпиясөз өзгерту.
@@ -353,22 +355,22 @@ class _ChangePhoneSheet extends StatefulWidget {
 
 class _ChangePhoneSheetState extends State<_ChangePhoneSheet> {
   final _auth = AuthService();
-  String? _verifiedPhone; // Telegram-мен расталған жаңа нөмір
+  PhoneProof? _proof; // кодпен расталған жаңа нөмір
   bool _loading = false;
   String? _error;
 
   Future<void> _submit() async {
-    if (_verifiedPhone == null) {
-      setState(() => _error = tr('Подтвердите новый номер через Telegram', 'Жаңа нөмірді Telegram арқылы растаңыз'));
+    if (_proof == null) {
+      setState(() => _error = tr('Подтвердите новый номер кодом', 'Жаңа нөмірді кодпен растаңыз'));
       return;
     }
     setState(() {
       _loading = true;
       _error = null;
     });
-    final newPhone = _verifiedPhone!;
+    final newPhone = _proof!.phone;
     try {
-      await _auth.changePhoneVerified(newPhone: newPhone);
+      await _auth.changePhoneVerified(proof: _proof!);
       if (!mounted) return;
       context.read<AppUser>().updatePhone(newPhone);
       Navigator.pop(context);
@@ -386,16 +388,18 @@ class _ChangePhoneSheetState extends State<_ChangePhoneSheet> {
       title: tr('Изменение номера телефона', 'Телефон нөмірін өзгерту'),
       children: [
         Text(
-          tr('Подтвердите новый номер через Telegram — вход будет по нему.',
-              'Жаңа нөмірді Telegram арқылы растаңыз — кіру сол нөмірмен болады.'),
+          tr('Подтвердите новый номер кодом из Telegram или WhatsApp — вход будет по нему.',
+              'Жаңа нөмірді Telegram не WhatsApp кодымен растаңыз — кіру сол нөмірмен болады.'),
           style: manrope(13, FontWeight.w500, color: cInk2, height: 1.4),
         ),
         const SizedBox(height: 14),
-        TelegramVerifyButton(
-          onVerified: (phone, _) => setState(() {
-            _verifiedPhone = phone;
+        PhoneVerifyField(
+          purpose: OtpPurpose.changePhone,
+          onVerified: (p) => setState(() {
+            _proof = p;
             _error = null;
           }),
+          onCleared: () => setState(() => _proof = null),
         ),
         const SizedBox(height: 14),
         if (_error != null) _SheetError(_error!),
@@ -422,7 +426,7 @@ class _ChangePasswordSheetState extends State<_ChangePasswordSheet> {
   final _auth = AuthService();
   final _newCtrl = TextEditingController();
   final _confirmCtrl = TextEditingController();
-  bool _verified = false; // Telegram растауы (иелік дәлелі)
+  bool _verified = false; // өз нөмірін кодпен растады (иелік дәлелі)
   bool _loading = false;
   bool _obscureNew = true;
   String? _error;
@@ -436,7 +440,7 @@ class _ChangePasswordSheetState extends State<_ChangePasswordSheet> {
 
   Future<void> _submit() async {
     if (!_verified) {
-      setState(() => _error = tr('Подтвердите номер через Telegram', 'Нөмірді Telegram арқылы растаңыз'));
+      setState(() => _error = tr('Подтвердите номер кодом', 'Нөмірді кодпен растаңыз'));
       return;
     }
     if (_newCtrl.text.length < 6) {
@@ -471,17 +475,28 @@ class _ChangePasswordSheetState extends State<_ChangePasswordSheet> {
       title: tr('Изменение пароля', 'Құпиясөзді өзгерту'),
       children: [
         Text(
-          tr('Подтвердите свой номер через Telegram, затем задайте новый пароль.',
-              'Нөміріңізді Telegram арқылы растап, жаңа құпиясөз қойыңыз.'),
+          tr('Подтвердите свой номер кодом из Telegram или WhatsApp, затем задайте новый пароль.',
+              'Нөміріңізді Telegram не WhatsApp кодымен растап, жаңа құпиясөз қойыңыз.'),
           style: manrope(13, FontWeight.w500, color: cInk2, height: 1.4),
         ),
         const SizedBox(height: 14),
-        TelegramVerifyButton(
-          onVerified: (_, __) => setState(() {
-            _verified = true;
-            _error = null;
-          }),
-        ),
+        Builder(builder: (context) {
+          final myPhone = context.read<AppUser>().phone;
+          return PhoneVerifyField(
+            purpose: OtpPurpose.reset,
+            lockedPhone: isValidKzPhone(myPhone) ? myPhone : null,
+            onVerified: (p) => setState(() {
+              // Тек ӨЗ нөмірі (бөтен нөмірді растау құпиясөзді ашпайды).
+              if (myPhone.isNotEmpty && p.phone != myPhone) {
+                _error = tr('Подтвердите номер своего аккаунта', 'Өз аккаунтыңыздың нөмірін растаңыз');
+                return;
+              }
+              _verified = true;
+              _error = null;
+            }),
+            onCleared: () => setState(() => _verified = false),
+          );
+        }),
         const SizedBox(height: 14),
         if (_verified) ...[
           _SecurityField(

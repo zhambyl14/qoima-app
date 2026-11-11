@@ -30,6 +30,10 @@ class FeatureFlags extends ChangeNotifier {
   static const stories = 'stories';
   // 0090: тауар аз қалғанда карточкада «N дана қалды».
   static const liveStock = 'live_stock';
+  // 0094: тіркелу/кіру кодын WhatsApp арқылы жіберу (бот бұғатталса — өшіріледі).
+  static const otpWhatsapp = 'otp_whatsapp';
+  // 0095: әр дүкен иесінің өз Kaspi кассирі арқылы автотөлем.
+  static const kaspiAutopay = 'kaspi_autopay';
 
   /// Суперадмин бетіндегі реттілік.
   static const all = [
@@ -47,6 +51,8 @@ class FeatureFlags extends ChangeNotifier {
     storeFollow,
     stories,
     liveStock,
+    otpWhatsapp,
+    kaspiAutopay,
   ];
 
   static const _ttl = Duration(minutes: 5);

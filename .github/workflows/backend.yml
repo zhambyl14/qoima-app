@@ -1,0 +1,58 @@
+name: Backend
+
+# Edge functions (Deno), Railway сервистері (kaspi-bridge, whatsapp-bot) және
+# 0094/0095 SQL сценарийлері. Тек сол бөліктер өзгергенде іске қосылады.
+on:
+  pull_request:
+    paths: ['supabase/**', 'services/**', '.github/workflows/backend.yml']
+  push:
+    branches: [main]
+    paths: ['supabase/**', 'services/**', '.github/workflows/backend.yml']
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  edge-functions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type check
+        run: deno check supabase/functions/phone-auth/index.ts supabase/functions/telegram-webhook/index.ts supabase/functions/kaspi/index.ts supabase/functions/kaspi-webhook/index.ts
+      - name: Tests
+        run: deno test --allow-env --allow-read=supabase supabase/functions/tests/
+
+  services:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: kaspi-bridge
+        working-directory: services/kaspi-bridge
+        run: npm ci && npm run check && npm test
+      - name: whatsapp-bot (syntax)
+        working-directory: services/whatsapp-bot
+        run: node --check index.mjs
+
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 0094/0095 scenarios (PGlite)
+        working-directory: supabase/tests/sql
+        run: npm ci && npm test

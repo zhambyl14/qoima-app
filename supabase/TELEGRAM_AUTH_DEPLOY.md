@@ -42,3 +42,5 @@ https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://ujpcdfgwxdholsepioji.
 3. Сатушы мен админді солай тіркеу.
 4. «Құпиясөзді ұмыттым» → Telegram растау → жаңа пароль → автоматты кіру.
 5. Ескі (0014-пен телефон берілген) админ телефон + ЕСКІ парольмен кіреді.
+
+> **2026-11:** Жаңа ағын (Telegram + WhatsApp КОДЫ, серверлік тіркелу күзеті) → [`docs/OTP_KASPI_DEPLOY.md`](../docs/OTP_KASPI_DEPLOY.md). Бұл ескі ағын App Store-дағы ескі нұсқалар үшін сақталады.

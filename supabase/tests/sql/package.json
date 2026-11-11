@@ -1,0 +1,11 @@
+{
+  "name": "qoima-sql-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node otp_kaspi.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

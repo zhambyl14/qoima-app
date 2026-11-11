@@ -4,6 +4,7 @@ import '../models/user_model.dart';
 import '../models/client_model.dart';
 import '../../core/app_user.dart';
 import 'push_service.dart';
+import 'phone_otp_service.dart';
 
 import '../../core/error_text.dart' show genericErrorText;
 import '../../core/lang.dart';
@@ -25,9 +26,11 @@ class AuthFailure implements Exception {
 /// жасалады (`<цифрлар>@qoima.app`). Кіру: телефон → email_for_phone RPC →
 /// signInWithPassword(email).
 ///
-/// Телефон нөмірі тіркелуде Telegram боты арқылы РАСТАЛАДЫ (SMS-сіз, тегін) —
-/// [startTelegramVerification] / [checkTelegramVerification]. Парольді
-/// қалпына келтіру де солай ([resetPasswordViaTelegram]).
+/// Телефон нөмірі КОДПЕН расталады — Telegram немесе WhatsApp ([PhoneOtpService],
+/// edge `phone-auth`, 0094). Растау бір реттік proof береді; тіркелуде ол
+/// signUp метадеректеріне `otp_proof` болып барады да, auth.users триггері
+/// (guard_verified_signup) оны тексеріп өшіреді — дәлелсіз тіркелу мүмкін емес.
+/// Backend әлі жаңартылмаса — ескі Telegram ағыны ([startTelegramVerification]).
 ///
 /// Верификация ЖОҚ: signUp бірден сессия ашады (Dashboard-та «Confirm email»
 /// өшірулі + auto_confirm_email триггері). Профиль жолдарын `handle_new_user`
@@ -58,6 +61,7 @@ class AuthService {
     required String password,
     required String name,
     required String city,
+    String? otpProof, // PhoneProof.token (жаңа ағын); ескі Telegram ағынында null
   }) async {
     // a) Телефон бос па (anon RPC: телефон→email)
     final existing = await emailForPhone(phoneNumber);
@@ -76,6 +80,7 @@ class AuthService {
           'name': name.trim(),
           'phone': phoneNumber,
           'city': city,
+          if (otpProof != null && otpProof.isNotEmpty) 'otp_proof': otpProof,
         },
       );
       if (res.session == null) {
@@ -168,17 +173,50 @@ class AuthService {
     }
   }
 
+  /// Парольді нөмір иелігінің дәлелімен қалпына келтіреді, сосын жаңа парольмен
+  /// кіреді. Жаңа ағын — `phone-auth`; ескі Telegram ағыны — tg-reset-password.
+  Future<void> resetPasswordWithProof({
+    required PhoneProof proof,
+    required String newPassword,
+  }) async {
+    if (proof.legacy) {
+      return resetPasswordViaTelegram(token: proof.token, newPassword: newPassword);
+    }
+    final phone = await PhoneOtpService()
+        .resetPassword(proof: proof, newPassword: newPassword);
+    await loginWithPhonePassword(phoneNumber: phone, password: newPassword);
+  }
+
   // ═══════════════════════════════════════════════════════════════════════════
   //  АККАУНТ ПАРАМЕТРЛЕРІ — жеке деректерді өзгерту (барлық рөлдер)
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// Телефонды Telegram-мен РАСТАЛҒАН жаңа нөмірге өзгертеді. Reauth қажет емес:
-  /// қолданушы кіріп тұр әрі Telegram жаңа нөмір иесі екенін дәлелдеді.
-  Future<void> changePhoneVerified({required String newPhone}) async {
+  /// Телефонды РАСТАЛҒАН жаңа нөмірге өзгертеді. Reauth қажет емес: қолданушы
+  /// кіріп тұр әрі код жаңа нөмір иесі екенін дәлелдеді. Жаңа ағында сервер
+  /// (change_phone_verified, 0094) proof-ты тексеріп, нөмірді өзі жазады.
+  Future<void> changePhoneVerified({required PhoneProof proof}) async {
     final uid = currentUid;
     if (uid == null) {
       throw AuthFailure(tr('Войдите заново', 'Қайта кіріңіз'), code: 'no-user');
     }
+    if (!proof.legacy) {
+      try {
+        await _sb.rpc('change_phone_verified', params: {'p_proof': proof.token});
+        return;
+      } on PostgrestException catch (e) {
+        if (e.message.contains('phone_in_use')) {
+          throw AuthFailure(tr('Этот номер привязан к другому аккаунту', 'Бұл нөмір басқа аккаунтта тіркелген'),
+              code: 'phone-in-use');
+        }
+        if (e.message.contains('phone_not_verified')) {
+          throw AuthFailure(tr('Подтверждение устарело — подтвердите номер заново', 'Растау мерзімі өтті — нөмірді қайта растаңыз'),
+              code: 'not-verified');
+        }
+        debugPrint('change_phone_verified failed: ${e.code} ${e.message}');
+        throw AuthFailure(genericErrorText(), code: 'unknown');
+      }
+    }
+    final newPhone = proof.phone;
     final existing = await emailForPhone(newPhone);
     final myEmail = currentUser?.email;
     if (existing != null && existing.isNotEmpty && existing != myEmail) {
@@ -216,6 +254,7 @@ class AuthService {
     required String password,
     required String role, // 'admin' | 'seller' | 'courier'
     String city = '',
+    String? otpProof, // PhoneProof.token (жаңа ағын); ескі Telegram ағынында null
   }) async {
     final existing = await emailForPhone(phoneNumber);
     if (existing != null && existing.isNotEmpty) {
@@ -231,6 +270,7 @@ class AuthService {
           'name': name.trim(),
           'phone': phoneNumber,
           if (city.trim().isNotEmpty) 'city': city.trim(),
+          if (otpProof != null && otpProof.isNotEmpty) 'otp_proof': otpProof,
         },
       );
       if (res.session == null) {
@@ -407,6 +447,14 @@ class AuthService {
     if (msg.contains('rate') || msg.contains('too many')) {
       return AuthFailure(tr('Слишком много запросов. Повторите позже', 'Тым көп сұраныс. Кейінірек қайталаңыз'),
           code: 'too-many-requests');
+    }
+    // auth.users триггері (guard_verified_signup, 0094) тіркеуді қабылдамады:
+    // proof жоқ/ескірген/қолданылған немесе нөмір арада тіркеліп қойған.
+    if (msg.contains('database error saving new user')) {
+      return AuthFailure(
+          tr('Подтверждение номера устарело или номер уже зарегистрирован. Подтвердите номер заново',
+              'Нөмір растауы ескірген немесе нөмір тіркеліп қойған. Нөмірді қайта растаңыз'),
+          code: 'not-verified');
     }
     if (msg.contains('network')) {
       return AuthFailure(tr('Проверьте интернет-соединение', 'Интернет байланысын тексеріңіз'),
