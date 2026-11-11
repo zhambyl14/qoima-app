@@ -207,7 +207,10 @@ async function waReady(): Promise<boolean> {
   let ready = false;
   try {
     const res = await fetch(`${WA_URL}/health`, { signal: AbortSignal.timeout(4000) });
-    ready = res.ok && (await res.json().catch(() => ({})))?.ready === true;
+    const h = res.ok ? await res.json().catch(() => ({})) : {};
+    // Суперадмин нөмірді ауыстырып жатқанда (switching) WhatsApp уақытша жасырылады — Telegram қалады.
+    ready = h?.ready === true && h?.switching !== true;
+    if (!res.ok) console.warn(`[phone-auth] whatsapp health ${res.status}`);
   } catch {
     ready = false;
   }

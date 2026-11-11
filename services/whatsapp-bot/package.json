@@ -5,10 +5,13 @@
   "type": "module",
   "description": "QOIMA WhatsApp OTP sender (whatsapp-web.js). Standalone Railway service, called only by the phone-auth Edge Function.",
   "main": "index.mjs",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env index.mjs",
-    "check": "node --check index.mjs"
+    "check": "node --check index.mjs && node --check bot.mjs",
+    "test": "node --test test/"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -11,6 +11,7 @@ import 'kaspi_merchants_screen.dart';
 import 'kazpost_tariffs_screen.dart';
 import 'return_policy_stores_screen.dart';
 import 'support_inbox_screen.dart';
+import 'whatsapp_bot_card.dart';
 
 /// Superadmin: платформа баптаулары.
 ///
@@ -415,6 +416,10 @@ class _PlatformSettingsScreenState extends State<PlatformSettingsScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                       children: [
                         _featuresSection(),
+                        const SizedBox(height: 22),
+                        QSecLabel(tr('WhatsApp-бот', 'WhatsApp бот')),
+                        const SizedBox(height: 8),
+                        const WhatsappBotCard(),
                         const SizedBox(height: 22),
                         _aiProviderSection(),
                         const SizedBox(height: 22),

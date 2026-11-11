@@ -89,6 +89,7 @@ supabase functions deploy phone-auth       --no-verify-jwt
 supabase functions deploy telegram-webhook --no-verify-jwt   # жаңартылды
 supabase functions deploy kaspi            --no-verify-jwt
 supabase functions deploy kaspi-webhook    --no-verify-jwt
+supabase functions deploy whatsapp-admin                     # JWT қосулы қала береді (§4.3)
 ```
 
 Dashboard-тан деплой жасасаңыз: әр функция бір ғана `index.ts` файлынан тұрады, мазмұнын
@@ -110,12 +111,44 @@ Railway → **New Project** → **Deploy from GitHub repo** → `qoima-app`. Е�
 | Railway Config File | `/services/whatsapp-bot/railway.json` |
 | Volume | `/data` (міндетті, WhatsApp сессиясы сонда сақталады) |
 | Replicas | **1** |
-| Variables | `WHATSAPP_BOT_TOKEN=...`, `PAIR_PHONE=77XXXXXXXXX` (бот нөмірі), `AUTO_REPLY_ENABLED=true` |
+| Variables | `WHATSAPP_BOT_TOKEN=...`, `AUTO_REPLY_ENABLED=true` (`PAIR_PHONE` міндетті емес, §4.3 қараңыз) |
 
-Деплойдан кейін логта 8 таңбалы код шығады. Ботқа арналған **бөлек** нөмірдің WhatsApp-ында:
-Параметрлер → Байланысқан құрылғылар → Құрылғы байланыстыру → «Телефон нөмірімен байланыстыру»
-жолын ашып, сол кодты енгізіңіз. Тексеру: `https://<домен>/health` адресі `{"ready":true}` қайтаруы керек.
-**Generate Domain** басып, URL-ді `WHATSAPP_BOT_URL`-ге қойыңыз.
+**Generate Domain** басып, URL-ді `WHATSAPP_BOT_URL`-ге қойыңыз. Нөмірді қосымшадан байланыстырыңыз (§4.3).
+Тексеру: `https://<домен>/health` адресі `{"ready":true}` қайтаруы керек.
+
+### 4.3 Бот нөмірін қосымшадан ауыстыру
+
+Railway логтары енді керек емес. Платформа баптаулары → **WhatsApp бот**:
+
+1. Күйі көрінеді: «Жұмыс істеп тұр» / «Қосылмаған» / «Нөмір ауыстырылуда» және ағымдағы нөмір.
+2. **Нөмірді ауыстыру** (бірінші рет болса **Нөмір қосу**) → жаңа нөмір `77XXXXXXXXX` → **Код алу**.
+3. Экранда 8 таңбалы код шығады, оны WhatsApp өзі береді. Жаңа нөмірдің WhatsApp-ында:
+   Параметрлер → Байланысқан құрылғылар → Құрылғы байланыстыру → Телефон нөмірімен байланыстыру → кодты енгізіңіз.
+4. Қосымша 2,5 секунд сайын тексереді. Жаңа нөмір қосылғанда «Дайын» деп жазады.
+   Код 3 минутта енгізілмесе, ауыстыру тоқтайды да, ескі нөмір қалады.
+5. **Бас тарту** ауыстыруды тоқтатады. **Ажырату** ботты мүлде ажыратады (растау сұралады), сонда тек Telegram қалады.
+
+Қалай жұмыс істейді:
+- Жаңа нөмір бөлек сессияда (`/data/.wwebjs_auth/session-<id>`) қосылады. Ол дайын болғанша кодтар **ескі** нөмірден кете береді.
+  Дайын болған сәтте жіберу жаңа нөмірге ауысады, ескі сессия жабылып, папкасы өшіріледі.
+- Ауыстыру жүріп жатқанда тіркелу экранындағы **WhatsApp түймесі жасырылады**, Telegram қалады.
+  `phone-auth` бот `/health`-тегі `switching` белгісін көреді, бұл 30 секундқа дейін кэштеледі.
+- Белсенді нөмір `/data/wa-bot-state.json`-да сақталады, рестарттан кейін де сол нөмір тұрады.
+  `PAIR_PHONE` env тек бірінші рет, `/data`-да ешнәрсе жоқ кезде қолданылады. Ол жағдайда код логқа шықпайды,
+  оны `GET /pair-code` (токенмен) немесе қосымшадан аласыз.
+- Бір уақытта бір ғана ауыстыру жүреді. `/admin/pair`-ды 30 секундтан ерте қайталауға болмайды (429).
+- Pairing-код логқа да, дискіге де жазылмайды. Әр әрекет (pair / cancel / logout) `admin_audit_log`-қа жазылады:
+  кім, қашан, нөмір маскаланған, код жоқ.
+- ⚠️ Ауыстыру кезінде (ең көбі 3 минут) Railway-де **екі Chromium** қатар жұмыс істейді, жады уақытша өседі.
+  Тегін 0,5 GB жоспарда сервис құлап қалса, Railway → Settings → Resources-тен жадты 1 GB-қа көтеріңіз.
+
+Орнату (бір рет):
+1. `supabase/migrations/0096_admin_audit_log.sql` → SQL Editor → Run.
+2. `supabase functions deploy whatsapp-admin`. Verify JWT **қосулы** қалуы мүмкін: функция JWT-ті және
+   `is_superadmin()`-ді ішінде қайта тексереді. Secrets ортақ: `WHATSAPP_BOT_URL`, `WHATSAPP_BOT_TOKEN`.
+3. `supabase functions deploy phone-auth --no-verify-jwt`, ол `switching` белгісін көру үшін жаңартылды.
+4. Railway-де whatsapp-bot сервисін қайта деплой жасаңыз. Ескі сессия (`/data/.wwebjs_auth/session`) автоматты
+   танылады, нөмірді қайта байланыстыру керек емес.
 
 ### 4.2 kaspi-bridge (барлық дүкенге бір сервис)
 
@@ -186,7 +219,8 @@ Railway → **New Project** → **Deploy from GitHub repo** → `qoima-app`. Е�
 | Telegram боты (жаңа + ескі ағын) | `supabase/functions/telegram-webhook/index.ts` |
 | Kaspi: иесі қосу, клиент төлеу | `supabase/functions/kaspi/index.ts` |
 | Kaspi вебхук (HMAC) | `supabase/functions/kaspi-webhook/index.ts` |
-| WhatsApp бот (Railway) | `services/whatsapp-bot/` |
+| WhatsApp бот (Railway) | `services/whatsapp-bot/` (`bot.mjs` — логика, `index.mjs` — іске қосу) |
+| Бот нөмірін қосымшадан ауыстыру | `supabase/functions/whatsapp-admin/index.ts`, `supabase/migrations/0096_admin_audit_log.sql`, `lib/ui/superadmin/whatsapp_bot_card.dart`, `lib/data/services/whatsapp_admin_service.dart` |
 | Kaspi bridge, көп дүкенге (Railway) | `services/kaspi-bridge/` (`qoima.mjs`, `src/tenant.js`) |
 | Flutter: код виджеті | `lib/ui/auth/phone_verify_field.dart`, `lib/data/services/phone_otp_service.dart` |
 | Flutter: Kaspi | `lib/data/services/kaspi_service.dart`, `lib/ui/admin/my_store/kaspi_autopay_screen.dart`, `lib/ui/superadmin/kaspi_merchants_screen.dart`, `lib/ui/client/kaspi_pay_sheet.dart` |

@@ -7,3 +7,5 @@ node_modules
 docker-compose.yml
 ecosystem.config.cjs
 railway.json
+test
+wa-bot-state.json

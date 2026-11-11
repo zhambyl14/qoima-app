@@ -36,7 +36,7 @@ const uuid = () => crypto.randomUUID();
 const asUser = async (uid) => exec(`select set_config('request.jwt.sub', '${uid ?? ''}', false)`);
 
 await exec(`
-create role anon; create role authenticated; create role service_role;
+create role anon; create role authenticated; create role service_role bypassrls; -- Supabase-те де BYPASSRLS
 create schema auth;
 grant usage on schema auth to anon, authenticated, service_role;
 create table auth.users (id uuid primary key default gen_random_uuid(), email text, raw_user_meta_data jsonb,
@@ -99,9 +99,12 @@ alter default privileges in schema public grant execute on functions to anon, au
 
 await exec(fs.readFileSync(`${MIG}/0094_phone_otp.sql`, 'utf8'));
 await exec(fs.readFileSync(`${MIG}/0095_kaspi_autopay.sql`, 'utf8'));
+const HAS_0096 = fs.existsSync(`${MIG}/0096_admin_audit_log.sql`);
+if (HAS_0096) await exec(fs.readFileSync(`${MIG}/0096_admin_audit_log.sql`, 'utf8'));
 // Қолмен қайта қолданылса да (SQL editor) құламауы керек.
 await exec(fs.readFileSync(`${MIG}/0094_phone_otp.sql`, 'utf8'));
 await exec(fs.readFileSync(`${MIG}/0095_kaspi_autopay.sql`, 'utf8'));
+if (HAS_0096) await exec(fs.readFileSync(`${MIG}/0096_admin_audit_log.sql`, 'utf8'));
 console.log('migrations applied (twice — idempotent)');
 
 // helper: full OTP flow → proof
@@ -476,5 +479,27 @@ await t('Supabase default privileges: server-only functions closed to anon AND a
     assert.equal(ok, false, `${role} ${p} ${tbl}`);
   }
 });
+
+if (HAS_0096) {
+  console.log('\n0096 admin audit log');
+  await t('audit log: service_role writes, only superadmin reads, nobody else writes', async () => {
+    await exec('set role service_role');
+    await q(`insert into admin_audit_log (actor_uid, action, details) values ($1, 'whatsapp_bot.pair', '{"phone":"7702***66"}')`, [SUPER]);
+    await exec('reset role');
+    await exec('set role authenticated');
+    await asUser(SUPER);
+    assert.equal((await q(`select count(*)::int n from admin_audit_log`)).rows[0].n, 1);
+    await asUser(OWNER);
+    assert.equal((await q(`select count(*)::int n from admin_audit_log`)).rows[0].n, 0, 'owner sees nothing');
+    await expectErr(q(`insert into admin_audit_log (action) values ('x')`), /permission denied/);
+    await asUser(SUPER);
+    await expectErr(q(`delete from admin_audit_log`), /permission denied/);
+    await expectErr(q(`update admin_audit_log set action = 'y'`), /permission denied/);
+    await exec('reset role');
+    await exec('set role anon');
+    await expectErr(q(`select * from admin_audit_log`), /permission denied/);
+    await exec('reset role');
+  });
+}
 
 console.log(`\n${passed} passed${process.exitCode ? ', SOME FAILED' : ''}`);

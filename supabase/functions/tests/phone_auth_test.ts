@@ -242,3 +242,16 @@ Deno.test("phone-auth: лимит қатесі клиентке дұрыс же�
     m.restore();
   }
 });
+
+Deno.test("phone-auth: бот нөмірі ауыстырылып жатса (switching) — WhatsApp жасырылады, Telegram қалады", async () => {
+  const m = mockFetch([
+    (c) => ok(c, "feature_enabled") ? jsonRes(true) : undefined,
+    (c) => c.url === "https://wa.test/health" ? jsonRes({ ready: true, queue: 0, switching: true }) : undefined,
+  ]);
+  try {
+    const out = await (await handler(post({ action: "channels" }))).json();
+    assertEquals([out.telegram, out.whatsapp], [true, false]);
+  } finally {
+    m.restore();
+  }
+});

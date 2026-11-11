@@ -26,7 +26,7 @@ jobs:
         with:
           deno-version: v2.x
       - name: Type check
-        run: deno check supabase/functions/phone-auth/index.ts supabase/functions/telegram-webhook/index.ts supabase/functions/kaspi/index.ts supabase/functions/kaspi-webhook/index.ts
+        run: deno check supabase/functions/phone-auth/index.ts supabase/functions/telegram-webhook/index.ts supabase/functions/kaspi/index.ts supabase/functions/kaspi-webhook/index.ts supabase/functions/whatsapp-admin/index.ts
       - name: Tests
         run: deno test --allow-env --allow-read=supabase supabase/functions/tests/
 
@@ -41,9 +41,11 @@ jobs:
       - name: kaspi-bridge
         working-directory: services/kaspi-bridge
         run: npm ci && npm run check && npm test
-      - name: whatsapp-bot (syntax)
+      - name: whatsapp-bot (number change, fake client — no Chromium)
         working-directory: services/whatsapp-bot
-        run: node --check index.mjs
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+        run: npm ci --ignore-scripts && npm run check && npm test
 
   sql:
     runs-on: ubuntu-latest
