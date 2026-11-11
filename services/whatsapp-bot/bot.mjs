@@ -2,7 +2,8 @@
 //
 // Contract (all endpoints except /health require `Authorization: Bearer <WHATSAPP_BOT_TOKEN>`):
 //   GET  /health                   -> { ready, queue, switching }            (public, used by phone-auth)
-//   POST /send  { phone, message } -> 2xx only if WhatsApp accepted the message
+//   POST /send  { phone, message } -> 2xx only if WhatsApp CONFIRMED the message (ack >= 1, server received it);
+//                                     502 SEND_UNCONFIRMED when no confirmation arrives in time
 //   GET  /qr                       -> PNG of the current login QR
 //   GET  /pair-code                -> { code } of the env PAIR_PHONE first-time setup
 //   GET  /admin/status             -> { ready, phone, pairing: idle|waiting|failed, expiresAt, pairingPhone, error }
@@ -24,6 +25,43 @@ import QRCode from 'qrcode';
 import fs from 'node:fs';
 import path from 'node:path';
 import { timingSafeEqual, createHash, randomInt, randomBytes } from 'node:crypto';
+
+// Chromium's profile lock. When the container is killed (SIGTERM/redeploy) these stay on the /data volume, and
+// the next start fails with «The profile appears to be in use by another process» (Code 21). They are symlinks
+// whose target (hostname-pid) is usually dangling, so they are found with readdir + lstat semantics, never stat.
+export const CHROMIUM_LOCK_FILES = Object.freeze(['SingletonLock', 'SingletonCookie', 'SingletonSocket']);
+
+/**
+ * Removes Chromium singleton lock files anywhere inside [dir] (recursively), leaving session data untouched.
+ * Missing directory/files are ignored. Symlinked directories are not followed. Returns the removed paths.
+ */
+export function clearChromiumLocks(dir) {
+  const removed = [];
+  const walk = (d) => {
+    let entries;
+    try {
+      entries = fs.readdirSync(d, { withFileTypes: true });
+    } catch (e) {
+      if (e.code === 'ENOENT' || e.code === 'ENOTDIR') return;
+      throw e;
+    }
+    for (const ent of entries) {
+      const full = path.join(d, ent.name);
+      if (CHROMIUM_LOCK_FILES.includes(ent.name)) {
+        try {
+          fs.rmSync(full, { force: true }); // rm works on the link itself (dangling or not)
+          removed.push(full);
+        } catch (e) {
+          if (e.code !== 'ENOENT') throw e;
+        }
+      } else if (ent.isDirectory()) {
+        walk(full); // Dirent.isDirectory() is false for symlinks → links are never followed
+      }
+    }
+  };
+  walk(dir);
+  return removed;
+}
 
 export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTerminal = null, logger = null } = {}) {
   // ---------------- config ----------------
@@ -60,6 +98,20 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
   const PAIR_RETRY_MS = num('PAIR_RETRY_MS', 30_000); // min gap between /admin/pair requests
   const CODE_WAIT_MS = num('CODE_WAIT_MS', 60_000); // how long to wait for WhatsApp to issue the code
   const RETIRE_WAIT_MS = num('RETIRE_WAIT_MS', 20_000); // let an in-flight send on the old session finish
+  const RECONNECT_BASE_MS = num('RECONNECT_BASE_MS', 5000);
+  const RECONNECT_JITTER_MS = num('RECONNECT_JITTER_MS', 3000);
+  // Delivery confirmation: after sendMessage we wait until WhatsApp reports ack >= 1 (server received it).
+  const CONFIRM_WAIT_MS = num('CONFIRM_WAIT_MS', 8000);
+  const CONFIRM_POLL_MS = num('CONFIRM_POLL_MS', 1000);
+  // phone-auth gives a /send call 50 s; the whole job (typing + send + confirmation) must finish before that,
+  // otherwise phone-auth discards the code while the user may still receive it.
+  const SEND_BUDGET_MS = num('SEND_BUDGET_MS', 47_000);
+  // Optional: pin the WhatsApp Web build (see README). Off by default — WhatsApp rejects outdated builds.
+  const WA_WEB_VERSION = env('WA_WEB_VERSION', '');
+  const WA_WEB_VERSION_URL = env(
+    'WA_WEB_VERSION_URL',
+    'https://raw.githubusercontent.com/wppconnect-team/wa-version/main/html/{version}.html',
+  );
 
   if (!TOKEN || TOKEN.length < 24) throw new Error('WHATSAPP_BOT_TOKEN is missing or too short (min 24 chars)');
 
@@ -222,7 +274,21 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
         ? { pairWithPhoneNumber: { phoneNumber: pairPhone, showNotification: true, intervalMs: PAIR_TTL_MS } }
         : {}),
       puppeteer: puppeteerOptions(),
+      ...(WA_WEB_VERSION
+        ? { webVersion: WA_WEB_VERSION, webVersionCache: { type: 'remote', remotePath: WA_WEB_VERSION_URL } }
+        : {}),
     });
+  }
+
+  /** Every (re)start of a Chromium profile goes through here: stale singleton locks are cleared first. */
+  async function initClient(client, clientId) {
+    try {
+      const removed = clearChromiumLocks(sessionDirOf(clientId));
+      if (removed.length) log(`[wa] removed ${removed.length} stale Chromium lock file(s) before start`);
+    } catch (e) {
+      log('[wa] could not clear Chromium locks:', e?.message?.slice(0, 80));
+    }
+    await client.initialize();
   }
 
   async function destroyClient(client) {
@@ -296,7 +362,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     wireActive(slot);
     active = slot;
     try {
-      await slot.client.initialize();
+      await initClient(slot.client, clientId);
     } catch (e) {
       log('[wa] initialize failed:', e?.message?.slice(0, 160));
       scheduleReconnect(slot);
@@ -307,7 +373,8 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
   function scheduleReconnect(slot) {
     if (shuttingDown || slot.role !== 'active') return;
     slot.reconnectAttempt++;
-    const delay = Math.min(5 * 60e3, 5000 * 2 ** Math.min(slot.reconnectAttempt - 1, 6)) + jitter(0, 3000);
+    const delay =
+      Math.min(5 * 60e3, RECONNECT_BASE_MS * 2 ** Math.min(slot.reconnectAttempt - 1, 6)) + jitter(0, RECONNECT_JITTER_MS);
     log(`[wa] reconnect #${slot.reconnectAttempt} in ${Math.round(delay / 1000)}s`);
     setTimeout(async () => {
       if (shuttingDown || slot.role !== 'active' || active !== slot) return;
@@ -316,7 +383,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
       slot.client = makeClient(slot.clientId, null);
       wireActive(slot);
       try {
-        await slot.client.initialize();
+        await initClient(slot.client, slot.clientId);
       } catch (e) {
         log('[wa] initialize failed:', e?.message?.slice(0, 160));
         scheduleReconnect(slot);
@@ -430,7 +497,7 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
       }, CODE_WAIT_MS);
       c.codeTimer.unref?.();
       Promise.resolve()
-        .then(() => c.client.initialize())
+        .then(() => initClient(c.client, clientId))
         .catch((e) => {
           log('[pair] initialize failed:', e?.message?.slice(0, 120));
           dropCandidate(c, 'failed', 'INIT_FAILED');
@@ -484,18 +551,62 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     working = false;
   }
 
-  async function chatExists(client, chatId) {
-    try {
-      return await client.pupPage.evaluate(
-        async (id) => !!(await window.WWebJS.getChat(id, { getAsModel: false })),
-        chatId,
-      );
-    } catch {
-      return false;
+  const ACK_ERROR = -1;
+  const ACK_SERVER = 1; // the WhatsApp server received the message (1 tick)
+  const serializedId = (m) => m?.id?._serialized || m?.id?.$1 || null;
+  const ackOf = (m) => (typeof m?.ack === 'number' ? m.ack : null);
+
+  /**
+   * Confirms that WhatsApp really accepted the message: ack >= 1.
+   * With a message object we re-read it by id; without one (some WhatsApp Web builds) we look for our own
+   * fresh message with the same text in the chat history. Never logs numbers or the text.
+   * Returns { ok, id, why } where why = { reason, ack, msgObject, chat }.
+   */
+  async function confirmSent(client, chatId, body, msg, sentAfterMs, deadline) {
+    const why = { reason: 'no_ack', ack: ackOf(msg), msgObject: !!msg, chat: null };
+    let id = serializedId(msg);
+    for (let first = true; ; first = false) {
+      if (!first) {
+        if (Date.now() + CONFIRM_POLL_MS > deadline) break;
+        await sleep(CONFIRM_POLL_MS);
+      }
+      let found = first && msg ? msg : null;
+      if (!found && id) {
+        found = await client.getMessageById(id).catch(() => null);
+      } else if (!found) {
+        const chat = await client.getChatById(chatId).catch(() => null);
+        why.chat = !!chat;
+        if (chat) {
+          const recent = await chat.fetchMessages({ limit: 10, fromMe: true }).catch(() => []);
+          found =
+            [...(recent ?? [])]
+              .reverse()
+              .find(
+                (m) =>
+                  m?.body === body &&
+                  // the message timestamp (seconds) must belong to this send (30 s clock-skew tolerance)
+                  (typeof m.timestamp !== 'number' || m.timestamp * 1000 >= sentAfterMs - 30_000),
+              ) ?? null;
+          if (found) id = serializedId(found) ?? id;
+        }
+      }
+      if (found) {
+        why.reason = 'no_ack';
+        why.ack = ackOf(found);
+        if (why.ack !== null && why.ack >= ACK_SERVER) return { ok: true, id: id ?? 'confirmed', why };
+        if (why.ack === ACK_ERROR) {
+          why.reason = 'ack_error';
+          return { ok: false, id, why };
+        }
+      } else if (!msg) {
+        why.reason = 'not_found';
+      }
     }
+    return { ok: false, id, why };
   }
 
   async function humanSend(digits, text) {
+    const jobStart = Date.now();
     // The session is picked when the job starts: after a number change the next job already uses the new one.
     const slot = active;
     if (!slot?.ready || !slot.client) throw Object.assign(new Error('NOT_READY'), { status: 503 });
@@ -522,26 +633,34 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     // typing time roughly proportional to length (bounded)
     await sleep(Math.min(TYPING_MAX_MS, 600 + body.length * jitter(15, 30)));
 
-    // waitUntilMsgSent: resolve only after WhatsApp accepted the message, so a 2xx really means «sent».
+    // waitUntilMsgSent alone is not proof: whatsapp-web.js (≤ 1.34.7 and current main) drops the send result,
+    // and on WhatsApp Web builds from 2026-07 the 1.34.7 release returns no message object at all.
+    // So a 2xx is returned only after confirmSent() sees ack >= 1.
+    const sentAfter = Date.now();
     const outcome = await Promise.race([
       client.sendMessage(chatId, body, { linkPreview: false, waitUntilMsgSent: true }).then((m) => ({ m })),
       sleep(SEND_TIMEOUT_MS).then(() => null),
     ]);
     if (chat) await chat.clearState().catch(() => {});
     if (!outcome) throw Object.assign(new Error('SEND_TIMEOUT'), { status: 504 });
-    let sentId = outcome.m?.id?.id ?? null;
-    if (!sentId) {
-      // On some WhatsApp Web builds the library sends the message but cannot hand the message object back.
-      // It returns nothing for a missing chat too, so make sure the chat exists before reporting success.
-      if (!(await chatExists(client, chatId))) throw Object.assign(new Error('SEND_FAILED'), { status: 502 });
-      sentId = 'unconfirmed';
-      log('[wa] sent (the library returned no message object)');
-    }
 
+    // Something may have left: count it for the anti-spam limits whatever the confirmation says.
     lastSendAt = Date.now();
     lastRecipient = digits;
     recordSend(digits, lastSendAt);
-    return { id: sentId };
+
+    const deadline = Math.min(Date.now() + CONFIRM_WAIT_MS, jobStart + SEND_BUDGET_MS);
+    const r = await confirmSent(client, chatId, body, outcome.m ?? null, sentAfter, Math.max(deadline, Date.now()));
+    const w = r.why;
+    const detail = `reason=${w.reason} ack=${w.ack ?? 'none'} msgObject=${w.msgObject ? 'yes' : 'no'} chat=${
+      w.chat === null ? 'n/a' : w.chat ? 'yes' : 'no'
+    }`;
+    if (!r.ok) {
+      log(`[wa] send unconfirmed: ${detail}`);
+      throw Object.assign(new Error('SEND_UNCONFIRMED'), { status: 502 });
+    }
+    if (!w.msgObject) log(`[wa] send confirmed via chat history (no message object): ack=${w.ack}`);
+    return { id: r.id };
   }
 
   // ---------------- HTTP ----------------

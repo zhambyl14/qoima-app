@@ -255,3 +255,21 @@ Deno.test("phone-auth: бот нөмірі ауыстырылып жатса (sw
     m.restore();
   }
 });
+
+Deno.test("phone-auth: бот растамаса (502 SEND_UNCONFIRMED) → whatsapp_failed, код өшеді, Telegram-ға ауысуға болады", async () => {
+  const m = mockFetch([
+    (c) => ok(c, "phone_registered") ? jsonRes(false) : undefined,
+    (c) => ok(c, "feature_enabled") ? jsonRes(true) : undefined,
+    (c) => ok(c, "otp_issue") ? jsonRes({ ok: true }) : undefined,
+    (c) => c.url === "https://wa.test/send" ? jsonRes({ error: "SEND_UNCONFIRMED" }, 502) : undefined,
+    (c) => ok(c, "otp_discard") ? jsonRes(null) : undefined,
+  ]);
+  try {
+    const res = await handler(post({ action: "request", phone: PHONE, channel: "whatsapp", purpose: "register" }));
+    assertEquals(res.status, 502);
+    assertEquals((await res.json()).error, "whatsapp_failed");
+    assert(m.calls.some((c) => ok(c, "otp_discard")), "the unconfirmed code must not stay valid");
+  } finally {
+    m.restore();
+  }
+});
