@@ -347,6 +347,18 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
       slot.reconnectAttempt = 0;
       lastQr = null;
       setupPairCode = null;
+      // The real number is whatever account is logged in. After a logout the session can be re-linked
+      // from the Railway log QR (GET /qr) with a different phone: trust WhatsApp, not the stored state.
+      const actual = String(c.info?.wid?.user ?? '').replace(/\D/g, '');
+      if (actual && actual !== slot.phone) {
+        log(`[wa] linked number changed: ${mask(slot.phone)} -> ${mask(actual)}`);
+        slot.phone = actual;
+        try {
+          writeState({ clientId: slot.clientId, phone: actual });
+        } catch (e) {
+          log('[state] cannot save the linked number:', e?.message?.slice(0, 80));
+        }
+      }
       log(`[wa] ready (${mask(slot.phone)})`);
     });
     c.on('change_state', (s) => slot.role === 'active' && log('[wa] state:', s));

@@ -603,3 +603,39 @@ describe('whatsapp-bot admin: link by QR', () => {
     for (const f of files) assert.equal(fs.readFileSync(f, 'utf8').includes('qr-ref'), false, `QR in ${f}`);
   });
 });
+
+// ── шығып кеткен сессияны Railway логындағы QR-мен басқа нөмірге қайта байланыстыру ──
+describe('whatsapp-bot: re-linked from the log QR with another phone', () => {
+  beforeEach(async () => {
+    FakeClient.noCode = false;
+    FakeClient.qrOnInit = false;
+    FakeClient.sendMode = 'ok';
+    FakeClient.withChat = true;
+    await stop().catch(() => {});
+    await boot();
+  });
+  after(stop);
+
+  it('ready with a different account → status, state file and later restarts use the real number', async () => {
+    const active = clients[0];
+    active.emit('disconnected', 'LOGOUT');
+    active.emit('qr', QR1); // the session waits for a scan (GET /qr / Railway logs)
+    active.info = { wid: { user: NEW, _serialized: `${NEW}@c.us` } };
+    active.emit('ready');
+    const s = (await json(await req('/admin/status'))).body;
+    assert.deepEqual([s.ready, s.phone], [true, NEW]);
+    const saved = JSON.parse(fs.readFileSync(path.join(dir, 'wa-bot-state.json'), 'utf8'));
+    assert.deepEqual([saved.clientId, saved.phone], ['old1', NEW], 'same session dir, new number');
+    assert.ok(logs.some((l) => l.includes('linked number changed: 7701***33 -> 7702***66')), logs.join('\n'));
+    assert.ok(!logs.join('\n').includes(NEW) && !logs.join('\n').includes(OLD), 'numbers are masked in logs');
+  });
+
+  it('same account (or no info yet) → nothing rewritten', async () => {
+    const before = fs.readFileSync(path.join(dir, 'wa-bot-state.json'), 'utf8');
+    clients[0].info = { wid: { user: OLD } };
+    clients[0].emit('ready');
+    assert.equal(fs.readFileSync(path.join(dir, 'wa-bot-state.json'), 'utf8'), before);
+    assert.equal((await json(await req('/admin/status'))).body.phone, OLD);
+    assert.ok(!logs.some((l) => l.includes('linked number changed')));
+  });
+});
