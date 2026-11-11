@@ -11,7 +11,7 @@ import '../../core/lang.dart';
 /// кесте оқу RLS-пен: иесі — өз қосылымы мен төлемдері, клиент — өз төлемдері.
 class KaspiMerchant {
   final String ownerUid;
-  final String status; // none | pending_sms | active | expired
+  final String status; // none | pending_sms | review | active | expired | rejected (0097)
   final String phoneMasked;
   final String orgName;
   final bool enabled;
@@ -19,6 +19,14 @@ class KaspiMerchant {
   final String blockedReason;
   final String lastError;
   final DateTime? connectedAt;
+  // 0097: модерация
+  final String cashierPhone;
+  final String approvedPhone;
+  final DateTime? submittedAt;
+  final String submittedBy;
+  final DateTime? reviewedAt;
+  final String reviewedBy;
+  final String reviewNote;
 
   const KaspiMerchant({
     required this.ownerUid,
@@ -30,9 +38,20 @@ class KaspiMerchant {
     this.blockedReason = '',
     this.lastError = '',
     this.connectedAt,
+    this.cashierPhone = '',
+    this.approvedPhone = '',
+    this.submittedAt,
+    this.submittedBy = '',
+    this.reviewedAt,
+    this.reviewedBy = '',
+    this.reviewNote = '',
   });
 
   bool get isActive => status == 'active';
+
+  /// Модератор тексеруін күтуде (0097) — клиенттерге Kaspi әлі көрінбейді.
+  bool get inReview => status == 'review';
+  bool get isRejected => status == 'rejected';
 
   factory KaspiMerchant.fromMap(Map<String, dynamic> m) => KaspiMerchant(
         ownerUid: (m['owner_uid'] ?? '').toString(),
@@ -44,6 +63,43 @@ class KaspiMerchant {
         blockedReason: (m['blocked_reason'] ?? '').toString(),
         lastError: (m['last_error'] ?? '').toString(),
         connectedAt: DateTime.tryParse((m['connected_at'] ?? '').toString()),
+        cashierPhone: (m['cashier_phone'] ?? '').toString(),
+        approvedPhone: (m['approved_phone'] ?? '').toString(),
+        submittedAt: DateTime.tryParse((m['submitted_at'] ?? '').toString()),
+        submittedBy: (m['submitted_by'] ?? '').toString(),
+        reviewedAt: DateTime.tryParse((m['reviewed_at'] ?? '').toString()),
+        reviewedBy: (m['reviewed_by'] ?? '').toString(),
+        reviewNote: (m['review_note'] ?? '').toString(),
+      );
+}
+
+/// Kaspi қосылымының тарихы (0097): кім, қашан, қай нөмірге SMS, не болды.
+class KaspiMerchantEvent {
+  final DateTime at;
+  final String actorUid;
+  final String actorRole; // owner | superadmin | system
+  final String action;
+  final String phone;
+  final String orgName;
+  final String note;
+  const KaspiMerchantEvent({
+    required this.at,
+    required this.actorUid,
+    required this.actorRole,
+    required this.action,
+    this.phone = '',
+    this.orgName = '',
+    this.note = '',
+  });
+
+  factory KaspiMerchantEvent.fromMap(Map<String, dynamic> m) => KaspiMerchantEvent(
+        at: DateTime.tryParse((m['at'] ?? '').toString())?.toLocal() ?? DateTime.now(),
+        actorUid: (m['actor_uid'] ?? '').toString(),
+        actorRole: (m['actor_role'] ?? '').toString(),
+        action: (m['action'] ?? '').toString(),
+        phone: (m['phone'] ?? '').toString(),
+        orgName: (m['org_name'] ?? '').toString(),
+        note: (m['note'] ?? '').toString(),
       );
 }
 
@@ -104,9 +160,8 @@ class KaspiService {
     final row = m['merchant'];
     final session = m['session'];
     return KaspiOwnerStatus(
-      merchant: row is Map
-          ? KaspiMerchant.fromMap(row.cast<String, dynamic>())
-          : KaspiMerchant(ownerUid: ownerUid ?? ''),
+      merchant:
+          row is Map ? KaspiMerchant.fromMap(row.cast<String, dynamic>()) : KaspiMerchant(ownerUid: ownerUid ?? ''),
       bridgeState: session is Map ? (session['state'] ?? 'none').toString() : null,
     );
   }
@@ -124,8 +179,26 @@ class KaspiService {
     return (m['phoneMasked'] ?? '').toString();
   }
 
-  Future<void> loginVerify({required String code, String? ownerUid}) async {
-    await _call({'action': 'owner_login_verify', 'code': code, if (ownerUid != null) 'ownerUid': ownerUid});
+  /// Қайтарады: жаңа күй — `review` (модераторға кетті) немесе `active`.
+  Future<String> loginVerify({required String code, String? ownerUid}) async {
+    final m = await _call({'action': 'owner_login_verify', 'code': code, if (ownerUid != null) 'ownerUid': ownerUid});
+    return (m['status'] ?? 'active').toString();
+  }
+
+  /// Тек superadmin (модератор): рұқсат беру немесе себебімен бас тарту.
+  Future<void> review(String ownerUid, {required bool approve, String note = ''}) async {
+    await _call({'action': 'owner_review', 'ownerUid': ownerUid, 'approve': approve, 'note': note});
+  }
+
+  /// Қосылым тарихы (иесі — өзінікін, superadmin — бәрін; RLS).
+  Future<List<KaspiMerchantEvent>> events(String ownerUid, {int limit = 50}) async {
+    final rows = await _sb
+        .from('kaspi_merchant_events')
+        .select()
+        .eq('owner_uid', ownerUid)
+        .order('at', ascending: false)
+        .limit(limit);
+    return [for (final r in rows as List) KaspiMerchantEvent.fromMap((r as Map).cast<String, dynamic>())];
   }
 
   Future<void> logout({String? ownerUid}) async {
@@ -230,6 +303,15 @@ class KaspiService {
       case 'merchant_unavailable':
         msg = tr('Kaspi магазина временно недоступен — оплатите переводом и прикрепите чек',
             'Дүкеннің Kaspi-і уақытша қолжетімсіз — аударыммен төлеп, чек тіркеңіз');
+      case 'not_in_review':
+        msg = tr('Заявка уже рассмотрена — обновите экран', 'Өтінім қаралып қойған — экранды жаңартыңыз');
+      case 'session_expired':
+        msg = tr('Сессия Kaspi уже прервана — владельцу нужно подключить кассира заново',
+            'Kaspi сессиясы үзілген — иесі кассирді қайта қосуы керек');
+      case 'note_required':
+        msg = tr('Укажите причину отказа', 'Бас тарту себебін жазыңыз');
+      case 'only_superadmin':
+        msg = tr('Доступно только модератору', 'Тек модераторға қолжетімді');
       case 'only_owner':
       case 'forbidden':
         msg = tr('Подключать Kaspi может только владелец магазина', 'Kaspi-ді тек дүкен иесі қоса алады');

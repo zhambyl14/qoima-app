@@ -502,4 +502,79 @@ if (HAS_0096) {
   });
 }
 
+console.log('\n0097 Kaspi moderation');
+await exec(`create table if not exists public.stores (admin_uid uuid, store_name text default '')`);
+await q(`insert into stores (admin_uid, store_name) values ($1, 'Тест дүкен')`, [OWNER]);
+await q(`update kaspi_merchants set status = 'active', updated_by = null, enabled = true, blocked = false where owner_uid = $1`, [OWNER]);
+await exec(fs.readFileSync(`${MIG}/0097_kaspi_moderation.sql`, 'utf8'));
+await exec(fs.readFileSync(`${MIG}/0097_kaspi_moderation.sql`, 'utf8'));
+console.log('0097 applied (twice — idempotent)');
+
+await t('owner-connected (unreviewed) merchant moves to review → no Kaspi payments', async () => {
+  const st = (await q(`select status, submitted_at from kaspi_merchants where owner_uid = $1`, [OWNER])).rows[0];
+  assert.equal(st.status, 'review');
+  assert.ok(st.submitted_at);
+  const a = await order();
+  assert.equal((await begin(CLIENT, [a])).error, 'merchant_unavailable');
+  await asUser(CLIENT);
+  const owners = (await q(`select kaspi_autopay_owners($1::uuid[]) r`, [[OWNER]])).rows[0].r;
+  assert.deepEqual(owners, []);
+  await asUser(null);
+});
+
+await t('after approval (active) payments work again', async () => {
+  await q(`update kaspi_merchants set status = 'active', approved_phone = '+77015550099' where owner_uid = $1`, [OWNER]);
+  const a = await order();
+  const r = await begin(CLIENT, [a]);
+  assert.equal(r.ok, true, JSON.stringify(r));
+});
+
+await t('status check accepts review/rejected, refuses junk', async () => {
+  await q(`update kaspi_merchants set status = 'rejected' where owner_uid = $1`, [OWNER]);
+  await q(`update kaspi_merchants set status = 'active' where owner_uid = $1`, [OWNER]);
+  await expectErr(q(`update kaspi_merchants set status = 'bogus' where owner_uid = $1`, [OWNER]), /check/i);
+});
+
+await t('superadmin block/unblock is logged in kaspi_merchant_events', async () => {
+  await asUser(SUPER);
+  await q(`select kaspi_set_blocked($1, true, 'тест')`, [OWNER]);
+  await q(`select kaspi_set_blocked($1, false, '')`, [OWNER]);
+  await asUser(null);
+  const ev = (await q(`select action, actor_role, note from kaspi_merchant_events where owner_uid = $1 order by id`, [OWNER])).rows;
+  assert.deepEqual(ev.map((e) => e.action), ['blocked', 'unblocked']);
+  assert.equal(ev[0].actor_role, 'superadmin');
+  assert.equal(ev[0].note, 'тест');
+  await asUser(OWNER);
+  await expectErr(q(`select kaspi_set_blocked($1, false, '')`, [OWNER]), /only_superadmin/);
+  await asUser(null);
+});
+
+await t('kaspi_review_notify: submitted → superadmins, approved/rejected → owner', async () => {
+  await q(`delete from push_log`);
+  await q(`select kaspi_review_notify($1, 'submitted', '')`, [OWNER]);
+  await q(`select kaspi_review_notify($1, 'rejected', 'Ұйым сәйкес емес')`, [OWNER]);
+  const log = (await q(`select uids, body, data from push_log`)).rows;
+  assert.deepEqual(log[0].uids, [SUPER]);
+  assert.match(log[0].body, /Тест дүкен/);
+  assert.deepEqual(log[1].uids, [OWNER]);
+  assert.equal(log[1].body, 'Ұйым сәйкес емес');
+});
+
+await t('0097 privileges: notify is server-only, events not writable by users', async () => {
+  const priv = async (role, fn) => (await q(
+    `select bool_or(has_function_privilege($1, p.oid, 'EXECUTE')) ok from pg_proc p
+      where p.pronamespace = 'public'::regnamespace and p.proname = $2`, [role, fn])).rows[0].ok;
+  assert.equal(await priv('anon', 'kaspi_review_notify'), false);
+  assert.equal(await priv('authenticated', 'kaspi_review_notify'), false);
+  assert.equal(await priv('service_role', 'kaspi_review_notify'), true);
+  assert.equal(await priv('anon', 'kaspi_set_blocked'), false);
+  assert.equal(await priv('authenticated', 'kaspi_set_blocked'), true);
+  for (const [role, p] of [['authenticated', 'INSERT'], ['authenticated', 'UPDATE'], ['authenticated', 'DELETE'], ['anon', 'SELECT']]) {
+    const ok = (await q(`select has_table_privilege($1, 'public.kaspi_merchant_events', $2) ok`, [role, p])).rows[0].ok;
+    assert.equal(ok, false, `${role} ${p} kaspi_merchant_events`);
+  }
+  const acl = (await q(`select proacl::text a from pg_proc where proname = 'kaspi_set_blocked'`)).rows[0].a;
+  assert.ok(!/(^|[{,])=X\//.test(acl), `PUBLIC execute left on kaspi_set_blocked: ${acl}`);
+});
+
 console.log(`\n${passed} passed${process.exitCode ? ', SOME FAILED' : ''}`);

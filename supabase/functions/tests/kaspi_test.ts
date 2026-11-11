@@ -196,3 +196,135 @@ Deno.test("kaspi owner: superadmin басқа иенің атынан — ownerU
     m.restore();
   }
 });
+
+// ── 0097: модератор рұқсаты ──────────────────────────────────────────────────
+
+/** kaspi_merchants?owner_uid=eq.… → берілген жол; upsert-тердің денесін жинайды. */
+function merchantRoutes(row: Record<string, unknown> | null, upserts: Record<string, unknown>[]) {
+  return (c: Call) => {
+    if (c.url.includes("/rest/v1/kaspi_merchants?owner_uid=eq.")) return jsonRes(row ? [row] : []);
+    if (c.url.includes("/rest/v1/kaspi_merchants?on_conflict")) {
+      upserts.push(JSON.parse(c.body));
+      return new Response(null, { status: 201 });
+    }
+    if (c.url.endsWith("/rest/v1/kaspi_merchant_events")) return new Response(null, { status: 201 });
+    if (c.url.endsWith("/rest/v1/rpc/kaspi_review_notify")) return jsonRes(null);
+    return undefined;
+  };
+}
+
+Deno.test("kaspi 0097: иесі SMS-пен растаса → 'review' (бірден active ЕМЕС), модераторға хабар", async () => {
+  const upserts: Record<string, unknown>[] = [];
+  const m = mockFetch([
+    merchantRoutes({ owner_uid: OWNER, status: "pending_sms", pending_phone: "+77011234567", approved_phone: "" }, upserts),
+    authRoutes,
+    (c) => c.url === `https://bridge.test/q/m/${OWNER}/login/verify`
+      ? jsonRes({ loggedIn: true, phoneMasked: "+7 701 *** ** 67", orgName: "ИП Тест" })
+      : undefined,
+  ]);
+  try {
+    const res = await handler(post({ action: "owner_login_verify", code: "1234" }, { Authorization: "Bearer jwt-owner" }));
+    assertEquals(res.status, 200);
+    assertEquals((await res.json()).status, "review");
+    assertEquals(upserts.at(-1)?.status, "review");
+    assertEquals(upserts.at(-1)?.cashier_phone, "+77011234567");
+    assertEquals(m.calls.filter((c) => c.url.endsWith("/rpc/kaspi_review_notify")).length, 1);
+    assertEquals(rpcBody(m.calls.find((c) => c.url.endsWith("/rpc/kaspi_review_notify"))!).p_kind, "submitted");
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("kaspi 0097: бұрын рұқсат етілген СОЛ нөмір қайта кірсе → тексерусіз active", async () => {
+  const upserts: Record<string, unknown>[] = [];
+  const m = mockFetch([
+    merchantRoutes({
+      owner_uid: OWNER, status: "expired", pending_phone: "+77011234567",
+      approved_phone: "+77011234567", reviewed_at: "2026-11-01T00:00:00Z",
+    }, upserts),
+    authRoutes,
+    (c) => c.url.startsWith("https://bridge.test") ? jsonRes({ loggedIn: true, orgName: "ИП Тест" }) : undefined,
+  ]);
+  try {
+    const res = await handler(post({ action: "owner_login_verify", code: "1234" }, { Authorization: "Bearer jwt-owner" }));
+    assertEquals((await res.json()).status, "active");
+    assertEquals(m.calls.some((c) => c.url.endsWith("/rpc/kaspi_review_notify")), false);
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("kaspi 0097: superadmin иесінің атынан қосса → бірден active", async () => {
+  const upserts: Record<string, unknown>[] = [];
+  const m = mockFetch([
+    merchantRoutes({ owner_uid: OWNER, status: "pending_sms", pending_phone: "+77011234567" }, upserts),
+    authRoutes,
+    (c) => c.url.startsWith("https://bridge.test") ? jsonRes({ loggedIn: true }) : undefined,
+  ]);
+  try {
+    const res = await handler(post(
+      { action: "owner_login_verify", code: "1234", ownerUid: OWNER },
+      { Authorization: "Bearer jwt-super" },
+    ));
+    assertEquals((await res.json()).status, "active");
+    assertEquals(upserts.at(-1)?.approved_phone, "+77011234567");
+    assertEquals(upserts.at(-1)?.reviewed_by, SUPER);
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("kaspi 0097: owner_review — иесі өзіне рұқсат бере алмайды", async () => {
+  const m = mockFetch([merchantRoutes({ owner_uid: OWNER, status: "review" }, []), authRoutes]);
+  try {
+    const res = await handler(post({ action: "owner_review", approve: true }, { Authorization: "Bearer jwt-owner" }));
+    assertEquals(res.status, 403);
+    assertEquals(m.calls.some((c) => c.url.includes("on_conflict")), false);
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("kaspi 0097: модератор рұқсаты — Kaspi сессиясы тірі болса ғана active", async () => {
+  const upserts: Record<string, unknown>[] = [];
+  let state = "expired";
+  const m = mockFetch([
+    merchantRoutes({ owner_uid: OWNER, status: "review", cashier_phone: "+77011234567" }, upserts),
+    authRoutes,
+    (c) => c.url.startsWith(`https://bridge.test/q/m/${OWNER}/session`) ? jsonRes({ state }) : undefined,
+  ]);
+  try {
+    const dead = await handler(post({ action: "owner_review", ownerUid: OWNER, approve: true }, { Authorization: "Bearer jwt-super" }));
+    assertEquals(dead.status, 409);
+    assertEquals(upserts.at(-1)?.status, "expired");
+    state = "active";
+    const ok = await handler(post({ action: "owner_review", ownerUid: OWNER, approve: true }, { Authorization: "Bearer jwt-super" }));
+    assertEquals(ok.status, 200);
+    assertEquals(upserts.at(-1)?.status, "active");
+    assertEquals(upserts.at(-1)?.approved_phone, "+77011234567");
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("kaspi 0097: бас тарту себепсіз болмайды; себеппен → rejected + bridge logout", async () => {
+  const upserts: Record<string, unknown>[] = [];
+  const m = mockFetch([
+    merchantRoutes({ owner_uid: OWNER, status: "review", cashier_phone: "+77011234567" }, upserts),
+    authRoutes,
+    (c) => c.url.startsWith("https://bridge.test") ? jsonRes({ ok: true }) : undefined,
+  ]);
+  try {
+    const noNote = await handler(post({ action: "owner_review", ownerUid: OWNER, approve: false }, { Authorization: "Bearer jwt-super" }));
+    assertEquals(noNote.status, 400);
+    const res = await handler(post(
+      { action: "owner_review", ownerUid: OWNER, approve: false, note: "Ұйым атауы дүкенге сәйкес емес" },
+      { Authorization: "Bearer jwt-super" },
+    ));
+    assertEquals(res.status, 200);
+    assertEquals(upserts.at(-1)?.status, "rejected");
+    assertEquals(m.calls.some((c) => c.url === `https://bridge.test/q/m/${OWNER}/logout`), true);
+  } finally {
+    m.restore();
+  }
+});

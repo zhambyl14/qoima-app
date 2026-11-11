@@ -42,12 +42,13 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
       final merchants = await _svc.listMerchants();
       final rows = await _sb.from('stores').select('admin_uid,store_name').order('store_name');
       final names = <String, String>{
-        for (final r in rows as List)
-          (r as Map)['admin_uid'].toString(): (r['store_name'] ?? '').toString(),
+        for (final r in rows as List) (r as Map)['admin_uid'].toString(): (r['store_name'] ?? '').toString(),
       };
       if (!mounted) return;
       setState(() {
-        _merchants = merchants.where((m) => m.status != 'none' || m.blocked).toList();
+        // Модератор шешімін күтетіндер — ең жоғарыда (0097).
+        _merchants = merchants.where((m) => m.status != 'none' || m.blocked).toList()
+          ..sort((a, b) => (b.inReview ? 1 : 0).compareTo(a.inReview ? 1 : 0));
         _storeNames = names;
         _loading = false;
       });
@@ -59,6 +60,8 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
       });
     }
   }
+
+  int get _pending => _merchants.where((m) => m.inReview).length;
 
   String _name(String uid) {
     final n = _storeNames[uid] ?? '';
@@ -135,7 +138,9 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
       body: Column(children: [
         QGradientHeader(
           title: tr('Kaspi автооплата', 'Kaspi автотөлем'),
-          subtitle: tr('Кассиры магазинов', 'Дүкендердің кассирлері'),
+          subtitle: _pending > 0
+              ? tr('Ждут проверки: $_pending', 'Тексеруді күтуде: $_pending')
+              : tr('Кассиры магазинов', 'Дүкендердің кассирлері'),
           showBack: true,
           onBack: () => Navigator.pop(context),
         ),
@@ -157,7 +162,9 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
                           ? ListView(children: [
                               const SizedBox(height: 80),
                               Center(
-                                child: Text(tr('Пока ни один магазин не подключил Kaspi', 'Әзірге бірде-бір дүкен Kaspi қоспаған'),
+                                child: Text(
+                                    tr('Пока ни один магазин не подключил Kaspi',
+                                        'Әзірге бірде-бір дүкен Kaspi қоспаған'),
                                     style: manrope(13.5, FontWeight.w600, color: cInk3)),
                               ),
                             ])
@@ -177,9 +184,13 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
     final (String label, Color color) = m.blocked
         ? (tr('Заблокирован', 'Бұғатталған'), cRed)
         : switch (m.status) {
-            'active' => m.enabled ? (tr('Работает', 'Жұмыс істеп тұр'), cGreen) : (tr('Приостановлен владельцем', 'Иесі тоқтатқан'), cAmber),
+            'active' => m.enabled
+                ? (tr('Работает', 'Жұмыс істеп тұр'), cGreen)
+                : (tr('Приостановлен владельцем', 'Иесі тоқтатқан'), cAmber),
             'expired' => (tr('Сессия прервана', 'Сессия үзілген'), cRed),
             'pending_sms' => (tr('Ждёт SMS-код', 'SMS кодын күтуде'), cAmber),
+            'review' => (tr('Ждёт вашей проверки', 'Сіздің тексеруіңізді күтуде'), cAmber),
+            'rejected' => (tr('Отклонён', 'Қабылданбаған'), cRed),
             _ => (tr('Не подключён', 'Қосылмаған'), cInk3),
           };
     return QCard(
@@ -191,8 +202,11 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
               Text(_name(m.ownerUid), style: manrope(14.5, FontWeight.w800, color: cInk)),
               const SizedBox(height: 2),
               Text(label, style: manrope(12, FontWeight.w700, color: color)),
-              if (m.phoneMasked.isNotEmpty || m.orgName.isNotEmpty)
-                Text([m.phoneMasked, m.orgName].where((e) => e.isNotEmpty).join(' · '),
+              if (m.cashierPhone.isNotEmpty || m.phoneMasked.isNotEmpty || m.orgName.isNotEmpty)
+                Text(
+                    [m.cashierPhone.isNotEmpty ? m.cashierPhone : m.phoneMasked, m.orgName]
+                        .where((e) => e.isNotEmpty)
+                        .join(' · '),
                     style: manrope(12, FontWeight.w500, color: cInk3)),
               if (m.blocked && m.blockedReason.isNotEmpty)
                 Text(m.blockedReason, style: manrope(12, FontWeight.w500, color: cRed)),
@@ -203,7 +217,7 @@ class _KaspiMerchantsScreenState extends State<KaspiMerchantsScreen> {
         Row(children: [
           Expanded(
             child: QSoftButton(
-              label: tr('Открыть', 'Ашу'),
+              label: m.inReview ? tr('Проверить', 'Тексеру') : tr('Открыть', 'Ашу'),
               tone: 'blue',
               onPressed: () => _openOwner(m.ownerUid),
             ),

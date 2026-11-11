@@ -8,6 +8,11 @@
 //   { action: "owner_login_start",  ownerUid?, phone } → Kaspi кассир нөміріне SMS
 //   { action: "owner_login_verify", ownerUid?, code }  → сессия bridge-те сақталады
 //   { action: "owner_logout",       ownerUid? }
+//   { action: "owner_review",       ownerUid, approve, note? }   → тек superadmin (модератор рұқсаты, 0097)
+//
+// МОДЕРАЦИЯ (0097): иесі SMS-пен растаса → status='review' (төлем ӘЛІ ашылмайды);
+// модератор рұқсат бергенде ғана 'active'. Superadmin өзі қосса — бірден 'active'.
+// Бұрын рұқсат етілген сол нөмірмен қайта кіру — тексерусіз 'active'.
 // Клиент:
 //   { action: "pay", orderIds: [...] }                 → { paymentId, payUrl, qrUrl, amount, expiresAt }
 //
@@ -100,6 +105,31 @@ async function upsertMerchant(owner: string, fields: Record<string, unknown>, ac
   }
 }
 
+async function logEvent(
+  owner: string, actor: string, actorRole: string, action: string,
+  extra: { phone?: string; org?: string; note?: string } = {},
+): Promise<void> {
+  // Тарих — көмекші ақпарат: жазылмаса да негізгі әрекет тоқтамайды.
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/kaspi_merchant_events`, {
+      method: "POST",
+      headers: svcHeaders({ Prefer: "return=minimal" }),
+      body: JSON.stringify({
+        owner_uid: owner, actor_uid: actor, actor_role: actorRole, action,
+        phone: (extra.phone ?? "").slice(0, 20), org_name: (extra.org ?? "").slice(0, 200),
+        note: (extra.note ?? "").slice(0, 300),
+      }),
+    });
+    if (!res.ok) console.warn(`[kaspi] event ${action} not logged: ${res.status}`);
+  } catch (e) {
+    console.warn(`[kaspi] event ${action} not logged: ${(e as Error).message}`);
+  }
+}
+
+async function notifyReview(owner: string, kind: string, note = ""): Promise<void> {
+  await rpc("kaspi_review_notify", { p_owner: owner, p_kind: kind, p_note: note }).catch(() => {});
+}
+
 async function patchPayment(id: string, fields: Record<string, unknown>, onlyStatus?: string): Promise<void> {
   const filter = `id=eq.${id}` + (onlyStatus ? `&status=eq.${onlyStatus}` : "");
   const res = await fetch(`${SUPABASE_URL}/rest/v1/kaspi_payments?${filter}`, {
@@ -166,6 +196,12 @@ const mPath = (owner: string, rest: string) => `/q/m/${owner}${rest}`;
 async function ownerAction(action: string, uid: string, body: Record<string, unknown>): Promise<Response> {
   const { owner, isSuper } = await resolveOwner(uid, body);
   const merchant = await selectOne(`kaspi_merchants?owner_uid=eq.${owner}&select=*`);
+  const role = isSuper ? "superadmin" : "owner";
+
+  if (action === "owner_review") {
+    if (!isSuper) throw new HttpError("only_superadmin", 403);
+    return await review(owner, uid, merchant, body);
+  }
 
   if (!isSuper && action !== "owner_status") {
     const on = await rpc<boolean>("feature_enabled", { p_name: "kaspi_autopay" });
@@ -203,9 +239,12 @@ async function ownerAction(action: string, uid: string, body: Record<string, unk
       return fail(code === "TOO_MANY_ATTEMPTS" ? "too_many_attempts" : code.toLowerCase(),
         r.status === 429 ? 429 : 400, { message: r.data?.message ?? null });
     }
-    if (merchant?.status !== "active") {
-      await upsertMerchant(owner, { status: "pending_sms", last_error: "" }, uid);
-    }
+    const phone = `+7${ten}`;
+    await upsertMerchant(owner, {
+      pending_phone: phone,
+      ...(merchant?.status !== "active" ? { status: "pending_sms", last_error: "" } : {}),
+    }, uid);
+    await logEvent(owner, uid, role, "sms_requested", { phone });
     return json({ ok: true, phoneMasked: r.data?.phoneMasked ?? null });
   }
 
@@ -223,24 +262,94 @@ async function ownerAction(action: string, uid: string, body: Record<string, unk
       };
       return fail(map[err] ?? err.toLowerCase(), r.status === 429 ? 429 : 400);
     }
+    // Сол сәтте merchant-ты қайта оқимыз: pending_phone login_start-та жазылған.
+    const fresh = await selectOne(`kaspi_merchants?owner_uid=eq.${owner}&select=*`);
+    const phone = String(fresh?.pending_phone ?? "");
+    const org = String(r.data?.orgName ?? "").slice(0, 200);
+    const now = new Date().toISOString();
+    // Бұрын модератор рұқсат еткен СОЛ нөмір (мыс. сессия үзіліп, қайта кірді) → тексерусіз.
+    const sameApproved = !!phone && phone === String(fresh?.approved_phone ?? "") && !!fresh?.reviewed_at;
+    const status = isSuper || sameApproved ? "active" : "review";
     await upsertMerchant(owner, {
-      status: "active",
+      status,
       phone_masked: String(r.data?.phoneMasked ?? "").slice(0, 40),
-      org_name: String(r.data?.orgName ?? "").slice(0, 200),
-      connected_at: new Date().toISOString(),
+      org_name: org,
+      cashier_phone: phone,
+      connected_at: now,
       last_error: r.data?.profileMissing ? "Бұл нөмір дүкеннің кассирі емес сияқты" : "",
+      ...(isSuper
+        ? { approved_phone: phone, reviewed_at: now, reviewed_by: uid, review_note: "", submitted_at: now, submitted_by: uid }
+        : sameApproved
+        ? {}
+        : { submitted_at: now, submitted_by: uid, review_note: "" }),
     }, uid);
-    return json({ ok: true, session: r.data });
+    if (isSuper) {
+      await logEvent(owner, uid, role, "submitted", { phone, org });
+      await logEvent(owner, uid, role, "approved", { phone, org, note: "Суперадмин өзі қосты" });
+    } else if (sameApproved) {
+      await logEvent(owner, uid, role, "reconnected", { phone, org });
+    } else {
+      await logEvent(owner, uid, role, "submitted", { phone, org });
+      await notifyReview(owner, "submitted");
+    }
+    return json({ ok: true, session: r.data, status });
   }
 
   if (action === "owner_logout") {
     const r = await bridge("POST", mPath(owner, "/logout"), {}, 15000);
     if (r.status !== 200) throw new HttpError("bridge_error", 502);
-    await upsertMerchant(owner, { status: "none", phone_masked: "", org_name: "", last_error: "" }, uid);
+    await upsertMerchant(owner, {
+      status: "none", phone_masked: "", org_name: "", last_error: "", cashier_phone: "", pending_phone: "",
+    }, uid);
+    await logEvent(owner, uid, role, "disconnected", { phone: String(merchant?.cashier_phone ?? "") });
     return json({ ok: true });
   }
 
   throw new HttpError("bad_action");
+}
+
+// ── модератор: рұқсат беру / бас тарту ───────────────────────────────────────
+async function review(
+  // deno-lint-ignore no-explicit-any
+  owner: string, uid: string, merchant: any, body: Record<string, unknown>,
+): Promise<Response> {
+  if (!merchant || merchant.status !== "review") throw new HttpError("not_in_review", 409);
+  const approve = body.approve === true;
+  const note = typeof body.note === "string" ? body.note.trim().slice(0, 300) : "";
+  const phone = String(merchant.cashier_phone ?? "");
+  const org = String(merchant.org_name ?? "");
+  const now = new Date().toISOString();
+
+  if (approve) {
+    // Рұқсат бермес бұрын Kaspi сессиясы әлі тірі ме — тексереміз.
+    const r = await bridge("GET", mPath(owner, "/session?check=1"), undefined, 20000);
+    if (r.status !== 200) throw new HttpError("bridge_error", 502);
+    if (r.data?.state !== "active") {
+      await upsertMerchant(owner, { status: "expired", last_error: "Тексеру кезінде Kaspi сессиясы үзілген" }, uid);
+      await logEvent(owner, uid, "superadmin", "session_expired", { phone, org });
+      throw new HttpError("session_expired", 409);
+    }
+    await upsertMerchant(owner, {
+      status: "active", approved_phone: phone, reviewed_at: now, reviewed_by: uid, review_note: note,
+    }, uid);
+    await logEvent(owner, uid, "superadmin", "approved", { phone, org, note });
+    await notifyReview(owner, "approved");
+    return json({ ok: true, status: "active" });
+  }
+
+  if (!note) throw new HttpError("note_required");
+  // Бас тартылған кассирдің сессиясы bridge-те қалмауы керек.
+  try {
+    await bridge("POST", mPath(owner, "/logout"), {}, 15000);
+  } catch {
+    /* bridge қолжетімсіз болса да — БД-да бәрібір жабамыз */
+  }
+  await upsertMerchant(owner, {
+    status: "rejected", approved_phone: "", reviewed_at: now, reviewed_by: uid, review_note: note,
+  }, uid);
+  await logEvent(owner, uid, "superadmin", "rejected", { phone, org, note });
+  await notifyReview(owner, "rejected", note);
+  return json({ ok: true, status: "rejected" });
 }
 
 // ── клиент: төлем бастау ─────────────────────────────────────────────────────
