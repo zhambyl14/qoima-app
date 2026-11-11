@@ -46,7 +46,7 @@ create policy kaspi_merchants_read on public.kaspi_merchants
   for select to authenticated
   using (owner_uid = auth.uid() or public.is_superadmin());
 -- Жазу саясаты ЖОҚ: тек edge function (service_role) және төмендегі RPC-лер.
-revoke insert, update, delete on public.kaspi_merchants from anon, authenticated;
+revoke all on public.kaspi_merchants from anon, authenticated;
 grant select on public.kaspi_merchants to authenticated;
 grant all on public.kaspi_merchants to service_role;
 
@@ -81,7 +81,7 @@ drop policy if exists kaspi_payments_read on public.kaspi_payments;
 create policy kaspi_payments_read on public.kaspi_payments
   for select to authenticated
   using (client_uid = auth.uid() or owner_uid = public.app_owner_uid() or public.is_superadmin());
-revoke insert, update, delete on public.kaspi_payments from anon, authenticated;
+revoke all on public.kaspi_payments from anon, authenticated;
 grant select on public.kaspi_payments to authenticated;
 grant all on public.kaspi_payments to service_role;
 
@@ -108,7 +108,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
      and coalesce((select value from public.app_settings where key = 'payment_mode'), 'platform') = 'store'
      and auth.uid() is not null;
 $$;
-revoke execute on function public.kaspi_autopay_owners(uuid[]) from public;
+revoke execute on function public.kaspi_autopay_owners(uuid[]) from public, anon;
 grant execute on function public.kaspi_autopay_owners(uuid[]) to authenticated;
 
 -- ── 4) Иесі: автотөлемді уақытша тоқтату/қосу ────────────────────────────────
@@ -125,7 +125,7 @@ begin
    where owner_uid = auth.uid();
 end;
 $$;
-revoke execute on function public.kaspi_set_enabled(boolean) from public;
+revoke execute on function public.kaspi_set_enabled(boolean) from public, anon;
 grant execute on function public.kaspi_set_enabled(boolean) to authenticated;
 
 -- ── 5) Superadmin: дүкеннің автотөлемін бұғаттау/ашу ─────────────────────────
@@ -141,7 +141,7 @@ begin
         updated_at = now(), updated_by = auth.uid();
 end;
 $$;
-revoke execute on function public.kaspi_set_blocked(uuid, boolean, text) from public;
+revoke execute on function public.kaspi_set_blocked(uuid, boolean, text) from public, anon;
 grant execute on function public.kaspi_set_blocked(uuid, boolean, text) to authenticated;
 
 -- ── 6) Төлемді бастау (service_role: edge `kaspi`) ───────────────────────────
@@ -237,7 +237,7 @@ begin
   return jsonb_build_object('ok', true, 'reuse', false, 'id', v_id, 'owner_uid', v_owner, 'amount', v_amount);
 end;
 $$;
-revoke execute on function public.kaspi_payment_begin(uuid, uuid[]) from public;
+revoke execute on function public.kaspi_payment_begin(uuid, uuid[]) from public, anon, authenticated;
 grant execute on function public.kaspi_payment_begin(uuid, uuid[]) to service_role;
 
 -- ── 7) Kaspi вебхук оқиғасын қолдану (service_role: edge `kaspi-webhook`) ────
@@ -380,7 +380,7 @@ begin
   return jsonb_build_object('ok', true, 'status', p_event);
 end;
 $$;
-revoke execute on function public.kaspi_apply_event(text, uuid, uuid, text, text, numeric) from public;
+revoke execute on function public.kaspi_apply_event(text, uuid, uuid, text, text, numeric) from public, anon, authenticated;
 grant execute on function public.kaspi_apply_event(text, uuid, uuid, text, text, numeric) to service_role;
 
 -- ── 8) Kaspi сессиясы үзілді (edge `kaspi` QR жасай алмағанда) ───────────────
@@ -399,9 +399,11 @@ begin
   end if;
 end;
 $$;
-revoke execute on function public.kaspi_mark_expired(uuid, text) from public;
+revoke execute on function public.kaspi_mark_expired(uuid, text) from public, anon, authenticated;
 grant execute on function public.kaspi_mark_expired(uuid, text) to service_role;
 
--- Тексеру (қолданғаннан кейін):
---   select proname, proacl from pg_proc where proname like 'kaspi_%';
---   → kaspi_payment_begin / kaspi_apply_event: тек service_role; `=X/` жоқ.
+-- Тексеру (қолданғаннан кейін). Нәтиже БОС болуы керек:
+--   select p.proname, r.rolname from pg_proc p cross join (values ('anon'),('authenticated')) r(rolname)
+--    where p.pronamespace = 'public'::regnamespace
+--      and p.proname in ('kaspi_payment_begin','kaspi_apply_event','kaspi_mark_expired')
+--      and has_function_privilege(r.rolname, p.oid, 'EXECUTE');

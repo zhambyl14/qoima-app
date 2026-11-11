@@ -89,6 +89,14 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 create publication supabase_realtime;
 `);
 
+// Тірі Supabase сияқты: ЖАҢА кесте мен функцияларға anon/authenticated-ке ЖЕКЕ
+// грант беріледі (pg_default_acl). `revoke … from public` оны жаппайды —
+// миграция `from anon, authenticated`-ті де өзі жазуы керек (0073b/0075 сабағы).
+await exec(`
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+`);
+
 await exec(fs.readFileSync(`${MIG}/0094_phone_otp.sql`, 'utf8'));
 await exec(fs.readFileSync(`${MIG}/0095_kaspi_autopay.sql`, 'utf8'));
 // Қолмен қайта қолданылса да (SQL editor) құламауы керек.
@@ -440,6 +448,33 @@ await t('no function is executable by PUBLIC (proacl has no "=X/")', async () =>
           'change_phone_verified','phone_registered','account_id_for_phone'))`)).rows;
   assert.ok(rows.length >= 15, `found ${rows.length}`);
   for (const r of rows) assert.ok(r.acl && !/(^|[{,])=X/.test(r.acl), `${r.proname}: ${r.acl}`);
+});
+
+await t('Supabase default privileges: server-only functions closed to anon AND authenticated', async () => {
+  const serverOnly = ['otp_issue', 'otp_discard', 'otp_tg_bind', 'otp_tg_contact', 'otp_tg_set_code', 'otp_check',
+    'otp_consume', 'otp_peek', 'phone_registered', 'account_id_for_phone', 'guard_verified_signup', 'guard_phone_change',
+    'kaspi_payment_begin', 'kaspi_apply_event', 'kaspi_mark_expired'];
+  const forUsers = ['change_phone_verified', 'kaspi_autopay_owners', 'kaspi_set_enabled', 'kaspi_set_blocked'];
+  const priv = async (role, fn) => (await q(
+    `select bool_or(has_function_privilege($1, p.oid, 'EXECUTE')) ok from pg_proc p
+      where p.pronamespace = 'public'::regnamespace and p.proname = $2`, [role, fn])).rows[0].ok;
+  for (const fn of serverOnly) {
+    assert.equal(await priv('anon', fn), false, `anon → ${fn}`);
+    assert.equal(await priv('authenticated', fn), false, `authenticated → ${fn}`);
+  }
+  for (const fn of ['otp_issue', 'otp_check', 'otp_consume', 'kaspi_payment_begin', 'kaspi_apply_event']) {
+    assert.equal(await priv('service_role', fn), true, `service_role → ${fn}`);
+  }
+  for (const fn of forUsers) {
+    assert.equal(await priv('anon', fn), false, `anon → ${fn}`);
+    assert.equal(await priv('authenticated', fn), true, `authenticated → ${fn}`);
+  }
+  for (const [tbl, role, p] of [['phone_otp_requests', 'authenticated', 'SELECT'], ['telegram_links', 'anon', 'SELECT'],
+    ['kaspi_payments', 'authenticated', 'TRUNCATE'], ['kaspi_merchants', 'authenticated', 'INSERT'],
+    ['kaspi_payments', 'anon', 'SELECT']]) {
+    const ok = (await q(`select has_table_privilege($1, $2, $3) ok`, [role, `public.${tbl}`, p])).rows[0].ok;
+    assert.equal(ok, false, `${role} ${p} ${tbl}`);
+  }
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ', SOME FAILED' : ''}`);

@@ -148,7 +148,7 @@ begin
   return jsonb_build_object('ok', true, 'id', p_id);
 end;
 $$;
-revoke execute on function public.otp_issue(uuid, text, text, text, text, text, text, uuid, int) from public;
+revoke execute on function public.otp_issue(uuid, text, text, text, text, text, text, uuid, int) from public, anon, authenticated;
 grant execute on function public.otp_issue(uuid, text, text, text, text, text, text, uuid, int) to service_role;
 
 -- Жіберу сәтсіз болса — сұраныс өшеді (лимитке санамаймыз: код кетпеді).
@@ -157,7 +157,7 @@ returns void
 language sql security definer set search_path = public, pg_temp as $$
   delete from public.phone_otp_requests where id = p_id and status in ('need_link', 'sent');
 $$;
-revoke execute on function public.otp_discard(uuid) from public;
+revoke execute on function public.otp_discard(uuid) from public, anon, authenticated;
 grant execute on function public.otp_discard(uuid) to service_role;
 
 -- ── 4) Telegram: /start v_<токен> → чатты сұранысқа байлау ───────────────────
@@ -176,7 +176,7 @@ begin
   return jsonb_build_object('ok', true, 'phone', r.phone);
 end;
 $$;
-revoke execute on function public.otp_tg_bind(text, bigint) from public;
+revoke execute on function public.otp_tg_bind(text, bigint) from public, anon, authenticated;
 grant execute on function public.otp_tg_bind(text, bigint) to service_role;
 
 -- Контакт келді: нөмір↔чат байланысын жаңартады және осы чаттың күтіп тұрған
@@ -210,7 +210,7 @@ begin
     'requested_phone', r.phone, 'matches', r.phone = p_phone);
 end;
 $$;
-revoke execute on function public.otp_tg_contact(bigint, bigint, text) from public;
+revoke execute on function public.otp_tg_contact(bigint, bigint, text) from public, anon, authenticated;
 grant execute on function public.otp_tg_contact(bigint, bigint, text) to service_role;
 
 create or replace function public.otp_tg_set_code(p_id uuid, p_code_hash text)
@@ -224,7 +224,7 @@ begin
   return found;
 end;
 $$;
-revoke execute on function public.otp_tg_set_code(uuid, text) from public;
+revoke execute on function public.otp_tg_set_code(uuid, text) from public, anon, authenticated;
 grant execute on function public.otp_tg_set_code(uuid, text) to service_role;
 
 -- ── 5) Кодты тексеру → proof ─────────────────────────────────────────────────
@@ -262,7 +262,7 @@ begin
   return jsonb_build_object('ok', true, 'phone', r.phone, 'purpose', r.purpose);
 end;
 $$;
-revoke execute on function public.otp_check(uuid, text, text) from public;
+revoke execute on function public.otp_check(uuid, text, text) from public, anon, authenticated;
 grant execute on function public.otp_check(uuid, text, text) to service_role;
 
 -- ── 6) proof-ты қолдану (бір рет) ────────────────────────────────────────────
@@ -286,7 +286,7 @@ begin
   return r;
 end;
 $$;
-revoke execute on function public.otp_consume(text, text) from public;
+revoke execute on function public.otp_consume(text, text) from public, anon, authenticated;
 grant execute on function public.otp_consume(text, text) to service_role;
 
 -- proof-ты ҚОЛДАНБАЙ тексеру (reset: алдымен аккаунт бар ма, соны білеміз).
@@ -297,7 +297,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
    where proof_hash = p_proof_hash and status = 'verified'
      and purpose = p_purpose and expires_at > now();
 $$;
-revoke execute on function public.otp_peek(text, text) from public;
+revoke execute on function public.otp_peek(text, text) from public, anon, authenticated;
 grant execute on function public.otp_peek(text, text) to service_role;
 
 -- Нөмір бос па (users/clients екеуінде де). Service_role (phone-auth) үшін.
@@ -307,7 +307,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
   select exists (select 1 from public.users where phone = p_phone)
       or exists (select 1 from public.clients where phone = p_phone);
 $$;
-revoke execute on function public.phone_registered(text) from public;
+revoke execute on function public.phone_registered(text) from public, anon, authenticated;
 grant execute on function public.phone_registered(text) to service_role;
 
 -- Нөмір бойынша аккаунт id (парольді қалпына келтіру үшін). Service_role ғана.
@@ -318,7 +318,7 @@ language sql stable security definer set search_path = public, pg_temp as $$
     (select id from public.users where phone = p_phone limit 1),
     (select id from public.clients where phone = p_phone limit 1));
 $$;
-revoke execute on function public.account_id_for_phone(text) from public;
+revoke execute on function public.account_id_for_phone(text) from public, anon, authenticated;
 grant execute on function public.account_id_for_phone(text) to service_role;
 
 -- ── 7) auth.users BEFORE INSERT: дәлелсіз тіркелу мүмкін емес ────────────────
@@ -383,7 +383,7 @@ begin
   raise exception 'phone_not_verified' using errcode = 'P0001';
 end;
 $$;
-revoke execute on function public.guard_verified_signup() from public;
+revoke execute on function public.guard_verified_signup() from public, anon, authenticated;
 
 drop trigger if exists on_auth_user_guard_verified on auth.users;
 create trigger on_auth_user_guard_verified
@@ -415,7 +415,7 @@ begin
   return v_req.phone;
 end;
 $$;
-revoke execute on function public.change_phone_verified(text) from public;
+revoke execute on function public.change_phone_verified(text) from public, anon;
 grant execute on function public.change_phone_verified(text) to authenticated;
 
 -- ── 9) users/clients.phone: өз нөмірін расталмай ауыстыруға болмайды ─────────
@@ -441,7 +441,7 @@ begin
   raise exception 'phone_change_requires_verification';
 end;
 $$;
-revoke execute on function public.guard_phone_change() from public;
+revoke execute on function public.guard_phone_change() from public, anon, authenticated;
 
 drop trigger if exists trg_guard_users_phone on public.users;
 create trigger trg_guard_users_phone
@@ -457,7 +457,11 @@ create trigger trg_guard_clients_phone
 insert into public.app_settings (key, value) values ('feature_otp_whatsapp', 'true')
 on conflict (key) do nothing;
 
--- Тексеру (қолданғаннан кейін):
---   select proname, proacl from pg_proc where proname in
---     ('otp_issue','otp_check','otp_consume','guard_verified_signup','change_phone_verified');
---   → otp_* ішінде тек service_role, `=X/` болмауы керек.
+-- Тексеру (қолданғаннан кейін). Бұл жобада default privileges жаңа функцияға
+-- anon/authenticated-ке ЖЕКЕ грант береді, сондықтан жоғарыда revoke
+-- `from public, anon, authenticated` жазылған. Нәтиже БОС болуы керек:
+--   select p.proname, r.rolname from pg_proc p cross join (values ('anon'),('authenticated')) r(rolname)
+--    where p.pronamespace = 'public'::regnamespace
+--      and p.proname in ('otp_issue','otp_discard','otp_tg_bind','otp_tg_contact','otp_tg_set_code',
+--                        'otp_check','otp_consume','otp_peek','phone_registered','account_id_for_phone')
+--      and has_function_privilege(r.rolname, p.oid, 'EXECUTE');

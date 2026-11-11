@@ -42,10 +42,13 @@ select proname from pg_proc where proname in
 select tgname from pg_trigger where tgname in
   ('on_auth_user_guard_verified','trg_guard_users_phone','trg_guard_clients_phone');
 
--- PUBLIC-қа ашық функция жоқ па (нәтиже БОС болуы керек)
-select proname, proacl from pg_proc
- where (proname like 'otp_%' or proname like 'kaspi_%')
-   and proacl::text ~ '(^|[{,])=X';
+-- Тек серверге арналған функцияны клиент шақыра алмай ма (нәтиже БОС болуы керек)
+select p.proname, r.rolname from pg_proc p cross join (values ('anon'),('authenticated')) r(rolname)
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname in ('otp_issue','otp_discard','otp_tg_bind','otp_tg_contact','otp_tg_set_code',
+                     'otp_check','otp_consume','otp_peek','phone_registered','account_id_for_phone',
+                     'kaspi_payment_begin','kaspi_apply_event','kaspi_mark_expired')
+   and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
 ```
 
 **Апаттық өшіргіш.** Тіркелу кенет сынса (мысалы, ескі нұсқадағы шет жағдай):
