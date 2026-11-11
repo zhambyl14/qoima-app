@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:qoima/data/services/whatsapp_admin_service.dart';
 import 'package:qoima/theme/app_theme.dart';
 import 'package:qoima/ui/superadmin/whatsapp_bot_card.dart';
@@ -31,6 +32,17 @@ class FakeApi implements WhatsappAdminApi {
     if (pairError != null) throw pairError!;
     current = WaBotStatus(ready: current.ready, phone: current.phone, pairing: 'waiting', pairingPhone: phone);
     return WaPairCode(code: 'QWER5678', expiresAt: DateTime.now().add(codeTtl));
+  }
+
+  WaAdminFailure? qrError;
+  String qrNow = '2@qr-one';
+
+  @override
+  Future<WaPairQr> pairQr() async {
+    calls.add('pairQr');
+    if (qrError != null) throw qrError!;
+    current = WaBotStatus(ready: current.ready, phone: current.phone, pairing: 'waiting', mode: 'qr', qr: qrNow);
+    return WaPairQr(qr: qrNow, expiresAt: DateTime.now().add(codeTtl));
   }
 
   @override
@@ -189,5 +201,60 @@ void main() {
     final n = api.calls.length;
     await tester.pump(const Duration(seconds: 3));
     expect(api.calls.length, n);
+  });
+
+  testWidgets('QR: no number needed, QR shown and refreshed, scan → ready with the new number', (tester) async {
+    final api = FakeApi(_old);
+    await tester.pumpWidget(_host(api));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('wa-change')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('wa-get-qr')));
+    await tester.pump();
+    await tester.pump();
+    expect(api.calls, contains('pairQr'));
+    expect(api.calls.any((c) => c.startsWith('pair:')), isFalse, reason: 'QR mode sends no number');
+    expect(find.byKey(const ValueKey('wa-qr:2@qr-one')), findsOneWidget);
+    expect(find.byKey(const Key('wa-code')), findsNothing);
+    expect(find.text('Идёт смена номера'), findsOneWidget);
+
+    // WhatsApp rotates the QR → the widget picks it up from status
+    api.current = const WaBotStatus(ready: true, phone: '77011112233', pairing: 'waiting', mode: 'qr', qr: '2@qr-two');
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('wa-qr:2@qr-two')), findsOneWidget);
+
+    // scanned: the bot now runs on the number that scanned
+    api.current = const WaBotStatus(ready: true, phone: '77024445566', pairing: 'idle', mode: 'qr');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.byType(QrImageView), findsNothing);
+    expect(find.textContaining('77024445566'), findsWidgets);
+    expect(find.textContaining('Готово'), findsOneWidget);
+  });
+
+  testWidgets('QR: not scanned in time → clear message, old number stays', (tester) async {
+    final api = FakeApi(_old);
+    await tester.pumpWidget(_host(api));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('wa-change')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('wa-get-qr')));
+    await tester.pump();
+    await tester.pump();
+    api.current = const WaBotStatus(ready: true, phone: '77011112233', pairing: 'failed', mode: 'qr', error: 'TIMEOUT');
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect(find.byType(QrImageView), findsNothing);
+    expect(find.text('Время вышло — QR не отсканирован. Старый номер остался.'), findsOneWidget);
+  });
+
+  testWidgets('code refused by WhatsApp → error suggests QR', (tester) async {
+    final api = FakeApi(_old)
+      ..pairError = WaAdminFailure('pair_code_timeout', 'WhatsApp код бермеді. QR арқылы қосып көріңіз.');
+    await tester.pumpWidget(_host(api));
+    await tester.pump();
+    await _openFormAndPair(tester, '77024445566');
+    expect(find.textContaining('QR арқылы қосып көріңіз'), findsOneWidget);
+    expect(find.byKey(const Key('wa-get-qr')), findsOneWidget, reason: 'QR button is right there');
   });
 }

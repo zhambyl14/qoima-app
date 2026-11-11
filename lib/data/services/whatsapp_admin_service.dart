@@ -10,7 +10,9 @@ class WaBotStatus {
   final String pairing; // idle | waiting | failed
   final DateTime? expiresAt;
   final String? pairingPhone;
-  final String? error; // TIMEOUT | CODE_TIMEOUT | AUTH_FAILURE | …
+  final String? error; // TIMEOUT | CODE_TIMEOUT | QR_TIMEOUT | AUTH_FAILURE | …
+  final String? mode; // code | qr — how the pending/last link was started
+  final String? qr; // the latest (rotated) QR while a QR link is pending; only shown on screen
 
   const WaBotStatus({
     required this.ready,
@@ -19,18 +21,29 @@ class WaBotStatus {
     this.expiresAt,
     this.pairingPhone,
     this.error,
+    this.mode,
+    this.qr,
   });
 
   bool get isPairing => pairing == 'waiting';
 
   factory WaBotStatus.fromMap(Map<String, dynamic> m) => WaBotStatus(
-        ready: m['ready'] == true,
-        phone: (m['phone'] as String?)?.trim().isEmpty ?? true ? null : m['phone'] as String,
-        pairing: (m['pairing'] ?? 'idle').toString(),
-        expiresAt: DateTime.tryParse((m['expiresAt'] ?? '').toString()),
-        pairingPhone: m['pairingPhone'] as String?,
-        error: m['error'] as String?,
-      );
+    ready: m['ready'] == true,
+    phone: (m['phone'] as String?)?.trim().isEmpty ?? true ? null : m['phone'] as String,
+    pairing: (m['pairing'] ?? 'idle').toString(),
+    expiresAt: DateTime.tryParse((m['expiresAt'] ?? '').toString()),
+    pairingPhone: m['pairingPhone'] as String?,
+    error: m['error'] as String?,
+    mode: m['mode'] as String?,
+    qr: (m['qr'] is String && (m['qr'] as String).isNotEmpty) ? m['qr'] as String : null,
+  );
+}
+
+/// QR арқылы байланыстыру: QR мәтіні тек экранда салынады, кэштелмейді, логқа жазылмайды.
+class WaPairQr {
+  final String qr;
+  final DateTime expiresAt;
+  const WaPairQr({required this.qr, required this.expiresAt});
 }
 
 /// Pairing-код — тек жадта, экранда көрсету үшін. Кэштелмейді, логқа жазылмайды.
@@ -52,6 +65,9 @@ class WaAdminFailure implements Exception {
 abstract class WhatsappAdminApi {
   Future<WaBotStatus> status();
   Future<WaPairCode> pair(String phone);
+
+  /// WhatsApp pairing-код бермегенде: бот нөмірінің телефонымен сканерленетін QR.
+  Future<WaPairQr> pairQr();
   Future<WaBotStatus> cancel();
   Future<WaBotStatus> logout();
 }
@@ -83,10 +99,29 @@ class WhatsappAdminService implements WhatsappAdminApi {
     final m = await _call({'action': 'pair', 'phone': phone});
     final code = (m['code'] ?? '').toString();
     if (code.isEmpty) {
-      throw WaAdminFailure('no_code', tr('WhatsApp не выдал код — попробуйте ещё раз', 'WhatsApp код бермеді — қайталап көріңіз'));
+      throw WaAdminFailure(
+        'no_code',
+        tr('WhatsApp не выдал код — попробуйте ещё раз', 'WhatsApp код бермеді — қайталап көріңіз'),
+      );
     }
     return WaPairCode(
       code: code,
+      expiresAt: DateTime.tryParse((m['expiresAt'] ?? '').toString()) ?? DateTime.now().add(const Duration(minutes: 3)),
+    );
+  }
+
+  @override
+  Future<WaPairQr> pairQr() async {
+    final m = await _call({'action': 'pair_qr'});
+    final qr = (m['qr'] ?? '').toString();
+    if (qr.isEmpty) {
+      throw WaAdminFailure(
+        'no_qr',
+        tr('WhatsApp не выдал QR — попробуйте ещё раз', 'WhatsApp QR бермеді — қайталап көріңіз'),
+      );
+    }
+    return WaPairQr(
+      qr: qr,
       expiresAt: DateTime.tryParse((m['expiresAt'] ?? '').toString()) ?? DateTime.now().add(const Duration(minutes: 3)),
     );
   }
@@ -111,11 +146,26 @@ class WhatsappAdminService implements WhatsappAdminApi {
       case 'already_active':
         return WaAdminFailure(code, tr('Этот номер уже подключён', 'Бұл нөмір қосылып тұр'));
       case 'pair_code_timeout':
-        return WaAdminFailure(code, tr('WhatsApp не выдал код вовремя — попробуйте ещё раз', 'WhatsApp кодты уақытында бермеді — қайталаңыз'));
+      case 'pair_failed':
+        return WaAdminFailure(
+          code,
+          tr('WhatsApp не выдал код. Попробуйте подключить по QR.', 'WhatsApp код бермеді. QR арқылы қосып көріңіз.'),
+        );
+      case 'pair_qr_timeout':
+        return WaAdminFailure(
+          code,
+          tr('WhatsApp не выдал QR — попробуйте позже', 'WhatsApp QR бермеді — кейінірек көріңіз'),
+        );
       case 'not_configured':
-        return WaAdminFailure(code, tr('Бот не настроен (WHATSAPP_BOT_URL / TOKEN)', 'Бот бапталмаған (WHATSAPP_BOT_URL / TOKEN)'));
+        return WaAdminFailure(
+          code,
+          tr('Бот не настроен (WHATSAPP_BOT_URL / TOKEN)', 'Бот бапталмаған (WHATSAPP_BOT_URL / TOKEN)'),
+        );
       case 'bot_unavailable':
-        return WaAdminFailure(code, tr('Сервер бота недоступен — проверьте Railway', 'Бот сервері қолжетімсіз — Railway-ді тексеріңіз'));
+        return WaAdminFailure(
+          code,
+          tr('Сервер бота недоступен — проверьте Railway', 'Бот сервері қолжетімсіз — Railway-ді тексеріңіз'),
+        );
       default:
         debugPrint('whatsapp-admin error: $status $code');
         return WaAdminFailure(code, tr('Не удалось выполнить ($code)', 'Орындалмады ($code)'));

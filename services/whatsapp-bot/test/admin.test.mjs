@@ -11,6 +11,8 @@ const TOKEN = 'test-wa-token-0123456789abcdef';
 const OLD = '77011112233';
 const NEW = '77024445566';
 const CODE = 'QWER5678';
+const QR1 = '2@qr-ref-one,pubkey,secret';
+const QR2 = '2@qr-ref-two,pubkey,secret';
 
 // ── жалған клиент ───────────────────────────────────────────────────────────
 const clients = [];
@@ -45,6 +47,7 @@ class FakeClient extends EventEmitter {
     });
     fs.mkdirSync(this.sessionDir, { recursive: true });
     if (this.opts.pairWithPhoneNumber && !FakeClient.noCode) setImmediate(() => this.emit('code', CODE));
+    if (!this.opts.pairWithPhoneNumber && FakeClient.qrOnInit) setImmediate(() => this.emit('qr', QR1));
   }
   async destroy() {
     this.destroyed = true;
@@ -74,6 +77,7 @@ class FakeClient extends EventEmitter {
   }
 }
 FakeClient.noCode = false;
+FakeClient.qrOnInit = false;
 FakeClient.sendMode = 'ok';
 FakeClient.withChat = true;
 FakeClient.prototype.history = null;
@@ -172,7 +176,7 @@ describe('whatsapp-bot admin: number change', () => {
 
   it('status shows the active number', async () => {
     const s = await json(await req('/admin/status'));
-    assert.deepEqual(s.body, { ready: true, phone: OLD, pairing: 'idle', expiresAt: null, pairingPhone: null, error: null });
+    assert.deepEqual(s.body, { ready: true, phone: OLD, pairing: 'idle', expiresAt: null, pairingPhone: null, error: null, mode: null, qr: null });
   });
 
   it('validates the new number (77XXXXXXXXX)', async () => {
@@ -501,5 +505,101 @@ describe('WhatsApp Web init timeout (Railway: «Waiting failed: 30000ms exceeded
     } finally {
       FakeClient.prototype.initialize = origInit;
     }
+  });
+});
+
+// ── QR арқылы байланыстыру (pairing code-ты WhatsApp бермегенде) ────────────
+describe('whatsapp-bot admin: link by QR', () => {
+  beforeEach(async () => {
+    FakeClient.noCode = false;
+    FakeClient.qrOnInit = false;
+    FakeClient.sendMode = 'ok';
+    FakeClient.withChat = true;
+    await stop().catch(() => {});
+    await boot();
+    FakeClient.qrOnInit = true; // only the candidate (no pairWithPhoneNumber) shows a QR
+  });
+  after(async () => {
+    FakeClient.qrOnInit = false;
+    await stop();
+  });
+
+  it('needs the token', async () => {
+    assert.equal((await req('/admin/pair-qr', { method: 'POST', token: null })).status, 401);
+  });
+
+  it('QR returned without a number, rotates in /admin/status, old number keeps sending', async () => {
+    const old = clients[0];
+    const r = await json(await req('/admin/pair-qr', { method: 'POST' }));
+    assert.equal(r.status, 200);
+    assert.equal(r.body.qr, QR1);
+    assert.ok(Date.parse(r.body.expiresAt) > Date.now());
+    const cand = lastClient();
+    assert.equal(cand.opts.pairWithPhoneNumber, undefined, 'QR mode must not request a pairing code');
+    assert.notEqual(cand.clientId, old.clientId);
+
+    let s = (await json(await req('/admin/status'))).body;
+    assert.deepEqual([s.pairing, s.mode, s.qr, s.phone], ['waiting', 'qr', QR1, OLD]);
+    cand.emit('qr', QR2); // WhatsApp rotates the QR
+    s = (await json(await req('/admin/status'))).body;
+    assert.equal(s.qr, QR2);
+
+    assert.equal((await req('/send', { method: 'POST', body: { phone: '+77075550000', message: 'QOIMA 123456' } })).status, 200);
+    assert.equal(old.sent.length, 1);
+  });
+
+  it('scan → the number is learned from the session, sending switches, old removed', async () => {
+    const old = clients[0];
+    await req('/admin/pair-qr', { method: 'POST' });
+    const cand = lastClient();
+    cand.info = { wid: { user: NEW, _serialized: `${NEW}@c.us` } };
+    cand.emit('ready');
+    await tick(120);
+    const s = (await json(await req('/admin/status'))).body;
+    assert.deepEqual([s.ready, s.phone, s.pairing, s.qr], [true, NEW, 'idle', null]);
+    assert.equal(old.destroyed, true);
+    assert.equal(fs.existsSync(old.sessionDir), false);
+    const state = JSON.parse(fs.readFileSync(path.join(dir, 'wa-bot-state.json'), 'utf8'));
+    assert.deepEqual(state, { clientId: cand.clientId, phone: NEW, configured: true });
+    assert.equal((await req('/send', { method: 'POST', body: { phone: '+77075550001', message: 'QOIMA 654321' } })).status, 200);
+    assert.equal(cand.sent.length, 1);
+  });
+
+  it('not scanned in time → failed QR, QR gone from status, old number untouched', async () => {
+    await req('/admin/pair-qr', { method: 'POST' });
+    const cand = lastClient();
+    await tick(400); // PAIR_TTL_MS = 300
+    const s = (await json(await req('/admin/status'))).body;
+    assert.deepEqual([s.ready, s.phone, s.pairing, s.error, s.qr, s.mode], [true, OLD, 'failed', 'TIMEOUT', null, 'qr']);
+    assert.equal(cand.destroyed, true);
+    assert.equal(clients[0].destroyed, false);
+  });
+
+  it('no QR from WhatsApp → 504 PAIR_QR_TIMEOUT', async () => {
+    FakeClient.qrOnInit = false;
+    const r = await json(await req('/admin/pair-qr', { method: 'POST' }));
+    assert.deepEqual([r.status, r.body.error], [504, 'PAIR_QR_TIMEOUT']);
+    assert.equal((await json(await req('/admin/status'))).body.error, 'QR_TIMEOUT');
+  });
+
+  it('shares the retry window with /admin/pair; cancel drops the QR', async () => {
+    assert.equal((await req('/admin/pair-qr', { method: 'POST' })).status, 200);
+    assert.equal((await req('/admin/pair', { method: 'POST', body: { phone: NEW } })).status, 429);
+    const cand = lastClient();
+    const c = await json(await req('/admin/cancel', { method: 'POST' }));
+    assert.deepEqual([c.body.pairing, c.body.qr], ['idle', null]);
+    assert.equal(cand.destroyed, true);
+  });
+
+  it('the QR never reaches the logs or the disk', async () => {
+    await req('/admin/pair-qr', { method: 'POST' });
+    const cand = lastClient();
+    cand.emit('qr', QR2);
+    cand.info = { wid: { user: NEW } };
+    cand.emit('ready');
+    await tick(120);
+    for (const q of [QR1, QR2]) assert.equal(logs.some((l) => l.includes(q) || l.includes('qr-ref')), false, 'QR in logs');
+    const files = fs.readdirSync(dir, { recursive: true }).map((f) => path.join(dir, f)).filter((f) => fs.statSync(f).isFile());
+    for (const f of files) assert.equal(fs.readFileSync(f, 'utf8').includes('qr-ref'), false, `QR in ${f}`);
   });
 });

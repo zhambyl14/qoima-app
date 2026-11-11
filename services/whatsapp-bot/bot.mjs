@@ -8,6 +8,9 @@
 //   GET  /pair-code                -> { code } of the env PAIR_PHONE first-time setup
 //   GET  /admin/status             -> { ready, phone, pairing: idle|waiting|failed, expiresAt, pairingPhone, error }
 //   POST /admin/pair { phone }     -> { code, expiresAt }   start linking a NEW number (old one keeps working)
+//   POST /admin/pair-qr            -> { qr, expiresAt }     same, but by scanning a QR (no number needed; the
+//                                     number is learned when it links). The QR rotates ~every 20 s: the latest one
+//                                     is in GET /admin/status → qr. Fallback when WhatsApp refuses pairing codes.
 //   POST /admin/cancel             -> cancel the number change, old number stays
 //   POST /admin/logout             -> unlink the bot number
 //
@@ -18,7 +21,7 @@
 //
 // NOTE: whatsapp-web.js is an UNOFFICIAL client. WhatsApp can restrict or ban the sender number.
 // This service is deliberately slow and polite to reduce that risk.
-// Never log OTP codes, pairing codes or message bodies, and never write pairing codes to disk.
+// Never log OTP codes, pairing codes, pairing QRs or message bodies, and never write them to disk.
 
 import express from 'express';
 import QRCode from 'qrcode';
@@ -421,8 +424,9 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     if (candidate !== c) return;
     candidate = null;
     c.role = 'retired';
+    c.qr = null;
     clearCandidateTimers(c);
-    pairing = { status, expiresAt: null, phone: c.phone, error: error ?? null };
+    pairing = { status, expiresAt: null, phone: c.phone, error: error ?? null, mode: c.mode };
     log(`[pair] ${status === 'idle' ? 'cancelled' : `failed (${error})`} for ${mask(c.phone)} — the current number stays`);
     await destroyClient(c.client);
     await removeSessionDir(c.clientId);
@@ -437,6 +441,9 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     if (candidate !== c) return;
     candidate = null;
     clearCandidateTimers(c);
+    c.qr = null;
+    // QR mode: the number is known only now — it is the account that scanned the QR.
+    if (!c.phone) c.phone = String(c.client?.info?.wid?.user ?? '').replace(/\D/g, '');
     const old = active;
     // Atomic switch: from now on every queued send uses the new session.
     c.role = 'active';
@@ -458,11 +465,16 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     }
   }
 
-  function wireCandidate(c, onCode) {
+  function wireCandidate(c, onFirst) {
     const cl = c.client;
     cl.on('code', (code) => {
-      if (candidate !== c) return;
-      onCode(code); // handed to the HTTP response only — never logged, never stored
+      if (candidate !== c || c.mode !== 'code') return;
+      onFirst({ code }); // handed to the HTTP response only — never logged, never stored
+    });
+    cl.on('qr', (qr) => {
+      if (candidate !== c || c.mode !== 'qr') return;
+      c.qr = qr; // memory only; the app polls GET /admin/status for the rotated one
+      onFirst({ qr });
     });
     cl.on('ready', () => {
       if (candidate === c) promote(c).catch((e) => log('[pair] promote failed:', e?.message?.slice(0, 120)));
@@ -477,13 +489,15 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     wireActive(c);
   }
 
-  function beginPair(phone) {
+  function beginPair(phone, mode = 'code') {
     return new Promise((resolve, reject) => {
       const clientId = `wa${Date.now().toString(36)}${randomBytes(3).toString('hex')}`;
       const c = {
         client: null,
         clientId,
         phone,
+        mode,
+        qr: null,
         role: 'candidate',
         ready: false,
         reconnectAttempt: 0,
@@ -498,22 +512,27 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
         reject(Object.assign(new Error(code), { status }));
       };
       candidate = c;
-      pairing = { status: 'waiting', expiresAt: null, phone, error: null };
-      c.client = makeClient(clientId, phone);
-      wireCandidate(c, (code) => {
-        if (answered) return; // a refreshed code is not re-sent anywhere
+      pairing = { status: 'waiting', expiresAt: null, phone, error: null, mode };
+      // QR mode: no pairWithPhoneNumber → whatsapp-web.js emits 'qr' instead of requesting a pairing code.
+      c.client = makeClient(clientId, mode === 'code' ? phone : null);
+      wireCandidate(c, (first) => {
+        if (answered) return; // a refreshed code/QR is not re-sent through this response
         answered = true;
         clearTimeout(c.codeTimer);
         c.expiresAt = Date.now() + PAIR_TTL_MS;
         pairing.expiresAt = c.expiresAt;
         c.ttlTimer = setTimeout(() => dropCandidate(c, 'failed', 'TIMEOUT'), PAIR_TTL_MS);
         c.ttlTimer.unref?.();
-        log(`[pair] code issued for ${mask(phone)}, waiting up to ${Math.round(PAIR_TTL_MS / 1000)}s`);
-        resolve({ code, expiresAt: new Date(c.expiresAt).toISOString() });
+        log(
+          mode === 'qr'
+            ? `[pair] QR issued, waiting up to ${Math.round(PAIR_TTL_MS / 1000)}s for a scan`
+            : `[pair] code issued for ${mask(phone)}, waiting up to ${Math.round(PAIR_TTL_MS / 1000)}s`,
+        );
+        resolve({ ...first, expiresAt: new Date(c.expiresAt).toISOString() });
       });
       c.codeTimer = setTimeout(() => {
-        dropCandidate(c, 'failed', 'CODE_TIMEOUT');
-        fail(504, 'PAIR_CODE_TIMEOUT');
+        dropCandidate(c, 'failed', mode === 'qr' ? 'QR_TIMEOUT' : 'CODE_TIMEOUT');
+        fail(504, mode === 'qr' ? 'PAIR_QR_TIMEOUT' : 'PAIR_CODE_TIMEOUT');
       }, CODE_WAIT_MS);
       c.codeTimer.unref?.();
       Promise.resolve()
@@ -738,6 +757,9 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     expiresAt: pairing.expiresAt ? new Date(pairing.expiresAt).toISOString() : null,
     pairingPhone: pairing.phone || null,
     error: pairing.error,
+    mode: pairing.mode ?? null,
+    // the latest (rotated) QR while a QR link is pending — token-protected, never logged
+    qr: pairing.status === 'waiting' && candidate?.mode === 'qr' ? candidate.qr : null,
   });
 
   app.get('/admin/status', requireToken, (_req, res) => res.json(adminStatus()));
@@ -761,6 +783,22 @@ export function createBot({ Client, LocalAuth, env: ENV = process.env, onQrTermi
     try {
       const r = await beginPair(phone);
       res.json(r);
+    } catch (e) {
+      res.status(e?.status ?? 502).json({ error: e?.message ?? 'PAIR_FAILED' });
+    }
+  });
+
+  app.post('/admin/pair-qr', requireToken, async (_req, res) => {
+    const now = Date.now();
+    if (now - lastPairRequestAt < PAIR_RETRY_MS) {
+      return res
+        .status(429)
+        .json({ error: 'TOO_SOON', retryAfter: Math.ceil((PAIR_RETRY_MS - (now - lastPairRequestAt)) / 1000) });
+    }
+    lastPairRequestAt = now;
+    if (candidate) await dropCandidate(candidate, 'idle');
+    try {
+      res.json(await beginPair('', 'qr'));
     } catch (e) {
       res.status(e?.status ?? 502).json({ error: e?.message ?? 'PAIR_FAILED' });
     }

@@ -1,8 +1,10 @@
 // ─── Qoima: WhatsApp бот нөмірін қосымшадан басқару (тек superadmin) ─────────
 //
 // POST /functions/v1/whatsapp-admin   (Verify JWT = ON болуы мүмкін — JWT ішінде қайта тексеріледі)
-//   { action: "status" }                → { ready, phone, pairing, expiresAt, pairingPhone, error }
+//   { action: "status" }                → { ready, phone, pairing, expiresAt, pairingPhone, error, mode, qr }
 //   { action: "pair", phone: "77…" }    → { code, expiresAt }   (код тек осы жауапта, ешқайда жазылмайды)
+//   { action: "pair_qr" }               → { qr, expiresAt }     QR арқылы (WhatsApp код бермесе); жаңарған QR —
+//                                          status → qr. QR де құпия: аудитке/логқа жазылмайды.
 //   { action: "cancel" }                → ағымдағы ауыстыруды тоқтату (ескі нөмір қалады)
 //   { action: "logout" }                → бот нөмірін ажырату
 //
@@ -108,7 +110,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return fail("bad_request");
   }
   const action = typeof body.action === "string" ? body.action : "";
-  if (!["status", "pair", "cancel", "logout"].includes(action)) return fail("bad_action");
+  if (!["status", "pair", "pair_qr", "cancel", "logout"].includes(action)) return fail("bad_action");
   if (!WA_URL || !WA_TOKEN) return fail("not_configured", 503);
 
   let phone = "";
@@ -124,6 +126,8 @@ Deno.serve(async (req: Request): Promise<Response> => {
       ? await bot("GET", "/admin/status")
       : action === "pair"
       ? await bot("POST", "/admin/pair", { phone }, 70_000) // WhatsApp кодты 60 с дейін береді
+      : action === "pair_qr"
+      ? await bot("POST", "/admin/pair-qr", {}, 70_000) // алғашқы QR-ды 60 с дейін күтеді
       : await bot("POST", `/admin/${action}`, {});
   } catch (e) {
     console.error(`[whatsapp-admin] bot unreachable on ${action}: ${(e as Error).message}`);
@@ -150,6 +154,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (action === "pair") {
     return json({ ok: true, code: String(r.data?.code ?? ""), expiresAt: r.data?.expiresAt ?? null });
   }
+  if (action === "pair_qr") {
+    return json({ ok: true, qr: String(r.data?.qr ?? ""), expiresAt: r.data?.expiresAt ?? null });
+  }
   return json({
     ok: true,
     ready: r.data?.ready === true,
@@ -158,5 +165,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     expiresAt: r.data?.expiresAt ?? null,
     pairingPhone: r.data?.pairingPhone ?? null,
     error: r.data?.error ?? null,
+    mode: r.data?.mode ?? null,
+    qr: typeof r.data?.qr === "string" && r.data.qr ? r.data.qr : null,
   });
 });

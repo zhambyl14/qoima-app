@@ -7,6 +7,7 @@
 - `POST /send { phone, message }`: WhatsApp **растағанда** ғана (ack ≥ 1) 2xx; расталмаса `502 SEND_UNCONFIRMED`
 - `GET /admin/status` → `{ ready, phone, pairing: idle|waiting|failed, expiresAt, pairingPhone, error }`
 - `POST /admin/pair { phone }` → `{ code, expiresAt }`: жаңа нөмірді бөлек сессияда байланыстыру
+- `POST /admin/pair-qr` → `{ qr, expiresAt }`: QR арқылы (WhatsApp код бермегенде). Нөмір керек емес — сканерлеген аккаунт болады; жаңарған QR `GET /admin/status` → `qr`. QR логқа/дискке жазылмайды
 - `POST /admin/cancel`, `POST /admin/logout`
 - `GET /pair-code`, `GET /qr`: тек бірінші орнатуға арналған (токенмен)
 

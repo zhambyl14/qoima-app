@@ -42,7 +42,7 @@ Deno.test("whatsapp-admin: JWT жоқ / жарамсыз → 401, ботқа б�
 Deno.test("whatsapp-admin: суперадмин емес → 403, ботқа бармайды", async () => {
   const m = mockFetch([authRoutes]);
   try {
-    for (const action of ["status", "pair", "cancel", "logout"]) {
+    for (const action of ["status", "pair", "pair_qr", "cancel", "logout"]) {
       const r = await handler(post({ action, phone: "77024445566" }, { Authorization: "Bearer jwt-owner" }));
       assertEquals(r.status, 403, action);
     }
@@ -145,6 +145,49 @@ Deno.test("whatsapp-admin: logout/cancel проксиі + аудит; бот қ�
     const r = await handler(post({ action: "status" }, { Authorization: "Bearer jwt-super" }));
     assertEquals(r.status, 502);
     assertEquals((await r.json()).error, "bot_unavailable");
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("whatsapp-admin: pair_qr — QR тек жауапта және status-та; аудитте QR ЖОҚ", async () => {
+  const QR = "2@qr-ref-one,pubkey,secret";
+  const m = mockFetch([
+    authRoutes,
+    (c) => c.url === "https://wa.test/admin/pair-qr"
+      ? jsonRes({ qr: QR, expiresAt: "2026-11-11T12:03:00.000Z" })
+      : undefined,
+    (c) => c.url === "https://wa.test/admin/status"
+      ? jsonRes({ ready: false, phone: null, pairing: "waiting", expiresAt: null, pairingPhone: null, error: null, mode: "qr", qr: QR })
+      : undefined,
+  ]);
+  try {
+    const r = await handler(post({ action: "pair_qr" }, { Authorization: "Bearer jwt-super" }));
+    assertEquals(r.status, 200);
+    assertEquals((await r.json()).qr, QR);
+    const botCall = m.calls.find((c) => c.url === "https://wa.test/admin/pair-qr")!;
+    assertEquals(botCall.headers.get("Authorization"), "Bearer wa-token-0123456789abcdef0123");
+    const a = audits(m.calls);
+    assertEquals(a.length, 1);
+    assertEquals(a[0].action, "whatsapp_bot.pair_qr");
+    assert(!JSON.stringify(a).includes("qr-ref"), "QR must not be audited");
+
+    const s = await (await handler(post({ action: "status" }, { Authorization: "Bearer jwt-super" }))).json();
+    assertEquals([s.mode, s.qr, s.pairing], ["qr", QR, "waiting"]);
+  } finally {
+    m.restore();
+  }
+});
+
+Deno.test("whatsapp-admin: pair_qr — бот QR бермесе 504 қатесі клиентке жетеді", async () => {
+  const m = mockFetch([
+    authRoutes,
+    (c) => c.url === "https://wa.test/admin/pair-qr" ? jsonRes({ error: "PAIR_QR_TIMEOUT" }, 504) : undefined,
+  ]);
+  try {
+    const r = await handler(post({ action: "pair_qr" }, { Authorization: "Bearer jwt-super" }));
+    assertEquals(r.status, 502);
+    assertEquals((await r.json()).error, "pair_qr_timeout");
   } finally {
     m.restore();
   }
